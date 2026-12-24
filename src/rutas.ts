@@ -1,4 +1,4 @@
-// UBICACION: src/rutas.ts
+﻿// UBICACION: src/rutas.ts
 import type { SupportedLanguage } from './i18n'
 import slugs from './slugs.json'
 
@@ -44,13 +44,14 @@ export function esIdiomaValido(valor: string): valor is SupportedLanguage {
   return (IDIOMAS as readonly string[]).includes(valor)
 }
 
-// Camino del navegador. Con sub se compone la ruta anidada /idioma/seccion/parte
+// Camino del navegador. Con sub se compone la ruta anidada /idioma/seccion/parte/.
+// Acaba en barra, igual que en vite.config.ts
 export function rutaDe(idioma: string, indice: number, sub: number | null = null) {
   const lang = esIdiomaValido(idioma) ? idioma : 'en'
-  const base = `/${lang}/${SLUGS[lang][indice]}`
+  const base = `/${lang}/${SLUGS[lang][indice]}/`
   if (sub === null) return base
   const tabla = subsDe(indice)
-  return tabla ? `${base}/${tabla[lang][sub]}` : base
+  return tabla ? `${base}${tabla[lang][sub]}/` : base
 }
 
 // Interpreta el camino actual; null si no corresponde a nada conocido

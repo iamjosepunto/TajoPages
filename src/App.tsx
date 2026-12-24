@@ -11,6 +11,7 @@ import LanguageSwitcher from './components/LanguageSwitcher'
 import type { SupportedLanguage } from './i18n'
 import i18next from './i18n'
 import { SLUGS, leerRuta, rutaDe, subsDe } from './rutas'
+import { enlaceA } from './enlace'
 import bocadillosJson from './bocadillos.json'
 
 // Todas las subrutas muestran la misma pantalla de obras hasta que tengan
@@ -1987,10 +1988,12 @@ function LectorComic({ comic }: { comic: string }) {
 function Carrusel({
   ruta,
   paneles,
+  caminoVolver,
   alVolver
 }: {
   ruta: string
   paneles: Panel[]
+  caminoVolver: string
   alVolver: (() => void) | null
 }) {
   const { t } = useTranslation()
@@ -2048,14 +2051,13 @@ function Carrusel({
         style={{ padding: '3cqw 5cqw' }}
       >
         {alVolver && (
-          <button
-            type="button"
-            onClick={alVolver}
+          <a
+            {...enlaceA(caminoVolver, alVolver)}
             className="cursor-pointer font-mono uppercase text-enlace transition-colors hover:text-accent"
             style={{ fontSize: '6cqw', letterSpacing: '0.1em', lineHeight: 1 }}
           >
             {`<< ${t('subs.volver')}`}
-          </button>
+          </a>
         )}
 
         <div className="ml-auto flex items-center" style={{ gap: '5.2cqw' }}>
@@ -2417,31 +2419,31 @@ export default function App() {
           ? menuSubs.map((entrada, i) => {
               const activo = entrada.sub !== null && entrada.sub === subActiva
               return (
-                <button
+                <a
                   key={entrada.clave}
-                  type="button"
-                  onClick={() => (entrada.sub === null ? salirDelSubmenu() : elegirSub(entrada.sub))}
+                  {...(entrada.sub === null
+                    ? enlaceA(rutaDe(language, 0), salirDelSubmenu)
+                    : enlaceA(rutaDe(language, seccion, entrada.sub), () => elegirSub(entrada.sub as number)))}
                   aria-current={activo ? 'true' : undefined}
                   className={claseBoton(activo)}
                 >
                   <span className={i === 0 ? undefined : 'min-w-0 hyphens-auto break-words'}>
                     {entrada.sub === null ? `<< ${t(entrada.clave)}` : t(entrada.clave)}
                   </span>
-                </button>
+                </a>
               )
             })
           : SLUGS.en.map((_, i) => (
-              <button
+              <a
                 key={i}
-                type="button"
-                onClick={() => elegirSeccion(i)}
+                {...enlaceA(rutaDe(language, i, abreSubmenu(i) ? 0 : null), () => elegirSeccion(i))}
                 aria-current={i === seccion ? 'true' : undefined}
                 className={claseBoton(i === seccion)}
               >
                 <span className="min-w-0 hyphens-auto break-words">
                   {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : t(`secciones.v${i}`)}
                 </span>
-              </button>
+              </a>
             ))}
       </nav>
 
@@ -2476,6 +2478,7 @@ export default function App() {
             key={rutaSub}
             ruta={rutaSub}
             paneles={PANELES[rutaSub]}
+            caminoVolver={rutaDe(language, seccion)}
             alVolver={abreSubmenu(seccion) ? null : volverAEscena}
           />
         )}
@@ -2578,7 +2581,7 @@ export default function App() {
       )}
 
       <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[21px] z-20 sm:right-auto sm:top-4">
-        <LanguageSwitcher />
+        <LanguageSwitcher caminoEn={(idioma) => rutaDe(idioma, seccion, subActiva)} />
       </header>
 
       <footer

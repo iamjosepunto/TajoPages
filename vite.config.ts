@@ -1,4 +1,4 @@
-// UBICACION: vite.config.ts
+﻿// UBICACION: vite.config.ts
 import { defineConfig } from 'vite'
 import type { Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
@@ -14,6 +14,7 @@ const OG_LOCALES = { en: 'en_US', es: 'es_ES' } as const
 // Secciones que abren su primera subruta nada mas cargar. Tiene que coincidir
 // con CON_SUBMENU de App.tsx, o el titulo de la pagina saltara al arrancar
 const CON_SUBMENU = ['comics']
+const abreSubmenu = (indice: number) => CON_SUBMENU.includes(SLUGS.en[indice]) && subsDe(indice) !== null
 
 type Idioma = (typeof IDIOMAS)[number]
 type TablaIdiomas = Record<Idioma, string[]>
@@ -54,12 +55,13 @@ function ponerMeta(html: string, atributo: string, clave: string, valor: string)
   return html.replace(patron, `<meta ${atributo}="${clave}" content="${escapar(valor)}" />`)
 }
 
-// Camino de una seccion o subseccion en un idioma dado
+// Camino de una seccion o subseccion en un idioma dado. Acaba en barra, igual que
+// en src/rutas.ts: GitHub Pages redirige las direcciones que no la llevan
 function caminoDe(idioma: Idioma, indice: number, sub: number | null) {
-  const base = `/${idioma}/${SLUGS[idioma][indice]}`
+  const base = `/${idioma}/${SLUGS[idioma][indice]}/`
   if (sub === null) return base
   const tabla = subsDe(indice)
-  return tabla ? `${base}/${tabla[idioma][sub]}` : base
+  return tabla ? `${base}${tabla[idioma][sub]}/` : base
 }
 
 function paginaDe(plantilla: string, idioma: Idioma, indice: number, sub: number | null = null) {
@@ -68,12 +70,9 @@ function paginaDe(plantilla: string, idioma: Idioma, indice: number, sub: number
   const tabla = subsDe(indice)
   const camino = caminoDe(idioma, indice, sub)
   const url = `${DOMINIO}${camino}`
-  // Una seccion con submenu abre su primera subruta al cargar: su pagina lleva
-  // ya ese titulo, el mismo que pondra App.tsx
-  const subTitulo = sub === null && tabla && CON_SUBMENU.includes(SLUGS.en[indice]) ? 0 : sub
   // La clave del diccionario es el slug ingles, asi el orden lo manda slugs.json
   const nombre =
-    subTitulo === null || !tabla ? dic.secciones[`v${indice}`] : dic.subs[tabla.en[subTitulo]]
+    sub === null || !tabla ? dic.secciones[`v${indice}`] : dic.subs[tabla.en[sub]]
   // La portada lleva el titulo de la marca, igual que en App.tsx
   const titulo = indice === 0 && sub === null ? dic.meta.title : `${nombre} | ${dic.hero.title}`
   const descripcion = dic.meta.description
@@ -115,9 +114,10 @@ function todasLasRutas() {
 }
 
 function sitemapDe() {
-  const urls = todasLasRutas().map(
-    (r) => `  <url><loc>${DOMINIO}${caminoDe(r.idioma, r.indice, r.sub)}</loc></url>`
-  )
+  // Una seccion con submenu abre su primera subruta, que ya va en la lista
+  const urls = todasLasRutas()
+    .filter((r) => r.sub !== null || !abreSubmenu(r.indice))
+    .map((r) => `  <url><loc>${DOMINIO}${caminoDe(r.idioma, r.indice, r.sub)}</loc></url>`)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
 }
 
@@ -135,10 +135,13 @@ function prerenderizar(): Plugin {
 
       for (const r of todasLasRutas()) {
         const carpeta = join(salida, ...caminoDe(r.idioma, r.indice, r.sub).split('/').filter(Boolean))
+        // Una seccion con submenu abre su primera subruta al cargar: su pagina lleva ya
+        // el titulo y la direccion de esa subruta, los mismos que pondra App.tsx
+        const sub = r.sub === null && abreSubmenu(r.indice) ? 0 : r.sub
         mkdirSync(carpeta, { recursive: true })
         writeFileSync(
           join(carpeta, 'index.html'),
-          paginaDe(plantilla, r.idioma, r.indice, r.sub),
+          paginaDe(plantilla, r.idioma, r.indice, sub),
           'utf8'
         )
         generadas++
@@ -149,7 +152,7 @@ function prerenderizar(): Plugin {
         raiz,
         plantilla.replace(
           /<link\s+rel="canonical"[\s\S]*?\/?>/i,
-          `<link rel="canonical" href="${DOMINIO}/es/${SLUGS.es[0]}" />`
+          `<link rel="canonical" href="${DOMINIO}${caminoDe('es', 0, null)}" />`
         ),
         'utf8'
       )

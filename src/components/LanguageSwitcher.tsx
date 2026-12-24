@@ -1,14 +1,16 @@
-// UBICACION: src/components/LanguageSwitcher.tsx
+﻿// UBICACION: src/components/LanguageSwitcher.tsx
 import { useTranslation } from 'react-i18next'
 import { SUPPORTED_LANGUAGES } from '../i18n'
 import type { SupportedLanguage } from '../i18n'
+import { enlaceA } from '../enlace'
 
 const BANDERAS: Record<SupportedLanguage, string> = {
   es: '/bandera-es.webp',
   en: '/bandera-en.webp'
 }
 
-export default function LanguageSwitcher() {
+// caminoEn da la direccion de la pagina actual en cada idioma
+export default function LanguageSwitcher({ caminoEn }: { caminoEn: (idioma: SupportedLanguage) => string }) {
   const { t, i18n } = useTranslation()
   const current = i18n.resolvedLanguage as SupportedLanguage | undefined
 
@@ -17,13 +19,13 @@ export default function LanguageSwitcher() {
       {[...SUPPORTED_LANGUAGES].reverse().map((code) => {
         const active = current === code
         return (
-          <button
+          <a
             key={code}
-            type="button"
+            {...enlaceA(caminoEn(code), () => void i18n.changeLanguage(code))}
             lang={code}
+            hrefLang={code}
             aria-current={active ? 'true' : undefined}
             aria-label={t(`language.${code}`)}
-            onClick={() => void i18n.changeLanguage(code)}
             className={[
               'flex items-center gap-2 rounded-sm px-0.5 py-1.5',
               'sm:gap-2 sm:px-2 sm:py-[9px]',
@@ -40,7 +42,7 @@ export default function LanguageSwitcher() {
               className="h-[11px] w-4 rounded-[2px] object-cover sm:h-[21px] sm:w-[30px] sm:rounded-[3px]"
             />
             {code}
-          </button>
+          </a>
         )
       })}
     </nav>

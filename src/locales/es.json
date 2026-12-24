@@ -22,9 +22,6 @@
   },
   "subs": {
     "volver": "Volver",
-    "what-it-is": "Qué es Tajo Pages",
-    "the-name": "De dónde viene el nombre",
-    "work-with-us": "Cómo colaborar",
     "celestial-invader": "Invasor celeste (09-2026)"
   },
   "contacto": {
@@ -55,34 +52,6 @@
       "p3": {
         "titulo": "Lo que viene",
         "texto": "TOLETUM es solo el principio: con el tiempo llegarán muchas sagas más."
-      }
-    },
-    "the-name": {
-      "p1": {
-        "titulo": "El río",
-        "texto": "El Tajo rodea Toledo por tres de sus lados y forma parte de la imagen de la ciudad desde hace siglos."
-      },
-      "p2": {
-        "titulo": "El corte",
-        "texto": "Un tajo es también un corte de espada. Y Toledo es famosa por sus espadas desde hace siglos."
-      },
-      "p3": {
-        "titulo": "Las páginas",
-        "texto": "Pages, porque cada historia se cuenta página a página. Y porque su casa en internet es tajo.page."
-      }
-    },
-    "work-with-us": {
-      "p1": {
-        "titulo": "A quién va dirigido",
-        "texto": "A quien dibuja, escribe, colorea o rotula cómic y quiere contar historias con Tajo Pages."
-      },
-      "p2": {
-        "titulo": "Qué hay que enviar",
-        "texto": "Quién eres, qué haces y enlaces a trabajos que ya hayas publicado. Con eso basta para empezar a hablar."
-      },
-      "p3": {
-        "titulo": "Dónde se envía",
-        "texto": "Envía un correo electrónico a la dirección que aparece más adelante, con el asunto «Colaboración Tajo Pages». Sin formularios ni intermediarios."
       }
     }
   },

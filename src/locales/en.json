@@ -22,9 +22,6 @@
   },
   "subs": {
     "volver": "Back",
-    "what-it-is": "What Tajo Pages is",
-    "the-name": "Where the name comes from",
-    "work-with-us": "How to work with us",
     "celestial-invader": "Celestial Invader (09-2026)"
   },
   "contacto": {
@@ -55,34 +52,6 @@
       "p3": {
         "titulo": "What is coming",
         "texto": "TOLETUM is only the beginning: many more sagas will arrive over time."
-      }
-    },
-    "the-name": {
-      "p1": {
-        "titulo": "The river",
-        "texto": "The Tajo, known in English as the Tagus, surrounds Toledo on three sides and has been part of the city's image for centuries."
-      },
-      "p2": {
-        "titulo": "The cut",
-        "texto": "In Spanish, a tajo is also a sword cut. And Toledo has been famous for its swords for centuries."
-      },
-      "p3": {
-        "titulo": "The pages",
-        "texto": "Pages, because every story is told page by page. And because its home on the internet is tajo.page."
-      }
-    },
-    "work-with-us": {
-      "p1": {
-        "titulo": "Who it is for",
-        "texto": "Anyone who draws, writes, colours or letters comics and wants to tell stories with Tajo Pages."
-      },
-      "p2": {
-        "titulo": "What to send",
-        "texto": "Who you are, what you do and links to work you have already published. That is enough to start talking."
-      },
-      "p3": {
-        "titulo": "Where to send it",
-        "texto": "Send an email to the address shown below, with the subject “Tajo Pages collaboration”. No forms and no middlemen."
       }
     }
   },

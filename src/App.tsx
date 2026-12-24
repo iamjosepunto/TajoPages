@@ -25,27 +25,9 @@ function portadaDe(idioma: string) {
   return PORTADA[(PORTADA[idioma as SupportedLanguage] ? idioma : 'en') as SupportedLanguage]
 }
 
-// Paneles de las subrutas que se leen como carrusel. La imagen es null
-// mientras el archivo no exista: asi no se piden recursos que dan 404
-type Panel = { clave: string; imagen: string | null; correo?: boolean }
-
-const PANELES: Record<string, Panel[]> = {
-  'what-it-is': [
-    { clave: 'p1', imagen: null },
-    { clave: 'p2', imagen: null },
-    { clave: 'p3', imagen: null }
-  ],
-  'the-name': [
-    { clave: 'p1', imagen: null },
-    { clave: 'p2', imagen: null },
-    { clave: 'p3', imagen: null }
-  ],
-  'work-with-us': [
-    { clave: 'p1', imagen: null },
-    { clave: 'p2', imagen: null },
-    { clave: 'p3', imagen: null, correo: true }
-  ]
-}
+// Textos de INTRODUCCION, uno tras otro debajo del logo: claves dentro de
+// paneles.what-it-is en los JSON de idioma
+const BLOQUES_INTRO = ['p1', 'p2', 'p3']
 
 // Comics publicados, indexados por el slug ingles de su subruta. vinetas es el
 // numero de vinetas ya publicadas: el lector no pide imagenes que aun no existen.
@@ -55,8 +37,7 @@ const COMICS: Record<string, { carpeta: string; vinetas: number; capitulos: numb
   'celestial-invader': { carpeta: '/comics/toletum/invasor-celeste', vinetas: 120, capitulos: [24, 64, 84, 120] }
 }
 
-// Secciones cuyas subrutas se listan en la columna izquierda. Las demas llegan
-// a las suyas desde las zonas clicables de su escena
+// Secciones cuyas subrutas se listan en la columna izquierda
 const CON_SUBMENU = ['comics']
 
 // Donde se recuerda que el aviso del teclado ya se enseño
@@ -1983,128 +1964,7 @@ function LectorComic({ comic }: { comic: string }) {
   )
 }
 
-// Carrusel de una subruta: una imagen, su texto y navegacion ciclica. Las
-// medidas van en cqw para que todo escale con el ancho de la caja
-function Carrusel({
-  ruta,
-  paneles,
-  caminoVolver,
-  alVolver
-}: {
-  ruta: string
-  paneles: Panel[]
-  caminoVolver: string
-  alVolver: (() => void) | null
-}) {
-  const { t } = useTranslation()
-  const [i, setI] = useState(0)
-  const total = paneles.length
-  const ir = (paso: number) => setI((n) => (n + paso + total) % total)
-  const panel = paneles[i]
-  const base = `paneles.${ruta}.${panel.clave}`
-
-  return (
-    <div
-      className="relative flex h-full w-full flex-col border border-crema bg-fondo"
-      style={{ containerType: 'size' }}
-      onKeyDown={(e) => {
-        if (e.key === 'ArrowLeft') ir(-1)
-        if (e.key === 'ArrowRight') ir(1)
-      }}
-      tabIndex={0}
-    >
-      <div style={{ padding: '5cqw 5cqw 0' }}>
-        {panel.imagen ? (
-          <ImagenConSpinner
-            caja="aspect-square w-full"
-            src={panel.imagen}
-            alt={t(`${base}.titulo`)}
-            width={900}
-            height={900}
-            className="h-full w-full object-cover"
-          />
-        ) : (
-          <div
-            className="flex aspect-square w-full items-center justify-center border border-dashed border-line text-muted"
-            style={{ fontSize: '3.4cqw', letterSpacing: '0.1em' }}
-          >
-            {panel.clave.toUpperCase()}
-          </div>
-        )}
-      </div>
-
-      <div className="flex-1 overflow-hidden" style={{ padding: '5cqw' }}>
-        <h2
-          className="font-mono uppercase text-accent"
-          style={{ fontSize: '7cqw', letterSpacing: '0.08em', marginBottom: '2.5cqw' }}
-        >
-          {t(`${base}.titulo`)}
-        </h2>
-        <p className="text-ink/80" style={{ fontSize: '6cqw', lineHeight: 1.65 }}>
-          {t(`${base}.texto`)}
-        </p>
-        {panel.correo && <BloqueCorreo />}
-      </div>
-
-      <div
-        className="flex items-center justify-between border-t border-line/60"
-        style={{ padding: '3cqw 5cqw' }}
-      >
-        {alVolver && (
-          <a
-            {...enlaceA(caminoVolver, alVolver)}
-            className="cursor-pointer font-mono uppercase text-enlace transition-colors hover:text-accent"
-            style={{ fontSize: '6cqw', letterSpacing: '0.1em', lineHeight: 1 }}
-          >
-            {`<< ${t('subs.volver')}`}
-          </a>
-        )}
-
-        <div className="ml-auto flex items-center" style={{ gap: '5.2cqw' }}>
-          <button
-            type="button"
-            onClick={() => ir(-1)}
-            aria-label={t('paneles.anterior')}
-            className="cursor-pointer font-mono text-enlace transition-colors hover:text-accent"
-            style={{ fontSize: '9cqw', lineHeight: 1 }}
-          >
-            &lt;
-          </button>
-
-          <div className="flex" style={{ gap: '3.3cqw' }}>
-            {paneles.map((p, n) => (
-              <button
-                key={p.clave}
-                type="button"
-                onClick={() => setI(n)}
-                aria-label={`${n + 1}`}
-                aria-current={n === i ? 'true' : undefined}
-                className={[
-                  'cursor-pointer rounded-full transition-colors',
-                  n === i ? 'bg-accent' : 'bg-line hover:bg-crema/60'
-                ].join(' ')}
-                style={{ width: '3.6cqw', height: '3.6cqw' }}
-              />
-            ))}
-          </div>
-
-          <button
-            type="button"
-            onClick={() => ir(1)}
-            aria-label={t('paneles.siguiente')}
-            className="cursor-pointer font-mono text-enlace transition-colors hover:text-accent"
-            style={{ fontSize: '9cqw', lineHeight: 1 }}
-          >
-            &gt;
-          </button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-// Direccion de contacto con boton de copiar. La usan la pantalla de contacto y
-// el panel que explica donde se envia la propuesta de colaboracion
+// Direccion de contacto con boton de copiar, en la pantalla de contacto
 function BloqueCorreo() {
   const { t } = useTranslation()
   const [copiado, setCopiado] = useState(false)
@@ -2313,13 +2173,6 @@ export default function App() {
     window.history.pushState(null, '', rutaDe(language, seccion, sub))
   }
 
-  // Las subrutas a las que solo se llega desde la escena no tienen entrada en el
-  // menu izquierdo: el boton del carrusel es su unica salida de vuelta
-  const volverAEscena = () => {
-    mostrar(seccion, null)
-    window.history.pushState(null, '', rutaDe(language, seccion, null))
-  }
-
   // VOLVER cierra el submenu y baja al primer punto de la lista: la seccion con
   // submenu es solo un enlace, no debe quedarse marcada ni dejar el hueco vacio
   const salirDelSubmenu = () => {
@@ -2343,9 +2196,9 @@ export default function App() {
 
   const tabla = subsDe(seccion)
   const lang = (language === 'es' ? 'es' : 'en') as SupportedLanguage
-  // Sin subruta elegida: las secciones con escena la muestran, las de submenu no
-  // tienen nada propio que ensenar
-  const conEscena = subActiva === null && tabla !== null && !abreSubmenu(seccion)
+  // INTRODUCCION tampoco tiene subrutas: es una escena dibujada. Las secciones con
+  // submenu no tienen nada propio que ensenar
+  const conEscena = SLUGS.en[seccion] === 'introduction'
   const sinMedia = subActiva === null && tabla !== null && abreSubmenu(seccion)
 
   const rutaSub = subActiva !== null && tabla ? tabla.en[subActiva] : null
@@ -2455,12 +2308,12 @@ export default function App() {
             : 'absolute bottom-[48px] left-[70px] right-0 top-[58px] m-auto aspect-[720/1606] h-[min(calc(100dvh-106px),calc((100vw-70px)*2.2306))] sm:bottom-0 sm:left-[220px] sm:top-0 sm:mx-auto sm:my-0 sm:h-dvh'
         }
       >
-        {conEscena && tabla && (
+        {conEscena && (
           <EscenaIntroduccion
             titulo={t(`secciones.v${seccion}`)}
-            bloques={(PANELES[tabla.en[0]] ?? []).map((panel) => ({
-              titulo: t(`paneles.${tabla.en[0]}.${panel.clave}.titulo`),
-              texto: t(`paneles.${tabla.en[0]}.${panel.clave}.texto`)
+            bloques={BLOQUES_INTRO.map((clave) => ({
+              titulo: t(`paneles.what-it-is.${clave}.titulo`),
+              texto: t(`paneles.what-it-is.${clave}.texto`)
             }))}
           />
         )}
@@ -2473,17 +2326,7 @@ export default function App() {
           <LectorComic key={rutaSub} comic={rutaSub} />
         )}
 
-        {!conEscena && !sinMedia && rutaSub && PANELES[rutaSub] && (
-          <Carrusel
-            key={rutaSub}
-            ruta={rutaSub}
-            paneles={PANELES[rutaSub]}
-            caminoVolver={rutaDe(language, seccion)}
-            alVolver={abreSubmenu(seccion) ? null : volverAEscena}
-          />
-        )}
-
-        {!conEscena && !sinMedia && !enContacto && !(rutaSub && (PANELES[rutaSub] || COMICS[rutaSub])) && (
+        {!conEscena && !sinMedia && !enContacto && !(rutaSub && COMICS[rutaSub]) && (
           <ImagenConSpinner
             caja="h-full w-full"
             src={portadaDe(lang)}

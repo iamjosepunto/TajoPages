@@ -1,7 +1,11 @@
 {
   "meta": {
-    "title": "Tajo Pages | Incredible adventures!",
-    "description": "Tajo Pages is a comic book brand born in Toledo. Incredible adventures, told page by page."
+    "title": "Tajo Pages | Incredible adventures!"
+  },
+  "descripciones": {
+    "introduction": "Tajo Pages is a Spanish webcomic brand born in Toledo in September 2026. Discover its sagas, starting with the first one: TOLETUM.",
+    "celestial-invader": "Read Celestial Invader online, issue 1 of TOLETUM: an adventure webcomic set in 13th-century Toledo, Spain, in English and Spanish.",
+    "contact": "Write to Tajo Pages: one single email address for collaboration proposals, press and any question about our webcomics."
   },
   "hero": {
     "title": "Tajo Pages",

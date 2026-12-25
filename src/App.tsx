@@ -11,6 +11,7 @@ import LanguageSwitcher from './components/LanguageSwitcher'
 import type { SupportedLanguage } from './i18n'
 import i18next from './i18n'
 import { SLUGS, leerRuta, rutaDe, subsDe } from './rutas'
+import type { Destino } from './rutas'
 import { enlaceA } from './enlace'
 import bocadillosJson from './bocadillos.json'
 
@@ -59,7 +60,9 @@ const CORREO = 'iamjosepunto@gmail.com'
 
 // La direccion manda sobre el idioma guardado: entrar en /es/... deja la web
 // en espanol. Se resuelve antes del primer render para que no haya parpadeo
-const RUTA_INICIAL = leerRuta(window.location.pathname)
+// Al compilar no hay navegador: ahi la pagina llega a App en la propiedad ruta
+const EN_NAVEGADOR = typeof window !== 'undefined'
+const RUTA_INICIAL = EN_NAVEGADOR ? leerRuta(window.location.pathname) : null
 if (RUTA_INICIAL) void i18next.changeLanguage(RUTA_INICIAL.idioma)
 
 function abreSubmenu(indice: number) {
@@ -72,6 +75,8 @@ const INTRO_VISTA = 'intro-vista'
 // direccion apunta a otra seccion o a una subruta, o si ya se vio en esta
 // sesion, se entra directo al contenido
 function tocaPresentacion() {
+  // En el HTML que se escribe al compilar va el contenido, no la presentacion
+  if (!EN_NAVEGADOR) return false
   if (RUTA_INICIAL && (RUTA_INICIAL.indice !== 0 || RUTA_INICIAL.sub !== null)) return false
   try {
     return sessionStorage.getItem(INTRO_VISTA) !== '1'
@@ -81,12 +86,10 @@ function tocaPresentacion() {
 }
 
 // Una seccion con submenu nunca se queda vacia: si no viene subruta, se abre la primera
-const SUB_INICIAL =
-  RUTA_INICIAL === null
-    ? null
-    : abreSubmenu(RUTA_INICIAL.indice)
-      ? (RUTA_INICIAL.sub ?? 0)
-      : RUTA_INICIAL.sub
+function subInicial(ruta: Destino | null) {
+  if (ruta === null) return null
+  return abreSubmenu(ruta.indice) ? (ruta.sub ?? 0) : ruta.sub
+}
 
 // Los dos menus comparten aspecto: se saca aqui para no repetir las clases
 function claseBoton(activo: boolean) {
@@ -438,6 +441,7 @@ const SOMBRA_LETRAS_AGUA = sombraLetras('#0b3b66')
 // El editor solo existe en local y dura lo que la pestana: se abre con
 // ?bocadillos, y la marca se guarda porque la web reescribe la direccion al cargar
 const EDITOR_BOCADILLOS = (() => {
+  if (!EN_NAVEGADOR) return false
   const { hostname, search } = window.location
   if (hostname !== 'localhost' && hostname !== '127.0.0.1') return false
   try {
@@ -2032,17 +2036,18 @@ function PantallaContacto() {
   )
 }
 
-export default function App() {
+// ruta solo la pasa servidor.tsx al compilar; en el navegador sale de la direccion
+export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) {
   const { t, i18n } = useTranslation()
   const language = i18n.resolvedLanguage ?? 'en'
   const [intro, setIntro] = useState<'dentro' | 'saliendo' | 'fuera'>(() =>
     tocaPresentacion() ? 'dentro' : 'fuera'
   )
-  const [seccion, setSeccion] = useState(RUTA_INICIAL?.indice ?? 0)
-  const [subActiva, setSubActiva] = useState<number | null>(SUB_INICIAL)
+  const [seccion, setSeccion] = useState(ruta?.indice ?? 0)
+  const [subActiva, setSubActiva] = useState<number | null>(() => subInicial(ruta))
   // El submenu se abre al entrar en la seccion y tambien al llegar por una ruta anidada
   const [enSubmenu, setEnSubmenu] = useState(
-    RUTA_INICIAL ? abreSubmenu(RUTA_INICIAL.indice) : false
+    ruta ? abreSubmenu(ruta.indice) : false
   )
   const [pantallaCompleta, setPantallaCompleta] = useState(false)
   const menu = useRef<HTMLElement>(null)
@@ -2230,7 +2235,8 @@ export default function App() {
     // partida: asi la pestana no cambia al arrancar
     const title =
       seccion === 0 && subActiva === null ? t('meta.title') : `${nombreActual} | ${t('hero.title')}`
-    const description = t('meta.description')
+    // Cada pagina tiene la suya, con el slug ingles por clave, igual que en vite.config.ts
+    const description = t(`descripciones.${rutaSub ?? SLUGS.en[seccion]}`)
     const url = `${DOMINIO}${camino}`
 
     document.documentElement.lang = language
@@ -2243,7 +2249,7 @@ export default function App() {
 
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canonical) canonical.href = url
-  }, [language, seccion, subActiva, nombreActual, t])
+  }, [language, seccion, subActiva, nombreActual, rutaSub, t])
 
   return (
     <div className="relative min-h-dvh overflow-hidden">

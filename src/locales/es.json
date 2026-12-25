@@ -1,7 +1,11 @@
 {
   "meta": {
-    "title": "Tajo Pages | ¡Aventuras increíbles!",
-    "description": "Tajo Pages es una marca de cómics nacida en Toledo. Aventuras increíbles, contadas página a página."
+    "title": "Tajo Pages | ¡Aventuras increíbles!"
+  },
+  "descripciones": {
+    "introduction": "Tajo Pages es una marca española de cómics web nacida en Toledo en septiembre de 2026. Descubre sus sagas, empezando por la primera: TOLETUM.",
+    "celestial-invader": "Lee online Invasor celeste, el nº 1 de TOLETUM: un cómic web de aventuras ambientado en el Toledo del siglo XIII, en español y en inglés.",
+    "contact": "Escribe a Tajo Pages: una sola dirección de email para propuestas de colaboración, prensa y cualquier duda sobre nuestros cómics web."
   },
   "hero": {
     "title": "Tajo Pages",

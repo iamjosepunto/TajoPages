@@ -6,7 +6,7 @@
     <title>Tajo Pages | ¡Aventuras increíbles!</title>
     <meta
       name="description"
-      content="Tajo Pages es una marca de cómics nacida en Toledo. Aventuras increíbles, contadas página a página."
+      content="Tajo Pages es una marca española de cómics web nacida en Toledo en septiembre de 2026. Descubre sus sagas, empezando por la primera: TOLETUM."
     />
     <meta name="author" content="iamjosepunto.github.io" />
     <meta name="theme-color" content="#111d33" />
@@ -23,7 +23,7 @@
     <meta property="og:title" content="Tajo Pages | ¡Aventuras increíbles!" />
     <meta
       property="og:description"
-      content="Tajo Pages es una marca de cómics nacida en Toledo. Aventuras increíbles, contadas página a página."
+      content="Tajo Pages es una marca española de cómics web nacida en Toledo en septiembre de 2026. Descubre sus sagas, empezando por la primera: TOLETUM."
     />
     <meta property="og:image" content="https://tajo.page/og-es.png" />
     <meta property="og:image:width" content="1200" />
@@ -40,6 +40,61 @@
         "inLanguage": ["es", "en"]
       }
     </script>
+
+    <!-- El contenido va escrito en la pagina. Con JavaScript no se ensena hasta que
+         arranca la web, para que se vea igual que siempre -->
+    <script>
+      document.documentElement.classList.add('arrancando')
+    </script>
+    <style>
+      .arrancando #root {
+        display: none;
+      }
+    </style>
+    <!-- Sin JavaScript, las medidas que App.tsx toma en pantalla se calculan aqui -->
+    <noscript>
+      <style>
+        #root .animate-spin {
+          display: none;
+        }
+        #root > div {
+          --alto: min(100dvh - 106px, (100vw - 70px) * 2.2306);
+          --arriba: calc(58px + (100dvh - 106px - var(--alto)) / 2);
+        }
+        #root > div > nav {
+          top: max(66px, var(--arriba));
+        }
+        #root > div > img {
+          width: var(--arriba);
+          height: var(--arriba);
+        }
+        @media (min-width: 640px) {
+          #root > div {
+            --ancho: calc(100dvh * 720 / 1606);
+            --izq: calc(220px + (100vw - 220px - var(--ancho)) / 2);
+          }
+          #root > div > nav {
+            top: 329px;
+            left: calc(var(--izq) - 279px);
+          }
+          #root > div > img {
+            width: 263px;
+            height: auto;
+            left: calc(var(--izq) - 279px);
+          }
+          #root > div > p {
+            left: calc(var(--izq) - 279px);
+          }
+          #root > div > header {
+            left: calc(var(--izq) + var(--ancho));
+          }
+          #root > div > footer {
+            left: calc(var(--izq) + var(--ancho) + 5px);
+            max-width: 279px;
+          }
+        }
+      </style>
+    </noscript>
   </head>
   <body>
     <div id="root"></div>

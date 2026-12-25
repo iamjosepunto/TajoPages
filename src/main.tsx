@@ -11,6 +11,11 @@ import App from './App'
 const container = document.getElementById('root')
 if (!container) throw new Error('No se encontro el elemento #root')
 
+// El HTML trae ya el contenido, para los buscadores y para quien no tenga JavaScript.
+// Aqui se vacia y se pinta la web viva, asi que se ve y arranca igual que siempre
+container.replaceChildren()
+document.documentElement.classList.remove('arrancando')
+
 createRoot(container).render(
   <StrictMode>
     <App />

@@ -106,7 +106,7 @@ const conCortes = (texto: string) => texto.replace(/\p{L}+/gu, (palabra) => CORT
 
 function claseBoton(activo: boolean) {
   return [
-    'flex cursor-pointer items-center px-1 py-1.5 text-left font-mono text-[0.85rem] uppercase leading-tight tracking-normal',
+    'flex cursor-pointer items-center px-[3px] py-1.5 text-left font-mono text-[length:var(--letra,15px)] uppercase leading-tight tracking-[-0.02em]',
     // Cada entrada conserva el alto de una fila de doce y el resto de la
     // columna queda vacio
     'flex-none basis-[calc(100%/12)]',
@@ -2262,6 +2262,8 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   // En movil el logo y los botones llegan hasta el marco de la imagen. El tope es para
   // el movil tumbado, donde el marco queda muy lejos y el logo se comeria el sitio del menu
   const logoJunto = Math.min(borde.caja, 110)
+  // La letra de los botones, lo mas grande que deja el ancho: caben 7 letras por linea
+  const letraMenu = { '--letra': `${Math.min(20, (logoJunto - 9) / 4.1).toFixed(1)}px` } as CSSProperties
 
   return (
     <div className="relative min-h-dvh overflow-hidden">
@@ -2278,7 +2280,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           esEscritorio && !pantallaCompleta
             ? { left: borde.izq }
             : borde.arriba > 0
-              ? { top: Math.max(66, borde.arriba, logoJunto + 8), width: logoJunto }
+              ? { top: Math.max(66, borde.arriba, logoJunto + 8), width: logoJunto, ...letraMenu }
               : undefined
         }
         className={[

@@ -92,9 +92,18 @@ function subInicial(ruta: Destino | null) {
 }
 
 // Los dos menus comparten aspecto: se saca aqui para no repetir las clases
+// Chrome no parte con guion las palabras inglesas que empiezan por mayuscula: en el
+// menu se le dice por donde, con un guion que solo se ve si hace falta
+const CORTES: Record<string, string> = {
+  Introduction: 'Intro\u00adduction',
+  Webcomics: 'Web\u00adcomics',
+  Celestial: 'Celes\u00adtial'
+}
+const conCortes = (texto: string) => texto.replace(/[A-Z][a-z]+/g, (palabra) => CORTES[palabra] ?? palabra)
+
 function claseBoton(activo: boolean) {
   return [
-    'flex cursor-pointer items-center rounded-sm px-1.5 py-1 text-left font-mono text-[0.66rem] uppercase leading-tight tracking-[0.08em]',
+    'flex cursor-pointer items-center rounded-sm px-1 py-1 text-left font-mono text-[0.85rem] uppercase leading-tight tracking-normal',
     // Cada entrada conserva el alto de una fila de doce y el resto de la
     // columna queda vacio
     'flex-none basis-[calc(100%/12)]',
@@ -121,12 +130,9 @@ function EscenaIntroduccion({
   titulo: string
   bloques: { titulo: string; texto: string }[]
 }) {
-  const ALTO = 213
-  const HUECO = 36
-  const LOGO_Y = 70
+  // El logo toca el borde de arriba del marco y los textos se reparten el resto
   const LOGO_LADO = 720
-  // El primer bloque arranca un hueco por debajo de la base del logo
-  const PRIMERA = LOGO_Y + LOGO_LADO + 44
+  const ALTO = 1606
 
   return (
     <svg
@@ -137,24 +143,20 @@ function EscenaIntroduccion({
     >
       <rect width="720" height="1606" fill="var(--color-fondo)" />
 
-      <image x="0" y={LOGO_Y} width={LOGO_LADO} height={LOGO_LADO} href="/logo-tajopages.webp" />
+      <image x="0" y="0" width={LOGO_LADO} height={LOGO_LADO} href="/logo-tajopages.webp" />
 
-      {bloques.map((bloque, i) => (
-        <foreignObject
-          key={bloque.titulo}
-          x="70"
-          y={PRIMERA + i * (ALTO + HUECO)}
-          width="580"
-          height={ALTO}
-        >
-          <div className="flex h-full w-full flex-col justify-center">
-            <h2 className="font-mono text-[34px] uppercase leading-tight tracking-[2px] text-accent">
-              {bloque.titulo}
-            </h2>
-            <p className="mt-3 text-[31px] leading-[1.5] text-ink/80">{bloque.texto}</p>
-          </div>
-        </foreignObject>
-      ))}
+      <foreignObject x="44" y={LOGO_LADO} width="632" height={ALTO - LOGO_LADO}>
+        <div className="flex h-full w-full flex-col justify-evenly">
+          {bloques.map((bloque) => (
+            <div key={bloque.titulo}>
+              <h2 className="font-mono text-[46px] uppercase leading-tight tracking-[2px] text-accent">
+                {bloque.titulo}
+              </h2>
+              <p className="mt-2 text-[43px] leading-[1.38] text-ink/80">{bloque.texto}</p>
+            </div>
+          ))}
+        </div>
+      </foreignObject>
     </svg>
   )
 }
@@ -1496,7 +1498,7 @@ function LectorComic({ comic }: { comic: string }) {
               <div className={`min-h-0 flex-1 overflow-y-auto ${SIN_BARRA}`} style={{ padding: '7cqw 6cqw' }}>
                 <h2
                   className="text-center font-mono uppercase text-muted"
-                  style={{ fontSize: '4.5cqw', letterSpacing: '0.3em', lineHeight: 1 }}
+                  style={{ fontSize: '6cqw', letterSpacing: '0.3em', lineHeight: 1 }}
                 >
                   {t('lector.indice')}
                 </h2>
@@ -1511,13 +1513,13 @@ function LectorComic({ comic }: { comic: string }) {
                       >
                         <span
                           className="shrink-0 text-right font-mono text-muted"
-                          style={{ width: '10cqw', fontSize: '4.5cqw', letterSpacing: '0.1em', lineHeight: 1 }}
+                          style={{ width: '12cqw', fontSize: '5.6cqw', letterSpacing: '0.1em', lineHeight: 1 }}
                         >
                           {ROMANOS[i]}
                         </span>
                         <span
                           className="uppercase"
-                          style={{ fontSize: '6cqw', letterSpacing: '0.04em', lineHeight: 1.2 }}
+                          style={{ fontSize: '7.6cqw', letterSpacing: '0.04em', lineHeight: 1.2 }}
                         >
                           {t(`capitulos.${comic}.${i + 1}`)}
                         </span>
@@ -1986,7 +1988,7 @@ function BloqueCorreo() {
       <a
         href={`mailto:${CORREO}`}
         className="break-all font-mono text-crema underline decoration-accent/70 underline-offset-4 transition-colors hover:text-accent"
-        style={{ fontSize: '5cqw', letterSpacing: '0.04em' }}
+        style={{ fontSize: '6.6cqw', letterSpacing: 0 }}
       >
         {CORREO}
       </a>
@@ -1994,7 +1996,7 @@ function BloqueCorreo() {
         type="button"
         onClick={copiar}
         className="cursor-pointer border border-accent bg-accent font-mono uppercase text-deep transition-colors hover:border-crema hover:bg-crema"
-        style={{ fontSize: '4cqw', letterSpacing: '0.1em', padding: '1.5cqw 3cqw' }}
+        style={{ fontSize: '4.9cqw', letterSpacing: '0.04em', padding: '2cqw 3cqw' }}
       >
         {copiado ? t('contacto.copiado') : t('contacto.copiar')}
       </button>
@@ -2013,7 +2015,7 @@ function PantallaContacto() {
     >
       <ImagenConSpinner
         caja="w-full shrink-0"
-        estiloCaja={{ height: '31cqh', marginTop: '5cqw' }}
+        estiloCaja={{ height: '31cqh' }}
         src="/contacto.webp"
         alt={t('contacto.titulo')}
         width={900}
@@ -2023,11 +2025,11 @@ function PantallaContacto() {
       <div style={{ padding: '6cqw' }}>
         <h2
           className="font-mono uppercase text-accent"
-          style={{ fontSize: '7cqw', letterSpacing: '0.08em', marginBottom: '4cqw' }}
+          style={{ fontSize: '8.5cqw', letterSpacing: '0.08em', marginBottom: '3cqw' }}
         >
           {t('contacto.titulo')}
         </h2>
-        <p className="text-ink/80" style={{ fontSize: '6cqw', lineHeight: 1.65 }}>
+        <p className="text-ink/80" style={{ fontSize: '7cqw', lineHeight: 1.5 }}>
           {t('contacto.texto')}
         </p>
         <BloqueCorreo />
@@ -2058,7 +2060,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   const logoIntro = useRef<HTMLImageElement>(null)
   const logoCabecera = useRef<HTMLImageElement>(null)
   const sloganIntro = useRef<HTMLParagraphElement>(null)
-  const sloganCabecera = useRef<HTMLParagraphElement>(null)
+  const sloganCabecera = useRef<HTMLSpanElement>(null)
   const [viaje, setViaje] = useState<string | undefined>(undefined)
   const [viajeSlogan, setViajeSlogan] = useState<string | undefined>(undefined)
 
@@ -2251,6 +2253,11 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     if (canonical) canonical.href = url
   }, [language, seccion, subActiva, nombreActual, rutaSub, t])
 
+  // En movil el logo llega hasta el marco de la imagen, que empieza 70px (el ancho
+  // del menu) a la derecha de borde.izq. El tope es para el movil tumbado, donde
+  // el marco queda muy lejos y el logo se comeria el sitio del menu
+  const logoJunto = Math.min(borde.izq + 70, 110)
+
   return (
     <div className="relative min-h-dvh overflow-hidden">
 
@@ -2265,8 +2272,8 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         style={
           esEscritorio && !pantallaCompleta
             ? { left: borde.izq }
-            : borde.arriba > 66
-              ? { top: borde.arriba }
+            : borde.arriba > 0
+              ? { top: Math.max(66, borde.arriba, logoJunto + 8) }
               : undefined
         }
         className={[
@@ -2287,7 +2294,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                   className={claseBoton(activo)}
                 >
                   <span className={i === 0 ? undefined : 'min-w-0 hyphens-auto break-words'}>
-                    {entrada.sub === null ? `<< ${t(entrada.clave)}` : t(entrada.clave)}
+                    {entrada.sub === null ? `<< ${t(entrada.clave)}` : conCortes(t(entrada.clave))}
                   </span>
                 </a>
               )
@@ -2300,7 +2307,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                 className={claseBoton(i === seccion)}
               >
                 <span className="min-w-0 hyphens-auto break-words">
-                  {abreSubmenu(i) ? `${t(`secciones.v${i}`)} >>` : t(`secciones.v${i}`)}
+                  {conCortes(t(`secciones.v${i}`)) + (abreSubmenu(i) ? ' >>' : '')}
                 </span>
               </a>
             ))}
@@ -2351,7 +2358,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           esEscritorio && !pantallaCompleta
             ? { left: borde.izq }
             : borde.arriba > 0
-              ? { width: borde.arriba, height: borde.arriba }
+              ? { width: Math.max(borde.arriba, logoJunto), height: Math.max(borde.arriba, logoJunto) }
               : undefined
         }
         src="/logo-tajopages.webp"
@@ -2365,20 +2372,31 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
       />
 
       <p
-        ref={sloganCabecera}
-        style={esEscritorio && !pantallaCompleta ? { left: borde.izq } : undefined}
+        style={
+          esEscritorio && !pantallaCompleta
+            ? { left: borde.izq }
+            : borde.arriba > 0
+              ? {
+                  left: Math.max(borde.arriba, logoJunto) + 4,
+                  // A media altura entre el borde de arriba y el marco
+                  top: borde.arriba / 2,
+                  // Lo mas grande que cabe entre el logo y las banderas, hasta 23px
+                  fontSize: `min(1.4375rem, calc((100vw - ${Math.max(borde.arriba, logoJunto) + 107}px) / 7.3))`
+                }
+              : undefined
+        }
         className={[
-          // Va en dos lineas en los dos tamanios. En movil, centrado en la misma
-          // altura que el selector de idioma, que tiene su centro en 35px
-          'absolute left-[72px] right-[110px] top-[35px] z-10 -translate-y-1/2 text-center font-mono text-[1.05rem] uppercase leading-tight tracking-[0.06em] text-crema',
+          // En movil va en dos lineas, centrado en el hueco entre el logo y las
+          // banderas, y a la misma altura que ellas
+          'absolute left-[84px] right-[99px] top-[29px] z-10 -translate-y-1/2 pl-[0.06em] text-center font-mono text-[1.05rem] uppercase leading-[1.1] tracking-[0.06em] text-crema',
           // En escritorio va en una linea y centrado en el hueco entre el logo, que
           // acaba en 263, y el menu, que empieza en 329: 66px de hueco para 22 de texto
-          'sm:left-0 sm:ml-[14px] sm:right-auto sm:top-[285px] sm:w-[263px] sm:translate-y-0 sm:text-[1.09rem] sm:tracking-[0em]',
+          'sm:left-0 sm:ml-[14px] sm:right-auto sm:top-[285px] sm:w-[263px] sm:translate-y-0 sm:pl-0 sm:text-[1.09rem] sm:leading-tight sm:tracking-[0em]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
         {/* El bloque va centrado en su hueco y las dos lineas alineadas entre si */}
-        <span className="inline-block text-left">
+        <span ref={sloganCabecera} className="inline-block text-left align-top">
           {t('hero.slogan').split(' ')[0]}
           {/* En escritorio el salto se oculta y queda el espacio, en una sola linea */}
           <br className="sm:hidden" />{' '}
@@ -2417,7 +2435,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
               ref={sloganIntro}
               style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'mt-6 origin-top-left whitespace-pre-line text-center font-mono text-base uppercase leading-relaxed tracking-[0.2em] text-crema sm:text-2xl',
+                'mt-6 w-min origin-top-left min-[900px]:w-max whitespace-pre-line text-center font-mono text-[min(2rem,9.2vw)] uppercase leading-tight tracking-[0.2em] text-crema sm:text-5xl',
                 intro === 'dentro'
                   ? 'intro-slogan'
                   : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -2429,7 +2447,15 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         </>
       )}
 
-      <header style={esEscritorio && !pantallaCompleta ? { left: borde.der } : undefined} className="absolute right-1 top-[21px] z-20 sm:right-auto sm:top-4">
+      {/* A la derecha de la imagen; si no caben las dos banderas en fila, una debajo de otra */}
+      <header
+        style={
+          esEscritorio && !pantallaCompleta
+            ? { left: `min(${borde.der}px, calc(100vw - 70px))`, maxWidth: `max(70px, calc(100vw - ${borde.der}px))` }
+            : undefined
+        }
+        className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo sm:right-auto sm:top-4"
+      >
         <LanguageSwitcher caminoEn={(idioma) => rutaDe(idioma, seccion, subActiva)} />
       </header>
 
@@ -2439,10 +2465,10 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           esEscritorio && !pantallaCompleta
             ? { left: borde.der + SEPARACION, maxWidth: borde.ancho }
             : undefined
-        } className="absolute bottom-1 left-[70px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[0.7rem] tracking-[0.1em] text-muted/70 sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-xs">
+        } className="absolute bottom-1 left-[70px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[min(0.9rem,calc((100vw-84px)/21.6))] leading-[1.3] tracking-[0.03em] text-muted/70 sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-xs sm:leading-4 sm:tracking-[0.1em]">
         <span className="order-2 flex items-center whitespace-nowrap">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5 text-[0.6rem] sm:text-xs">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap">By<a href="https://iamjosepunto.github.io" target="_blank" rel="noopener noreferrer" className="text-crema/80 transition-colors hover:text-crema">IamJosePunto.GitHub.io</a>
+          <span className="ml-1.5">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap">By<a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="text-crema/80 transition-colors hover:text-crema">IamJosePunto.dev</a>
         </span>
       </footer>
     </div>

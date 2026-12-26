@@ -92,26 +92,31 @@ function subInicial(ruta: Destino | null) {
 }
 
 // Los dos menus comparten aspecto: se saca aqui para no repetir las clases
-// Chrome no parte con guion las palabras inglesas que empiezan por mayuscula: en el
-// menu se le dice por donde, con un guion que solo se ve si hace falta
+// No todos los navegadores saben partir palabras con guion (depende de que tengan el
+// diccionario del idioma): en el menu se les dice por donde, con un guion que solo se
+// ve si hace falta
 const CORTES: Record<string, string> = {
+  Introducción: 'Intro\u00adducción',
+  Contacto: 'Con\u00adtacto',
   Introduction: 'Intro\u00adduction',
   Webcomics: 'Web\u00adcomics',
   Celestial: 'Celes\u00adtial'
 }
-const conCortes = (texto: string) => texto.replace(/[A-Z][a-z]+/g, (palabra) => CORTES[palabra] ?? palabra)
+const conCortes = (texto: string) => texto.replace(/\p{L}+/gu, (palabra) => CORTES[palabra] ?? palabra)
 
 function claseBoton(activo: boolean) {
   return [
-    'flex cursor-pointer items-center rounded-sm px-1 py-1 text-left font-mono text-[0.85rem] uppercase leading-tight tracking-normal',
+    'flex cursor-pointer items-center px-1 py-1.5 text-left font-mono text-[0.85rem] uppercase leading-tight tracking-normal',
     // Cada entrada conserva el alto de una fila de doce y el resto de la
     // columna queda vacio
     'flex-none basis-[calc(100%/12)]',
     'transition-colors sm:px-3 sm:py-2 sm:text-[1.05rem] sm:tracking-[0.14em]',
-    'border-y border-y-crema border-l-[3px]',
+    // Con volumen: luz arriba y sombra abajo, como los de ap3c.app
+    'rounded-[4px] border-y border-y-crema border-l-[3px]',
+    'shadow-[inset_0_3px_0_rgb(255_255_255/0.28),inset_0_-4px_0_rgb(0_0_0/0.35)]',
     activo
       ? 'border-l-accent bg-logo text-crema'
-      : 'border-l-transparent text-muted hover:border-l-line hover:text-crema'
+      : 'border-l-transparent bg-line text-crema hover:border-l-accent'
   ].join(' ')
 }
 
@@ -2053,7 +2058,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   )
   const [pantallaCompleta, setPantallaCompleta] = useState(false)
   const menu = useRef<HTMLElement>(null)
-  const [borde, setBorde] = useState({ izq: 0, der: 0, ancho: 0, arriba: 0 })
+  const [borde, setBorde] = useState({ izq: 0, der: 0, ancho: 0, arriba: 0, caja: 0 })
   const [esEscritorio, setEsEscritorio] = useState(false)
   const zonaImagen = useRef<HTMLDivElement>(null)
   const pie = useRef<HTMLElement>(null)
@@ -2138,6 +2143,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
       const r = z.getBoundingClientRect()
       setBorde({
         izq: Math.round(r.left - n.offsetWidth),
+        caja: Math.round(r.left),
         der: Math.round(r.right),
         ancho: n.offsetWidth,
         // El alto libre que queda por encima de la caja: en movil es lo que ocupa el logo
@@ -2253,10 +2259,9 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     if (canonical) canonical.href = url
   }, [language, seccion, subActiva, nombreActual, rutaSub, t])
 
-  // En movil el logo llega hasta el marco de la imagen, que empieza 70px (el ancho
-  // del menu) a la derecha de borde.izq. El tope es para el movil tumbado, donde
-  // el marco queda muy lejos y el logo se comeria el sitio del menu
-  const logoJunto = Math.min(borde.izq + 70, 110)
+  // En movil el logo y los botones llegan hasta el marco de la imagen. El tope es para
+  // el movil tumbado, donde el marco queda muy lejos y el logo se comeria el sitio del menu
+  const logoJunto = Math.min(borde.caja, 110)
 
   return (
     <div className="relative min-h-dvh overflow-hidden">
@@ -2273,11 +2278,11 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           esEscritorio && !pantallaCompleta
             ? { left: borde.izq }
             : borde.arriba > 0
-              ? { top: Math.max(66, borde.arriba, logoJunto + 8) }
+              ? { top: Math.max(66, borde.arriba, logoJunto + 8), width: logoJunto }
               : undefined
         }
         className={[
-          'absolute bottom-[44px] left-0 top-[66px] z-10 flex w-[70px] flex-col sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3 sm:pr-1',
+          'absolute bottom-[44px] left-0 top-[66px] z-10 flex w-[70px] flex-col gap-1 sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3',
           pantallaCompleta ? 'hidden' : ''
         ].join(' ')}
       >

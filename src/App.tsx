@@ -1,5 +1,5 @@
 ﻿// UBICACION: src/App.tsx
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type {
   ComponentProps,
   CSSProperties,
@@ -46,6 +46,14 @@ const AVISO_TECLADO = 'tajopages.aviso-teclado'
 
 // Aire entre el borde derecho de la imagen y lo que se apoya en ella
 const SEPARACION = 5
+
+// Ancho del logo y de los botones en tableta en vertical. Es el left-[172px] de la imagen y del pie, y sale tambien
+// en el noscript de index.html
+const ANCHO_TABLETA = 172
+
+// Ancho del logo, del eslogan y de los botones en ordenador, en tableta en horizontal y en el movil tumbado: el de
+// CÓMICS WEB >> en una linea. Es el pc:w-[189px] de los tres
+const ANCHO_MENU = 189
 
 const OG_LOCALES: Record<string, string> = {
   es: 'es_ES',
@@ -106,11 +114,11 @@ const conCortes = (texto: string) => texto.replace(/\p{L}+/gu, (palabra) => CORT
 
 function claseBoton(activo: boolean) {
   return [
-    'flex cursor-pointer items-center px-[3px] py-1.5 text-left font-mono text-[length:var(--letra,15px)] uppercase leading-tight tracking-[-0.02em]',
+    'flex cursor-pointer items-center px-[3px] tableta:px-2 py-1.5 text-left font-mono text-[length:var(--letra,15px)] uppercase leading-tight tracking-[-0.02em]',
     // Cada entrada conserva el alto de una fila de doce y el resto de la
     // columna queda vacio
     'flex-none basis-[calc(100%/12)]',
-    'transition-colors sm:px-3 sm:py-2 sm:text-[1.05rem] sm:tracking-[0.14em]',
+    'transition-colors pc:px-3 pc:py-2 pc:text-[1.05rem] pc:tracking-[0.14em]',
     // Con volumen: luz arriba y sombra abajo, como los de ap3c.app
     'rounded-[4px] border-y border-y-crema border-l-[3px]',
     'shadow-[inset_0_3px_0_rgb(255_255_255/0.28),inset_0_-4px_0_rgb(0_0_0/0.35)]',
@@ -1082,7 +1090,7 @@ function LectorComic({ comic }: { comic: string }) {
   }, [leyendo, ultima])
 
   useEffect(() => {
-    const consulta = window.matchMedia('(min-width: 640px)')
+    const consulta = window.matchMedia('(min-width: 640px) and (min-aspect-ratio: 6/5)')
     const mirar = () => setConTeclado(consulta.matches)
     mirar()
     consulta.addEventListener('change', mirar)
@@ -2058,8 +2066,9 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   )
   const [pantallaCompleta, setPantallaCompleta] = useState(false)
   const menu = useRef<HTMLElement>(null)
-  const [borde, setBorde] = useState({ izq: 0, der: 0, ancho: 0, arriba: 0, caja: 0 })
+  const [borde, setBorde] = useState({ izq: 0, der: 0, ancho: 0, arriba: 0, caja: 0, ordenador: false })
   const [esEscritorio, setEsEscritorio] = useState(false)
+  const [esTableta, setEsTableta] = useState(false)
   const zonaImagen = useRef<HTMLDivElement>(null)
   const pie = useRef<HTMLElement>(null)
   const logoIntro = useRef<HTMLImageElement>(null)
@@ -2067,7 +2076,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   const sloganIntro = useRef<HTMLParagraphElement>(null)
   const sloganCabecera = useRef<HTMLSpanElement>(null)
   const [viaje, setViaje] = useState<string | undefined>(undefined)
-  const [viajeSlogan, setViajeSlogan] = useState<string | undefined>(undefined)
+  const [viajeSlogan, setViajeSlogan] = useState<(string | undefined)[]>([])
 
   // La presentacion entra, se mantiene el tiempo de leer el eslogan, y se corta
   // sola o con cualquier clic o tecla
@@ -2104,8 +2113,14 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
       a && b ? `translate(${b.left - a.left}px, ${b.top - a.top}px) scale(${b.width / a.width})` : undefined
 
     setViaje(recorrido(logoIntro.current?.getBoundingClientRect(), logoCabecera.current?.getBoundingClientRect()))
+    // En la presentacion el eslogan va en una linea si cabe y arriba va en dos: cada mitad vuela a su sitio
     setViajeSlogan(
-      recorrido(sloganIntro.current?.getBoundingClientRect(), sloganCabecera.current?.getBoundingClientRect())
+      [0, 1].map((i) =>
+        recorrido(
+          sloganIntro.current?.querySelectorAll('span')[i]?.getBoundingClientRect(),
+          sloganCabecera.current?.querySelectorAll('span')[i]?.getBoundingClientRect()
+        )
+      )
     )
   }, [intro])
 
@@ -2127,11 +2142,19 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
 
   // En escritorio todo se agrupa en un escenario del ancho de menu mas imagen
   useEffect(() => {
-    const consulta = window.matchMedia('(min-width: 640px)')
-    const mirar = () => setEsEscritorio(consulta.matches)
+    const consulta = window.matchMedia('(min-width: 640px) and (min-aspect-ratio: 6/5)')
+    const vertical = window.matchMedia('(min-width: 640px) and (max-aspect-ratio: 1199/1000)')
+    const mirar = () => {
+      setEsEscritorio(consulta.matches)
+      setEsTableta(vertical.matches)
+    }
     mirar()
     consulta.addEventListener('change', mirar)
-    return () => consulta.removeEventListener('change', mirar)
+    vertical.addEventListener('change', mirar)
+    return () => {
+      consulta.removeEventListener('change', mirar)
+      vertical.removeEventListener('change', mirar)
+    }
   }, [])
 
   // Los bordes del grupo salen de la imagen, que no se mueve de su sitio
@@ -2147,7 +2170,9 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         der: Math.round(r.right),
         ancho: n.offsetWidth,
         // El alto libre que queda por encima de la caja: en movil es lo que ocupa el logo
-        arriba: Math.round(r.top)
+        arriba: Math.round(r.top),
+        // Desde 1200px de ancho no es una tableta: el pie va mas grande
+        ordenador: window.innerWidth >= 1200
       })
     }
     const observador = new ResizeObserver(medir)
@@ -2260,8 +2285,10 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   }, [language, seccion, subActiva, nombreActual, rutaSub, t])
 
   // En movil el logo y los botones llegan hasta el marco de la imagen. El tope es para
-  // el movil tumbado, donde el marco queda muy lejos y el logo se comeria el sitio del menu
-  const logoJunto = Math.min(borde.caja, 110)
+  // el movil tumbado, donde el marco queda muy lejos y el logo se comeria el sitio del menu.
+  // En tableta en vertical van al ancho del texto mas largo (CÓMICS WEB >>), pegados al marco y con el conjunto centrado
+  const logoJunto = esTableta ? ANCHO_TABLETA : Math.min(borde.caja, 110)
+  const izqTableta = esTableta ? borde.caja - ANCHO_TABLETA : 0
   // La letra de los botones, lo mas grande que deja el ancho: caben 7 letras por linea
   const letraMenu = { '--letra': `${Math.min(20, (logoJunto - 9) / 4.1).toFixed(1)}px` } as CSSProperties
 
@@ -2278,13 +2305,13 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         // En movil arranca justo debajo del logo, que crece con la pantalla
         style={
           esEscritorio && !pantallaCompleta
-            ? { left: borde.izq }
+            ? { left: borde.caja - ANCHO_MENU }
             : borde.arriba > 0
-              ? { top: Math.max(66, borde.arriba, logoJunto + 8), width: logoJunto, ...letraMenu }
+              ? { top: Math.max(66, borde.arriba, logoJunto + 8), left: izqTableta, width: logoJunto, ...letraMenu }
               : undefined
         }
         className={[
-          'absolute bottom-[44px] left-0 top-[66px] z-10 flex w-[70px] flex-col gap-1 sm:bottom-[60px] sm:top-[329px] sm:w-[279px] sm:pl-3',
+          'absolute bottom-[44px] left-0 top-[66px] z-10 flex w-[70px] flex-col gap-1 pc:bottom-[60px] pc:top-[266px] pc:w-[189px] apaisado:bottom-auto apaisado:top-[calc(var(--logo)+37.8px)] apaisado:h-[calc((100dvh-var(--logo)-41.8px)/0.7)] apaisado:origin-top-right apaisado:scale-70',
           pantallaCompleta ? 'hidden' : ''
         ].join(' ')}
       >
@@ -2300,8 +2327,8 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                   aria-current={activo ? 'true' : undefined}
                   className={claseBoton(activo)}
                 >
-                  <span className={i === 0 ? undefined : 'min-w-0 hyphens-auto break-words'}>
-                    {entrada.sub === null ? `<< ${t(entrada.clave)}` : conCortes(t(entrada.clave))}
+                  <span className={i === 0 ? undefined : 'min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words'}>
+                    {entrada.sub === null ? `<< ${t(entrada.clave)}` : conCortes(esTableta || esEscritorio ? t(entrada.clave).replace('-', '-\u2060') : t(entrada.clave))}
                   </span>
                 </a>
               )
@@ -2313,7 +2340,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                 aria-current={i === seccion ? 'true' : undefined}
                 className={claseBoton(i === seccion)}
               >
-                <span className="min-w-0 hyphens-auto break-words">
+                <span className="min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words">
                   {conCortes(t(`secciones.v${i}`)) + (abreSubmenu(i) ? ' >>' : '')}
                 </span>
               </a>
@@ -2325,7 +2352,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         className={
           pantallaCompleta
             ? 'fixed inset-0 z-40 bg-fondo'
-            : 'absolute bottom-[48px] left-[70px] right-0 top-[58px] m-auto aspect-[720/1606] h-[min(calc(100dvh-106px),calc((100vw-70px)*2.2306))] sm:bottom-0 sm:left-[220px] sm:top-0 sm:mx-auto sm:my-0 sm:h-dvh'
+            : 'absolute bottom-[48px] left-[70px] right-0 top-[58px] m-auto aspect-[720/1606] h-[min(calc(100dvh-106px),calc((100vw-70px)*2.2306))] tableta:left-[172px] tableta:h-[min(calc(100dvh-106px),calc((100vw-172px)*2.2306))] pc:bottom-0 pc:left-[220px] pc:top-0 pc:mx-auto pc:my-0 pc:h-dvh'
         }
       >
         {conEscena && (
@@ -2363,9 +2390,9 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         ref={logoCabecera}
         style={
           esEscritorio && !pantallaCompleta
-            ? { left: borde.izq }
+            ? { left: borde.caja - ANCHO_MENU }
             : borde.arriba > 0
-              ? { width: Math.max(borde.arriba, logoJunto), height: Math.max(borde.arriba, logoJunto) }
+              ? { left: izqTableta, width: Math.max(borde.arriba, logoJunto), height: Math.max(borde.arriba, logoJunto) }
               : undefined
         }
         src="/logo-tajopages.webp"
@@ -2373,7 +2400,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         width={800}
         height={800}
         className={[
-          'absolute left-0 top-0 z-10 w-[68px] sm:ml-[14px] sm:w-[263px]',
+          'absolute left-0 top-0 z-10 w-[68px] pc:w-[189px] apaisado:ml-[calc(122.85px-var(--logo)/2)] apaisado:w-[var(--logo)]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       />
@@ -2381,14 +2408,15 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
       <p
         style={
           esEscritorio && !pantallaCompleta
-            ? { left: borde.izq }
+            ? { left: borde.caja - ANCHO_MENU }
             : borde.arriba > 0
               ? {
-                  left: Math.max(borde.arriba, logoJunto) + 4,
+                  left: izqTableta + Math.max(borde.arriba, logoJunto) + 4,
+                  ...(esTableta ? { right: `calc(100vw - ${borde.der - 99}px)` } : {}),
                   // A media altura entre el borde de arriba y el marco
                   top: borde.arriba / 2,
-                  // Lo mas grande que cabe entre el logo y las banderas, hasta 23px
-                  fontSize: `min(1.4375rem, calc((100vw - ${Math.max(borde.arriba, logoJunto) + 107}px) / 7.3))`
+                  // Un poco menos de lo que cabe entre el logo y las banderas, hasta 21px; en tableta en vertical, hasta 23px
+                  fontSize: `min(${esTableta ? 1.4375 : 1.3125}rem, calc((${esTableta ? `${borde.der}px` : '100vw'} - ${izqTableta + Math.max(borde.arriba, logoJunto) + 107}px) / ${esTableta ? 7.3 : 8}))`
                 }
               : undefined
         }
@@ -2396,18 +2424,17 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           // En movil va en dos lineas, centrado en el hueco entre el logo y las
           // banderas, y a la misma altura que ellas
           'absolute left-[84px] right-[99px] top-[29px] z-10 -translate-y-1/2 pl-[0.06em] text-center font-mono text-[1.05rem] uppercase leading-[1.1] tracking-[0.06em] text-crema',
-          // En escritorio va en una linea y centrado en el hueco entre el logo, que
-          // acaba en 263, y el menu, que empieza en 329: 66px de hueco para 22 de texto
-          'sm:left-0 sm:ml-[14px] sm:right-auto sm:top-[285px] sm:w-[263px] sm:translate-y-0 sm:pl-0 sm:text-[1.09rem] sm:leading-tight sm:tracking-[0em]',
+          // En escritorio va tambien en dos lineas, centrado en el hueco entre el logo, que
+          // acaba en 189, y el menu, que empieza en 266
+          'pc:left-0 pc:right-auto pc:top-[204px] pc:w-[189px] pc:translate-y-0 pc:pl-0 pc:text-[22px] pc:leading-[1.05] pc:tracking-[0em] pc:min-[1200px]:top-[200px] pc:min-[1200px]:text-[26px] apaisado:top-[calc(var(--logo)+2.8px)] apaisado:origin-top-right apaisado:scale-70',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
       >
         {/* El bloque va centrado en su hueco y las dos lineas alineadas entre si */}
         <span ref={sloganCabecera} className="inline-block text-left align-top">
-          {t('hero.slogan').split(' ')[0]}
-          {/* En escritorio el salto se oculta y queda el espacio, en una sola linea */}
-          <br className="sm:hidden" />{' '}
-          {t('hero.slogan').split(' ').slice(1).join(' ')}
+          <span className="inline-block">{t('hero.slogan').split(' ')[0]}</span>
+          <br />{' '}
+          <span className="inline-block">{t('hero.slogan').split(' ').slice(1).join(' ')}</span>
         </span>
       </p>
 
@@ -2432,7 +2459,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
               height={800}
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'w-full max-w-none sm:w-[480px]',
+                'w-full max-w-none pc:w-[480px] apaisado:w-[calc(100dvh-24px-5.5vw)]',
                 intro === 'dentro'
                   ? 'intro-logo origin-center'
                   : 'origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -2440,15 +2467,25 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
             />
             <p
               ref={sloganIntro}
-              style={intro === 'saliendo' ? { transform: viajeSlogan } : undefined}
               className={[
-                'mt-6 w-min origin-top-left min-[900px]:w-max whitespace-pre-line text-center font-mono text-[min(2rem,9.2vw)] uppercase leading-tight tracking-[0.2em] text-crema sm:text-5xl',
-                intro === 'dentro'
-                  ? 'intro-slogan'
-                  : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
+                'mt-6 w-min min-[900px]:w-max tableta:w-max whitespace-pre-line text-center font-mono text-[min(2rem,9.2vw)] uppercase leading-tight tracking-[0.2em] text-crema pc:text-5xl apaisado:mt-2 apaisado:w-max apaisado:text-[4vw] apaisado:leading-tight',
+                intro === 'dentro' ? 'intro-slogan' : ''
               ].join(' ')}
             >
-              {t('hero.slogan')}
+              {[t('hero.slogan').split(' ')[0], t('hero.slogan').split(' ').slice(1).join(' ')].map((mitad, i) => (
+                <Fragment key={i}>
+                  {i === 1 && ' '}
+                  <span
+                    style={intro === 'saliendo' ? { transform: viajeSlogan[i] } : undefined}
+                    className={[
+                      'inline-block origin-top-left',
+                      intro === 'dentro' ? '' : 'transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
+                    ].join(' ')}
+                  >
+                    {mitad}
+                  </span>
+                </Fragment>
+              ))}
             </p>
           </div>
         </>
@@ -2459,9 +2496,11 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         style={
           esEscritorio && !pantallaCompleta
             ? { left: `min(${borde.der}px, calc(100vw - 70px))`, maxWidth: `max(70px, calc(100vw - ${borde.der}px))` }
-            : undefined
+            : esTableta
+              ? { right: `calc(100vw - ${borde.der - 4}px)` }
+              : undefined
         }
-        className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo sm:right-auto sm:top-4"
+        className="absolute right-1 top-[5px] z-20 rounded-lg bg-fondo pc:right-auto pc:top-4 apaisado:top-2 apaisado:w-max apaisado:max-w-none! apaisado:origin-top-left apaisado:scale-50"
       >
         <LanguageSwitcher caminoEn={(idioma) => rutaDe(idioma, seccion, subActiva)} />
       </header>
@@ -2470,12 +2509,20 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         ref={pie}
         style={
           esEscritorio && !pantallaCompleta
-            ? { left: borde.der + SEPARACION, maxWidth: borde.ancho }
+            ? {
+                left: borde.der + SEPARACION,
+                // El sitio que queda hasta el borde: si no cabe en una linea, parte en dos
+                maxWidth: `calc((100vw - ${borde.der + SEPARACION + 4}px) / var(--pie, 1))`,
+                // En el ordenador, a 21px o lo justo para que «Todos los derechos» quepa en una linea
+                ...(borde.ordenador
+                  ? { fontSize: `min(1.3125rem, calc((100vw - ${borde.der + SEPARACION + 4}px) / 14.8))`, lineHeight: 1.25, letterSpacing: '0.02em' }
+                  : { fontSize: `min(0.75rem, calc((100vw - ${borde.der + SEPARACION + 4}px) / 11.6))` })
+              }
             : undefined
-        } className="absolute bottom-1 left-[70px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[min(0.9rem,calc((100vw-84px)/21.6))] leading-[1.3] tracking-[0.03em] text-muted/70 sm:bottom-2 sm:left-2 sm:right-auto sm:items-start sm:text-left sm:text-xs sm:leading-4 sm:tracking-[0.1em]">
-        <span className="order-2 flex items-center whitespace-nowrap">
+        } className="absolute bottom-1 left-[70px] tableta:left-[172px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[min(0.9rem,calc((100vw-84px)/21.6))] leading-[1.3] tracking-[0.03em] text-muted/70 pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-xs pc:leading-4 pc:tracking-[0.1em] apaisado:w-max apaisado:origin-bottom-left apaisado:scale-85 apaisado:[--pie:0.85]">
+        <span className="order-2 flex items-center whitespace-nowrap pc:items-start pc:whitespace-normal">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap">By<a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="text-crema/80 transition-colors hover:text-crema">IamJosePunto.dev</a>
+          <span className="ml-1.5">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap pc:flex-wrap pc:gap-y-0">By<a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="text-crema/80 transition-colors hover:text-crema">IamJosePunto.dev</a>
         </span>
       </footer>
     </div>

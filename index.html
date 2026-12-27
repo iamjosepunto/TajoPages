@@ -74,27 +74,48 @@
         #root > div > p {
           left: calc(max(var(--arriba), var(--junto)) + 4px);
           top: calc(var(--arriba) / 2);
-          font-size: min(1.4375rem, (100vw - 107px - max(var(--arriba), var(--junto))) / 7.3);
+          font-size: min(1.3125rem, (100vw - 107px - max(var(--arriba), var(--junto))) / 8);
         }
-        @media (min-width: 640px) {
+        @media (min-width: 640px) and (max-aspect-ratio: 1199/1000) {
+          #root > div {
+            --alto: min(100dvh - 106px, (100vw - 172px) * 2.2306);
+            --junto: 172px;
+            --lado: calc((100vw - 172px - var(--alto) / 2.2306) / 2);
+          }
+          #root > div > nav,
+          #root > div > img {
+            left: var(--lado);
+          }
+          #root > div > p {
+            left: calc(var(--lado) + 176px);
+            right: calc(var(--lado) + 99px);
+            font-size: min(1.4375rem, (100vw - 2 * var(--lado) - 279px) / 7.3);
+          }
+          #root > div > header {
+            right: calc(var(--lado) + 4px);
+          }
+        }
+        @media (min-width: 640px) and (min-aspect-ratio: 6/5) {
           #root > div {
             --ancho: calc(100dvh * 720 / 1606);
             --izq: calc(220px + (100vw - 220px - var(--ancho)) / 2);
           }
           #root > div > nav {
-            top: 329px;
-            width: 279px;
-            left: calc(var(--izq) - 279px);
+            top: 266px;
+            width: 189px;
+            left: calc(var(--izq) - 189px);
           }
           #root > div > img {
-            width: 263px;
+            width: 189px;
             height: auto;
-            left: calc(var(--izq) - 279px);
+            left: calc(var(--izq) - 189px);
           }
           #root > div > p {
-            top: 285px;
-            left: calc(var(--izq) - 279px);
-            font-size: 1.09rem;
+            top: 204px;
+            width: 189px;
+            left: calc(var(--izq) - 189px);
+            font-size: 22px;
+            line-height: 1.05;
           }
           #root > div > header {
             left: min(var(--izq) + var(--ancho), 100vw - 70px);
@@ -102,7 +123,39 @@
           }
           #root > div > footer {
             left: calc(var(--izq) + var(--ancho) + 5px);
-            max-width: 279px;
+            max-width: calc(100vw - var(--izq) - var(--ancho) - 9px);
+            font-size: min(0.75rem, (100vw - var(--izq) - var(--ancho) - 9px) / 11.6);
+          }
+        }
+        @media (min-width: 1200px) and (min-aspect-ratio: 6/5) {
+          #root > div > footer {
+            font-size: min(1.3125rem, (100vw - var(--izq) - var(--ancho) - 9px) / 14.8);
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+          }
+        }
+        @media (min-width: 640px) and (max-width: 1199px) and (max-height: 599px) and (min-aspect-ratio: 6/5) {
+          #root > div > nav {
+            top: calc(var(--logo) + 37.8px);
+          }
+          #root > div > img {
+            width: var(--logo);
+            margin-left: calc(122.85px - var(--logo) / 2);
+          }
+          #root > div > p {
+            top: calc(var(--logo) + 2.8px);
+          }
+          #root > div > header {
+            top: 8px;
+          }
+          #root > div > footer {
+            max-width: calc((100vw - var(--izq) - var(--ancho) - 9px) / 0.85);
+          }
+        }
+        @media (min-width: 1200px) and (min-aspect-ratio: 6/5) {
+          #root > div > p {
+            top: 200px;
+            font-size: 26px;
           }
         }
       </style>

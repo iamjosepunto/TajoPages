@@ -66,12 +66,17 @@ function caminoDe(idioma: Idioma, indice: number, sub: number | null) {
   return tabla ? `${base}${tabla[idioma][sub]}/` : base
 }
 
+// Direccion oficial de una pagina, la que se le da a los buscadores. La introduccion en espanol es
+// lo mismo que abre la raiz, y Google se queda con la raiz: su direccion oficial es esa. Igual que en App.tsx
+function oficialDe(idioma: Idioma, indice: number, sub: number | null) {
+  return `${DOMINIO}${idioma === 'es' && indice === 0 && sub === null ? '/' : caminoDe(idioma, indice, sub)}`
+}
+
 function paginaDe(plantilla: string, idioma: Idioma, indice: number, sub: number | null = null) {
   const dic = leerDiccionario(idioma)
   const alterno: Idioma = idioma === 'es' ? 'en' : 'es'
   const tabla = subsDe(indice)
-  const camino = caminoDe(idioma, indice, sub)
-  const url = `${DOMINIO}${camino}`
+  const url = oficialDe(idioma, indice, sub)
   // La clave del diccionario es el slug ingles, asi el orden lo manda slugs.json
   const nombre =
     sub === null || !tabla ? dic.secciones[`v${indice}`] : dic.subs[tabla.en[sub]]
@@ -99,8 +104,8 @@ function paginaDe(plantilla: string, idioma: Idioma, indice: number, sub: number
   // hreflang: le dice al buscador que estas dos paginas son la misma en dos idiomas
   const alternas = [
     `<link rel="alternate" hreflang="${idioma}" href="${url}" />`,
-    `<link rel="alternate" hreflang="${alterno}" href="${DOMINIO}${caminoDe(alterno, indice, sub)}" />`,
-    `<link rel="alternate" hreflang="x-default" href="${DOMINIO}${caminoDe('es', indice, sub)}" />`
+    `<link rel="alternate" hreflang="${alterno}" href="${oficialDe(alterno, indice, sub)}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${oficialDe('es', indice, sub)}" />`
   ].join('\n    ')
 
   return html.replace(/<\/head>/i, `  ${alternas}\n  </head>`)
@@ -123,7 +128,7 @@ function sitemapDe() {
   // Una seccion con submenu abre su primera subruta, que ya va en la lista
   const urls = todasLasRutas()
     .filter((r) => r.sub !== null || !abreSubmenu(r.indice))
-    .map((r) => `  <url><loc>${DOMINIO}${caminoDe(r.idioma, r.indice, r.sub)}</loc></url>`)
+    .map((r) => `  <url><loc>${oficialDe(r.idioma, r.indice, r.sub)}</loc></url>`)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
 }
 
@@ -189,11 +194,8 @@ function prerenderizar(): Plugin {
         generadas++
       }
 
-      // La raiz apunta a la primera seccion en espanol para no duplicar contenido
-      const portada = plantilla.replace(
-        /<link\s+rel="canonical"[\s\S]*?\/?>/i,
-        `<link rel="canonical" href="${DOMINIO}${caminoDe('es', 0, null)}" />`
-      )
+      // La raiz es la introduccion en espanol, y su direccion oficial es la propia raiz
+      const portada = paginaDe(plantilla, 'es', 0)
       writeFileSync(
         raiz,
         conContenido(portada, await pintar({ idioma: 'es', indice: 0, sub: null })),

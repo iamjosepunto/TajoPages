@@ -2270,7 +2270,8 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
       seccion === 0 && subActiva === null ? t('meta.title') : `${nombreActual} | ${t('hero.title')}`
     // Cada pagina tiene la suya, con el slug ingles por clave, igual que en vite.config.ts
     const description = t(`descripciones.${rutaSub ?? SLUGS.en[seccion]}`)
-    const url = `${DOMINIO}${camino}`
+    // La introduccion en espanol tiene por direccion oficial la raiz, igual que en vite.config.ts
+    const url = `${DOMINIO}${language === 'es' && seccion === 0 && subActiva === null ? '/' : camino}`
 
     document.documentElement.lang = language
     document.title = title

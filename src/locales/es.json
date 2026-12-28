@@ -67,6 +67,12 @@
     "teclado": "Pasa página con las flechas del teclado",
     "entendido": "Entendido"
   },
+  "fichas": {
+    "celestial-invader": {
+      "titulo": "TOLETUM nº 1: Invasor celeste",
+      "sinopsis": "Una noche del siglo XIII, una bola de fuego cae del cielo sobre el mercado de Toletum. Dentro hay un huevo enorme, y lo que sale de él no es de este mundo. Hernán de Castilla sigue su rastro por los túneles y los tejados de la ciudad."
+    }
+  },
   "capitulos": {
     "celestial-invader": {
       "1": "Cielo de fuego",

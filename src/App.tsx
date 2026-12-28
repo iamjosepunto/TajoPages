@@ -105,12 +105,18 @@ function subInicial(ruta: Destino | null) {
 // ve si hace falta
 const CORTES: Record<string, string> = {
   Introducción: 'Intro\u00adducción',
-  Contacto: 'Con\u00adtacto',
   Introduction: 'Intro\u00adduction',
   Webcomics: 'Web\u00adcomics',
   Celestial: 'Celes\u00adtial'
 }
 const conCortes = (texto: string) => texto.replace(/\p{L}+/gu, (palabra) => CORTES[palabra] ?? palabra)
+
+// Palabras de ocho letras: en el movil caben en una linea con las letras algo mas juntas
+const JUNTAS = ['Contacto']
+const claseTexto = (texto: string) =>
+  JUNTAS.includes(texto)
+    ? 'whitespace-nowrap tracking-[-0.085em] tableta:tracking-[-0.02em] pc:tracking-[0.14em]'
+    : 'min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words'
 
 function claseBoton(activo: boolean) {
   return [
@@ -120,11 +126,11 @@ function claseBoton(activo: boolean) {
     'flex-none basis-[calc(100%/12)]',
     'transition-colors pc:px-3 pc:py-2 pc:text-[1.05rem] pc:tracking-[0.14em]',
     // Con volumen: luz arriba y sombra abajo, como los de ap3c.app
-    'rounded-[4px] border-y border-y-crema border-l-[3px]',
-    'shadow-[inset_0_3px_0_rgb(255_255_255/0.28),inset_0_-4px_0_rgb(0_0_0/0.35)]',
+    'rounded-[var(--esquina)] border-y border-y-claro border-l-[3px]',
+    'boton-menu',
     activo
-      ? 'border-l-accent bg-logo text-crema'
-      : 'border-l-transparent bg-line text-crema hover:border-l-accent'
+      ? 'border-l-accent bg-logo text-claro'
+      : 'border-l-transparent bg-boton text-rotulo hover:border-l-accent'
   ].join(' ')
 }
 
@@ -133,9 +139,9 @@ function setMeta(selector: string, content: string) {
   if (tag) tag.content = content
 }
 
-// Escena de INTRODUCCION: todo dibujado en codigo salvo el logo, que se trae
-// del archivo. Debajo del logo van los textos de la seccion, uno tras otro en
-// la misma pagina
+// Escena de INTRODUCCION: el logo arriba, a todo el ancho, y debajo los textos de
+// la seccion, uno tras otro. Las medidas van en cqw, el ancho de la caja, para que
+// crezca con ella. El primer titulo es el principal de la pagina (h1)
 function EscenaIntroduccion({
   titulo,
   bloques
@@ -143,34 +149,35 @@ function EscenaIntroduccion({
   titulo: string
   bloques: { titulo: string; texto: string }[]
 }) {
-  // El logo toca el borde de arriba del marco y los textos se reparten el resto
-  const LOGO_LADO = 720
-  const ALTO = 1606
-
   return (
-    <svg
-      viewBox="0 0 720 1606"
+    <div
       role="group"
       aria-label={titulo}
-      className="h-full w-full border border-crema"
+      className="flex h-full w-full flex-col overflow-hidden border border-crema bg-fondo"
+      style={{ containerType: 'size' }}
     >
-      <rect width="720" height="1606" fill="var(--color-fondo)" />
+      <img src="/logo-tajopages.webp" alt="" width={800} height={800} className="aspect-square w-full shrink-0" />
 
-      <image x="0" y="0" width={LOGO_LADO} height={LOGO_LADO} href="/logo-tajopages.webp" />
-
-      <foreignObject x="44" y={LOGO_LADO} width="632" height={ALTO - LOGO_LADO}>
-        <div className="flex h-full w-full flex-col justify-evenly">
-          {bloques.map((bloque) => (
+      {/* Los textos se reparten el alto que deja el logo */}
+      <div className="flex min-h-0 flex-1 flex-col justify-evenly" style={{ padding: '0 6.111cqw' }}>
+        {bloques.map((bloque, i) => {
+          const Titulo = i === 0 ? 'h1' : 'h2'
+          return (
             <div key={bloque.titulo}>
-              <h2 className="font-mono text-[46px] uppercase leading-tight tracking-[2px] text-accent">
+              <Titulo
+                className="font-mono uppercase leading-tight text-accent"
+                style={{ fontSize: '6.389cqw', letterSpacing: '0.278cqw' }}
+              >
                 {bloque.titulo}
-              </h2>
-              <p className="mt-2 text-[43px] leading-[1.38] text-ink/80">{bloque.texto}</p>
+              </Titulo>
+              <p className="text-ink/92" style={{ fontSize: '5.972cqw', lineHeight: 1.38, marginTop: '1.111cqw' }}>
+                {bloque.texto}
+              </p>
             </div>
-          ))}
-        </div>
-      </foreignObject>
-    </svg>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -1004,7 +1011,7 @@ function LectorComic({ comic }: { comic: string }) {
     // Sin anillo de foco: su zona ocupa todo el alto y el borde cruzaria la vineta
     'group pointer-events-auto absolute inset-y-0 flex cursor-pointer items-end outline-none disabled:cursor-default disabled:opacity-0'
   const circuloFlecha =
-    'flex items-center justify-center rounded-full border border-black bg-crema/50 text-deep shadow-lg transition-colors group-hover:bg-accent group-focus-visible:bg-accent'
+    'flex items-center justify-center rounded-full border border-black bg-claro/50 text-deep shadow-lg transition-colors group-hover:bg-accent group-hover:text-claro group-focus-visible:bg-accent group-focus-visible:text-claro'
   const medidaCirculo = { width: '13.75cqw', height: '13.75cqw' }
   // Chevron dibujado, no el caracter < o >: asi queda centrado de verdad en el
   // circulo y su tamanio y grosor no dependen de la tipografia
@@ -1483,8 +1490,13 @@ function LectorComic({ comic }: { comic: string }) {
           className="relative flex h-full w-full flex-col border border-crema bg-fondo"
           style={{ containerType: 'size' }}
         >
+          {/* El titulo principal de la pagina. En la portada va dibujado en la imagen, y en
+              el indice se ve; en el resto queda para los lectores de pantalla y los buscadores */}
+          {actual.tipo !== 'indice' && <h1 className="sr-only">{t(`fichas.${comic}.titulo`)}</h1>}
           {pagina === 0 ? (
             <>
+              {/* La misma sinopsis que se lee en el indice, al pulsar LEER COMIC */}
+              <p className="sr-only">{t(`fichas.${comic}.sinopsis`)}</p>
               <img
                 src={`${datos.carpeta}/portada-${idioma}.webp`}
                 alt={t('comics.portada')}
@@ -1498,7 +1510,7 @@ function LectorComic({ comic }: { comic: string }) {
               <button
                 type="button"
                 onClick={() => ir(1)}
-                className="absolute left-1/2 -translate-x-1/2 cursor-pointer whitespace-nowrap bg-deep font-mono uppercase text-crema shadow-lg transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-accent hover:text-deep"
+                className="absolute left-1/2 -translate-x-1/2 cursor-pointer whitespace-nowrap bg-deep font-mono uppercase text-claro shadow-lg transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-accent hover:text-claro"
                 style={{ bottom: '3.5cqw', padding: '3cqw 4.5cqw', fontSize: '5.5cqw', letterSpacing: '0.12em', lineHeight: 1, borderRadius: '1cqw' }}
               >
                 {t('lector.leer')}
@@ -1506,9 +1518,21 @@ function LectorComic({ comic }: { comic: string }) {
             </>
           ) : actual.tipo === 'indice' ? (
             <>
-              {/* El indice: los ocho capitulos con su romano y su titulo, cada uno
-                  lleva directo a su caratula */}
+              {/* El indice: el titulo del comic y su sinopsis, y debajo los capitulos con
+                  su romano y su titulo, cada uno lleva directo a su caratula */}
               <div className={`min-h-0 flex-1 overflow-y-auto ${SIN_BARRA}`} style={{ padding: '7cqw 6cqw' }}>
+                <h1
+                  className="font-mono uppercase text-accent"
+                  style={{ fontSize: '6.389cqw', letterSpacing: '0.278cqw', lineHeight: 1.25 }}
+                >
+                  {t(`fichas.${comic}.titulo`)}
+                </h1>
+                <p
+                  className="text-ink/92"
+                  style={{ fontSize: '5.972cqw', lineHeight: 1.38, marginTop: '2cqw', marginBottom: '8cqw' }}
+                >
+                  {t(`fichas.${comic}.sinopsis`)}
+                </p>
                 <h2
                   className="text-center font-mono uppercase text-muted"
                   style={{ fontSize: '6cqw', letterSpacing: '0.3em', lineHeight: 1 }}
@@ -1595,7 +1619,7 @@ function LectorComic({ comic }: { comic: string }) {
                 onError={marcarCargada}
               />
               <div className={`min-h-0 flex-1 overflow-y-auto ${SIN_BARRA}`} style={{ padding: '3cqw 5cqw' }}>
-                <p className="text-ink/80" style={{ fontSize: '7.8cqw', lineHeight: 1.35 }}>
+                <p className="text-ink/92" style={{ fontSize: '7.8cqw', lineHeight: 1.35 }}>
                   {textoDebajo}
                 </p>
               </div>
@@ -1947,7 +1971,7 @@ function LectorComic({ comic }: { comic: string }) {
               {/* En dos lineas: el texto con sus teclas arriba y el boton debajo,
                   porque todo seguido no cabe en el ancho del lector */}
               <div
-                className="flex flex-col items-center rounded-[3cqw] bg-deep/90 font-mono uppercase text-crema shadow-lg"
+                className="flex flex-col items-center rounded-[3cqw] bg-deep/90 font-mono uppercase text-claro shadow-lg"
                 style={{ padding: '3cqw 4cqw', gap: '2.6cqw', fontSize: '2.9cqw', letterSpacing: '0.08em', lineHeight: 1 }}
               >
                 <span className="flex items-center" style={{ gap: '2.5cqw' }}>
@@ -1957,7 +1981,7 @@ function LectorComic({ comic }: { comic: string }) {
                     {[false, true].map((haciaDelante) => (
                       <span
                         key={String(haciaDelante)}
-                        className="flex items-center justify-center rounded border border-crema/70"
+                        className="flex items-center justify-center rounded border border-claro/70"
                         style={{ width: '5.2cqw', height: '5.2cqw' }}
                       >
                         {chevron(haciaDelante, '3cqw')}
@@ -1968,7 +1992,7 @@ function LectorComic({ comic }: { comic: string }) {
                 <button
                   type="button"
                   onClick={cerrarAviso}
-                  className="cursor-pointer whitespace-nowrap rounded-full bg-accent font-mono uppercase text-deep transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-crema"
+                  className="cursor-pointer whitespace-nowrap rounded-full bg-accent font-mono uppercase text-claro transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-claro hover:text-deep"
                   style={{ padding: '1.8cqw 4cqw', letterSpacing: '0.08em', lineHeight: 1 }}
                 >
                   {t('lector.entendido')}
@@ -2008,7 +2032,7 @@ function BloqueCorreo() {
       <button
         type="button"
         onClick={copiar}
-        className="cursor-pointer border border-accent bg-accent font-mono uppercase text-deep transition-colors hover:border-crema hover:bg-crema"
+        className="cursor-pointer border border-accent bg-accent font-mono uppercase text-claro transition-colors hover:border-crema hover:bg-crema"
         style={{ fontSize: '4.9cqw', letterSpacing: '0.04em', padding: '2cqw 3cqw' }}
       >
         {copiado ? t('contacto.copiado') : t('contacto.copiar')}
@@ -2036,13 +2060,13 @@ function PantallaContacto() {
         className="h-full w-full object-cover"
       />
       <div style={{ padding: '6cqw' }}>
-        <h2
+        <h1
           className="font-mono uppercase text-accent"
           style={{ fontSize: '8.5cqw', letterSpacing: '0.08em', marginBottom: '3cqw' }}
         >
           {t('contacto.titulo')}
-        </h2>
-        <p className="text-ink/80" style={{ fontSize: '7cqw', lineHeight: 1.5 }}>
+        </h1>
+        <p className="text-ink/92" style={{ fontSize: '7cqw', lineHeight: 1.5 }}>
           {t('contacto.texto')}
         </p>
         <BloqueCorreo />
@@ -2341,7 +2365,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                 aria-current={i === seccion ? 'true' : undefined}
                 className={claseBoton(i === seccion)}
               >
-                <span className="min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words">
+                <span className={claseTexto(t(`secciones.v${i}`))}>
                   {conCortes(t(`secciones.v${i}`)) + (abreSubmenu(i) ? ' >>' : '')}
                 </span>
               </a>
@@ -2387,8 +2411,9 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         )}
       </div>
 
-      <img
-        ref={logoCabecera}
+      {/* El logo lleva a la portada */}
+      <a
+        {...enlaceA(rutaDe(language, 0), salirDelSubmenu)}
         style={
           esEscritorio && !pantallaCompleta
             ? { left: borde.caja - ANCHO_MENU }
@@ -2396,15 +2421,20 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
               ? { left: izqTableta, width: Math.max(borde.arriba, logoJunto), height: Math.max(borde.arriba, logoJunto) }
               : undefined
         }
-        src="/logo-tajopages.webp"
-        alt={t('hero.title')}
-        width={800}
-        height={800}
         className={[
-          'absolute left-0 top-0 z-10 w-[68px] pc:w-[189px] apaisado:ml-[calc(122.85px-var(--logo)/2)] apaisado:w-[var(--logo)]',
+          'absolute left-0 top-0 z-10 block w-[68px] pc:w-[189px] apaisado:ml-[calc(122.85px-var(--logo)/2)] apaisado:w-[var(--logo)]',
           intro === 'fuera' ? 'opacity-100' : 'opacity-0'
         ].join(' ')}
-      />
+      >
+        <img
+          ref={logoCabecera}
+          src="/logo-tajopages.webp"
+          alt={t('hero.title')}
+          width={800}
+          height={800}
+          className="block aspect-square w-full"
+        />
+      </a>
 
       <p
         style={
@@ -2520,10 +2550,10 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                   : { fontSize: `min(0.75rem, calc((100vw - ${borde.der + SEPARACION + 4}px) / 11.6))` })
               }
             : undefined
-        } className="absolute bottom-1 left-[70px] tableta:left-[172px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[min(0.9rem,calc((100vw-84px)/21.6))] leading-[1.3] tracking-[0.03em] text-muted/70 pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-xs pc:leading-4 pc:tracking-[0.1em] apaisado:w-max apaisado:origin-bottom-left apaisado:scale-85 apaisado:[--pie:0.85]">
+        } className="absolute bottom-1 left-[70px] tableta:left-[172px] right-0 z-20 flex flex-col items-center gap-y-0.5 font-mono text-[min(0.9rem,calc((100vw-84px)/21.6))] leading-[1.3] tracking-[0.03em] text-ink pc:bottom-2 pc:left-2 pc:right-auto pc:items-start pc:text-left pc:text-xs pc:leading-4 pc:tracking-[0.1em] apaisado:w-max apaisado:origin-bottom-left apaisado:scale-85 apaisado:[--pie:0.85]">
         <span className="order-2 flex items-center whitespace-nowrap pc:items-start pc:whitespace-normal">
           {`©${new Date().getFullYear()}`}
-          <span className="ml-1.5">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap pc:flex-wrap pc:gap-y-0">By<a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="text-crema/80 transition-colors hover:text-crema">IamJosePunto.dev</a>
+          <span className="ml-1.5">{t('footer.rights')}</span></span><span className="order-1 flex items-center gap-1.5 whitespace-nowrap font-bold pc:flex-wrap pc:gap-y-0">By<a href="https://iamjosepunto.dev" target="_blank" rel="noopener noreferrer" className="text-ink underline decoration-accent decoration-2 underline-offset-3 transition-colors hover:text-accent">IamJosePunto.dev</a>
         </span>
       </footer>
     </div>

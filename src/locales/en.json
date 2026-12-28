@@ -67,6 +67,12 @@
     "teclado": "Turn the page with the arrow keys",
     "entendido": "Got it"
   },
+  "fichas": {
+    "celestial-invader": {
+      "titulo": "TOLETUM No. 1: Celestial Invader",
+      "sinopsis": "One night in the 13th century, a ball of fire falls from the sky onto the market of Toletum. Inside there is a huge egg, and what comes out of it is not of this world. Hernán de Castilla follows its trail through the tunnels and across the rooftops of the city."
+    }
+  },
   "capitulos": {
     "celestial-invader": {
       "1": "Sky of Fire",

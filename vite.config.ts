@@ -6,6 +6,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { sitemapConFechas } from './sitemap-fechas.ts'
 
 // Dominio propio del sitio: se usa en URLs, canonicals y sitemap
 const DOMINIO = 'https://tajo.page'
@@ -124,12 +125,16 @@ function todasLasRutas() {
   return rutas
 }
 
-function sitemapDe() {
+// Cada pagina, con la fecha del ultimo dia que cambio su contenido (sitemap-fechas.ts)
+function sitemapDe(salida: string) {
   // Una seccion con submenu abre su primera subruta, que ya va en la lista
-  const urls = todasLasRutas()
+  const paginas = todasLasRutas()
     .filter((r) => r.sub !== null || !abreSubmenu(r.indice))
-    .map((r) => `  <url><loc>${oficialDe(r.idioma, r.indice, r.sub)}</loc></url>`)
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
+    .map((r) => ({
+      url: oficialDe(r.idioma, r.indice, r.sub),
+      html: readFileSync(join(salida, caminoDe(r.idioma, r.indice, r.sub), 'index.html'), 'utf8')
+    }))
+  return sitemapConFechas(RAIZ, salida, paginas)
 }
 
 type Pintar = (ruta: { idioma: Idioma; indice: number; sub: number | null }) => Promise<string>
@@ -206,7 +211,7 @@ function prerenderizar(): Plugin {
       // Red de seguridad: cualquier direccion inventada carga la web igualmente.
       // Va sin contenido: no es una pagina de verdad y no hay que ensenarsela a Google
       writeFileSync(join(salida, '404.html'), portada, 'utf8')
-      writeFileSync(join(salida, 'sitemap.xml'), sitemapDe(), 'utf8')
+      writeFileSync(join(salida, 'sitemap.xml'), sitemapDe(salida), 'utf8')
 
       console.log(`tajopages-prerender: ${generadas} paginas, 404.html y sitemap.xml`)
     }

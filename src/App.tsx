@@ -2490,7 +2490,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
               height={800}
               style={intro === 'saliendo' ? { transform: viaje } : undefined}
               className={[
-                'w-full max-w-none pc:w-[480px] apaisado:w-[calc(100dvh-24px-5.5vw)]',
+                'w-full max-w-none pc:w-[min(480px,calc(100dvh-180px))] apaisado:w-[calc(100dvh-32px-11vw)]',
                 intro === 'dentro'
                   ? 'intro-logo origin-center'
                   : 'origin-top-left transition-transform duration-[900ms] ease-[cubic-bezier(0.65,0,0.35,1)]'
@@ -2517,6 +2517,15 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                   </span>
                 </Fragment>
               ))}
+            </p>
+            {/* 28-12-2026: que se vea que son cómics web. Igual en los dos idiomas; no viaja a la cabecera: se va con el fondo */}
+            <p
+              className={[
+                'mt-6 whitespace-nowrap text-center font-mono text-[min(2rem,9.2vw)] font-bold leading-tight tracking-[0.2em] text-accent pc:text-5xl apaisado:mt-2 apaisado:text-[4vw] apaisado:leading-tight',
+                intro === 'dentro' ? 'intro-slogan' : 'opacity-0 transition-opacity duration-[900ms]'
+              ].join(' ')}
+            >
+              WebComics
             </p>
           </div>
         </>

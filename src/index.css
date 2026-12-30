@@ -104,9 +104,38 @@
   box-shadow: var(--volumen);
 }
 
-/* El seleccionado es oscuro y lleva la letra blanca: menos brillo, para que se lea bien */
-.boton-menu.bg-logo {
+/* El seleccionado y el de volver son oscuros y llevan la letra blanca: menos brillo, para que se lea bien */
+.boton-menu.bg-logo,
+.boton-menu.bg-enlace {
   background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 35%, rgb(0 0 0 / 0.12));
+}
+
+/* El menu que no cabe entero: los mismos botones y las mismas letras, con menos aire */
+.menu-apretado {
+  gap: 2px;
+}
+
+.menu-apretado > .boton-menu {
+  padding-block: 1px 2px;
+  line-height: 1.12;
+}
+
+/* En ordenador y en tableta horizontal las letras van muy separadas: juntas, muchos nombres caben en una linea */
+@media (min-width: 640px) and (min-aspect-ratio: 6/5) {
+  .menu-apretado > .boton-menu > span,
+  .menu-apretado > .boton-menu > span > span {
+    letter-spacing: -0.02em;
+  }
+}
+
+.menu-apretado > .boton-menu > span > .border-b {
+  margin-bottom: 1px;
+  padding-bottom: 1px;
+}
+
+/* Marca donde se esta, pero no se pulsa */
+.boton-quieto {
+  cursor: default;
 }
 
 /* Halo calido que separa el contenido del reticulo */
@@ -180,4 +209,60 @@
   .intro-slogan {
     animation: intro-slogan 0.7s cubic-bezier(0.22, 1, 0.36, 1) 4.6s both;
   }
+}
+
+/* Imagen de las paginas de texto: se acerca y se aleja muy despacio */
+@keyframes vaiven {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vaiven { animation: vaiven 11s ease-in-out infinite alternate; }
+}
+
+/* Cartel de una saga: estrellas que titilan, antorchas que tiemblan y un brillo que cruza las letras */
+@keyframes estrella {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes antorcha {
+  0%, 100% { opacity: 0.35; }
+  30% { opacity: 1; }
+  45% { opacity: 0.6; }
+  70% { opacity: 0.9; }
+}
+@keyframes destello {
+  0%, 55% { background-position: 130% 0; }
+  100% { background-position: -30% 0; }
+}
+@keyframes arena {
+  0% { transform: translateX(-90px); opacity: 0; }
+  40% { opacity: 0.9; }
+  100% { transform: translateX(190px); opacity: 0; }
+}
+@keyframes parpadeo {
+  0%, 6%, 100% { transform: scaleY(1); opacity: 1; }
+  3% { transform: scaleY(0.08); }
+  55% { transform: scaleY(1); opacity: 1; }
+  60%, 78% { transform: scaleY(0.08); opacity: 0; }
+  83% { transform: scaleY(1); opacity: 1; }
+}
+@keyframes nave {
+  from { transform: translateX(-40px); }
+  to { transform: translateX(680px); }
+}
+.nave { transform: translateX(290px); }
+.arena { opacity: 0.5; }
+.estrella { opacity: 0.5; }
+.antorcha { opacity: 0.6; }
+.destello {
+  background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.85) 50%, transparent 60%) 130% 0 / 250% 100% no-repeat;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .estrella { animation: estrella 2s ease-in-out infinite alternate; }
+  .antorcha { animation: antorcha 1.7s ease-in-out infinite; }
+  .arena { animation: arena 3.4s linear infinite; }
+  .parpadeo { animation: parpadeo 5s ease-in-out infinite; }
+  .nave { animation: nave 8s linear infinite; }
+  .destello { animation: destello 6s ease-in-out infinite; }
 }

@@ -1,0 +1,586 @@
+{
+  "sky-of-fire": {
+    "titulo": "Chapter I: Sky of Fire",
+    "seo": "Sky of Fire | Chapter 1 of the medieval comic TOLETUM",
+    "descripcion": "Chapter 1 of Celestial Invader, a medieval webcomic: a ball of fire crosses the night over Toledo and hits the market. 24 panels to read online for free.",
+    "alt": "A ball of fire crosses the sky above a medieval street in Toledo",
+    "imagen": "pagina-sky-of-fire.webp",
+    "bloques": [
+      {
+        "titulo": "What it is about",
+        "texto": "Toletum sleeps behind its walls. At his post, old Mateo the watchman sees a running star that is no star at all: it is fire falling from the sky, straight at the heart of the city."
+      },
+      {
+        "titulo": "Who appears",
+        "texto": "Hernán de Castilla wakes with a start at the Tajo inn. While everyone flees, he walks towards the danger. Captain Rodrigo, his guard and Friar Anselmo, who begs a frightened crowd for calm, are waiting there."
+      },
+      {
+        "titulo": "Where it happens",
+        "texto": "On the city wall, in the streets of the old town and in the market square, which turns into a crater in a single night."
+      },
+      {
+        "titulo": "How to read it",
+        "texto": "It has 24 full-screen panels, each with its text below. It takes a few minutes, in English or in Spanish."
+      }
+    ]
+  },
+  "chaos": {
+    "titulo": "Chapter II: Chaos",
+    "seo": "Chaos | Chapter 2 of the medieval fantasy comic TOLETUM",
+    "descripcion": "Chapter 2 of Celestial Invader: something moves beneath the streets of Toledo and Hernán de Castilla goes down to find it. Medieval fantasy webcomic, 40 panels.",
+    "alt": "The cats of the quarter stampede down a street in Toledo",
+    "imagen": "pagina-chaos.webp",
+    "bloques": [
+      {
+        "titulo": "What it is about",
+        "texto": "Something is prowling the sewers. First the bread goes missing; then, the cats of the quarter. The council forbids anyone to go out after nightfall, and Hernán has no intention of staying indoors."
+      },
+      {
+        "titulo": "Who appears",
+        "texto": "Sara the baker hears noises beneath her oven. Captain Rodrigo searches every corner. And Hernán, riding his horse Lucero, follows a trail that is still smoking."
+      },
+      {
+        "titulo": "Where it happens",
+        "texto": "In the Jewish quarter, across the rooftops, on the slope up to the Alcázar and, above all, underground: in caves and cisterns that form a labyrinth."
+      },
+      {
+        "titulo": "How to read it",
+        "texto": "This is the longest chapter, with 40 panels. It is best to read the first one, “Sky of Fire”, before it."
+      }
+    ]
+  },
+  "the-fall": {
+    "titulo": "Chapter III: The Fall",
+    "seo": "The Fall | Chapter 3 of the medieval comic TOLETUM",
+    "descripcion": "Chapter 3 of Celestial Invader: Toletum burns and its people flee through the city gates. Who will defend it? Medieval webcomic, 20 panels to read online.",
+    "alt": "The townspeople leave Toledo through a gate in the wall",
+    "imagen": "pagina-the-fall.webp",
+    "bloques": [
+      {
+        "titulo": "What it is about",
+        "texto": "The threat is no longer hiding. The rooftops burn, the city empties through its gates, and those who stay pass buckets of water from hand to hand."
+      },
+      {
+        "titulo": "Who appears",
+        "texto": "Hernán and Captain Rodrigo organise the defence. At the top of the Alcázar, the guard makes ready its biggest weapon: a giant crossbow."
+      },
+      {
+        "titulo": "Where it happens",
+        "texto": "At the city gates, in streets full of smoke and at the Alcázar, the highest point of the city."
+      },
+      {
+        "titulo": "How to read it",
+        "texto": "It has 20 panels, the most intense in the story. If you have not read “Chaos” yet, start there."
+      }
+    ]
+  },
+  "the-trap": {
+    "titulo": "Chapter IV: The Trap",
+    "seo": "The Trap | Final chapter of Celestial Invader, TOLETUM",
+    "descripcion": "Chapter 4 and ending of Celestial Invader: Hernán de Castilla has a plan to save Toledo. Medieval fantasy webcomic, 36 panels in English and Spanish.",
+    "alt": "Hernán de Castilla leans on the wall, thinking how to save Toledo",
+    "imagen": "pagina-the-trap.webp",
+    "bloques": [
+      {
+        "titulo": "What it is about",
+        "texto": "Hernán has noticed something nobody else has. If he is right, there is a way to save Toletum. If he is wrong, not one stone will be left standing."
+      },
+      {
+        "titulo": "Who appears",
+        "texto": "Hernán and Rodrigo need help, and they turn to Tomás, an old miller who will have to decide how much his mill is worth."
+      },
+      {
+        "titulo": "Where it happens",
+        "texto": "For the first time, the story leaves the city walls and goes down to the banks of the river Tajo."
+      },
+      {
+        "titulo": "How to read it",
+        "texto": "Its 36 panels close issue 1 of TOLETUM. Read it last: everything is settled here... or almost everything."
+      }
+    ]
+  },
+  "the-saga": {
+    "titulo": "TOLETUM, the saga",
+    "seo": "What is TOLETUM? The comic saga set in medieval Toledo",
+    "descripcion": "TOLETUM is a medieval fantasy comic saga: the adventures of the knight Hernán de Castilla in 13th-century Toledo, Spain. Read issue 1 online for free.",
+    "alt": "Night view of Toledo above the river Tajo in the comic TOLETUM",
+    "imagen": "pagina-the-saga.webp",
+    "bloques": [
+      {
+        "titulo": "What TOLETUM is",
+        "texto": "TOLETUM is the first saga by Tajo Pages: medieval fantasy comics about the adventures of a knight, Hernán de Castilla, in a city that really exists."
+      },
+      {
+        "titulo": "Where the name comes from",
+        "texto": "Toletum is the name the Romans gave to Toledo. In the comic it is the same city and yet another one: it has its walls, its river and its Alcázar, but anything can happen there."
+      },
+      {
+        "titulo": "Where to start",
+        "texto": "With issue 1, “Celestial Invader”: 120 panels in four chapters. One night, something falls from the sky onto the market, and the city is never the same again."
+      },
+      {
+        "titulo": "Who it is for",
+        "texto": "For anyone who enjoys stories of knights, walled cities and adventures that blend history with fantasy."
+      }
+    ]
+  },
+  "hernan-de-castilla": {
+    "titulo": "Hernán de Castilla",
+    "seo": "Hernán de Castilla | The knight of the comic TOLETUM",
+    "descripcion": "Who Hernán de Castilla is, the knight at the centre of TOLETUM: what he is like, what drives him and who rides with him in this medieval fantasy comic.",
+    "alt": "Hernán de Castilla studies a map of Toledo by candlelight",
+    "imagen": "pagina-hernan-de-castilla.webp",
+    "bloques": [
+      {
+        "titulo": "The hero",
+        "texto": "Hernán de Castilla is a knight. He wears armour and a red surcoat with a golden castle on the chest, and he always keeps his sword close, even when he sleeps."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "He is not the one who shouts loudest. He watches, marks on a map what others overlook and, when everyone runs one way, he tends to go the other."
+      },
+      {
+        "titulo": "Who rides with him",
+        "texto": "His white horse is called Lucero. His firmest ally is Rodrigo, the captain of the guard."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "He first appears in chapter I of “Celestial Invader”, waking with a start at the Tajo inn."
+      }
+    ]
+  },
+  "rodrigo": {
+    "titulo": "Rodrigo",
+    "seo": "Rodrigo | The captain of the guard in TOLETUM",
+    "descripcion": "Who Rodrigo is, the captain of the guard of Toledo in TOLETUM: what he is like, what he does and his bond with Hernán in this medieval fantasy comic.",
+    "alt": "Portrait of Captain Rodrigo, with his helmet, chain mail and white beard",
+    "imagen": "pagina-rodrigo.webp",
+    "bloques": [
+      {
+        "titulo": "The captain",
+        "texto": "Rodrigo commands the guard of Toledo. He wears a helmet, chain mail and a blue surcoat with a white castle on the chest."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "He is a veteran with a white beard and a frown. He says little, and when there is danger he goes first, ahead of his men."
+      },
+      {
+        "titulo": "Who rides with him",
+        "texto": "His soldiers follow him on horseback, carrying torches. He and Hernán de Castilla hardly need words: he is his firmest ally."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "He first appears in chapter I of “Celestial Invader”, on horseback, at the head of the guard."
+      }
+    ]
+  },
+  "friar-anselmo": {
+    "titulo": "Friar Anselmo",
+    "seo": "Friar Anselmo | The friar of the comic TOLETUM",
+    "descripcion": "Who Friar Anselmo is, the friar who calls for calm in TOLETUM, a medieval fantasy comic set in 13th-century Toledo, Spain.",
+    "alt": "Friar Anselmo, arms raised, calls for calm among neighbours with torches",
+    "imagen": "pagina-friar-anselmo.webp",
+    "bloques": [
+      {
+        "titulo": "The friar",
+        "texto": "Friar Anselmo wears a brown habit tied with a cord. He carries no weapons: his voice is his only tool."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "When everyone shouts, he raises his arms and asks for calm. It does not always work, but he never steps aside."
+      },
+      {
+        "titulo": "His place",
+        "texto": "He is where the people are. In the square, among axes and torches, he will stand alone in front of them all."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "He appears in chapter I of “Celestial Invader”, on a night when nobody sleeps in Toledo."
+      }
+    ]
+  },
+  "mateo": {
+    "titulo": "Mateo",
+    "seo": "Mateo | The watchman on the wall in TOLETUM",
+    "descripcion": "Who Mateo is, the old watchman on the walls of Toledo in TOLETUM, a medieval fantasy comic set in the 13th century.",
+    "alt": "Mateo, the old watchman, looks over Toledo from the wall with a lantern in his hand",
+    "imagen": "pagina-mateo.webp",
+    "bloques": [
+      {
+        "titulo": "The watchman",
+        "texto": "Mateo guards the walls of Toledo while the city sleeps. He wears a brown cloak and a cap, and carries a lantern he never puts down all night."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "He is old and patient. He has seen so many quiet nights from up there that he can tell at once when one is different."
+      },
+      {
+        "titulo": "His place",
+        "texto": "From his post he can see every roof in the city. He is the first to know what comes from outside."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "He is the first character to appear in “Celestial Invader”: he is in the second panel of chapter I."
+      }
+    ]
+  },
+  "sara": {
+    "titulo": "Sara",
+    "seo": "Sara | The baker of the Jewish quarter in TOLETUM",
+    "descripcion": "Who Sara is, the baker of the Jewish quarter of Toledo in TOLETUM, a medieval fantasy comic set in the 13th century.",
+    "alt": "Sara, the baker, next to her wood-fired oven in the Jewish quarter of Toledo",
+    "imagen": "pagina-sara.webp",
+    "bloques": [
+      {
+        "titulo": "The baker",
+        "texto": "Sara has her wood-fired oven in the Jewish quarter of Toledo. She wears a blue headscarf and an apron white with flour."
+      },
+      {
+        "titulo": "What she is like",
+        "texto": "She rises earlier than anyone: when the city wakes up, her bread is already made. She has sharp ears and knows every sound in her house."
+      },
+      {
+        "titulo": "Her place",
+        "texto": "Her courtyard is full of baskets, barrels and jars. In the floor, very near the oven, is the mouth of a well."
+      },
+      {
+        "titulo": "Where to meet her",
+        "texto": "She appears in chapter II of “Celestial Invader”, at dawn, with the oven lit."
+      }
+    ]
+  },
+  "tomas": {
+    "titulo": "Tomás",
+    "seo": "Tomás | The miller of the Tagus in TOLETUM",
+    "descripcion": "Who Tomás is, the old miller of the river Tagus in TOLETUM, a medieval fantasy comic set in 13th-century Toledo, Spain.",
+    "alt": "Tomás, the miller, his clothes white with flour, on the bank of the Tagus",
+    "imagen": "pagina-tomas.webp",
+    "bloques": [
+      {
+        "titulo": "The miller",
+        "texto": "Tomás owns a mill on the bank of the Tagus. He is bald, with a white beard, and his clothes are covered in flour."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "He is stubborn and speaks his mind, whoever is in front of him. But he also knows how to listen."
+      },
+      {
+        "titulo": "His place",
+        "texto": "His dam holds back half the river and turns the mill wheel. That mill is his whole life."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "He appears in chapter IV of “Celestial Invader”, when Hernán and Rodrigo pay him a visit."
+      }
+    ]
+  },
+  "lucero": {
+    "titulo": "Lucero",
+    "seo": "Lucero | Hernán’s horse in the comic TOLETUM",
+    "descripcion": "Who Lucero is, the white horse of Hernán de Castilla in TOLETUM, a medieval fantasy comic set in 13th-century Toledo, Spain.",
+    "alt": "Lucero, the white horse, gallops with Hernán along a street in Toledo",
+    "imagen": "pagina-lucero.webp",
+    "bloques": [
+      {
+        "titulo": "The white horse",
+        "texto": "Lucero is the horse of Hernán de Castilla. He is white from head to tail, with a long mane and leather reins."
+      },
+      {
+        "titulo": "What he is like",
+        "texto": "He slips, neighs and rears, but he never falls behind."
+      },
+      {
+        "titulo": "His place",
+        "texto": "The streets of Toledo are narrow, steep and made of stone. Lucero gallops up them, striking sparks from the ground."
+      },
+      {
+        "titulo": "Where to meet him",
+        "texto": "You can see him run in chapter II of “Celestial Invader”, with Hernán in the saddle, sword held high."
+      }
+    ]
+  },
+  "characters-overview": {
+    "titulo": "Characters of TOLETUM",
+    "seo": "Characters of TOLETUM | Medieval fantasy comic",
+    "descripcion": "Meet the characters of the comic TOLETUM: Hernán de Castilla, Captain Rodrigo, Friar Anselmo, Sara the baker, Mateo the watchman and Tomás the miller.",
+    "alt": "Captain Rodrigo on horseback, leading the guard of Toledo",
+    "imagen": "pagina-characters.webp",
+    "bloques": [
+      {
+        "titulo": "Hernán and Rodrigo",
+        "texto": "Hernán de Castilla is the knight at the centre of the story. Rodrigo is the captain of the guard: a veteran in helmet and blue surcoat, always first to surround the danger with his men."
+      },
+      {
+        "titulo": "Mateo and Friar Anselmo",
+        "texto": "Mateo, the old watchman on the wall, is the one who sees the fire coming. Friar Anselmo tries to bring calm when fear takes over the square."
+      },
+      {
+        "titulo": "Sara and Tomás",
+        "texto": "Sara is a baker in the Jewish quarter, and her oven stands right above a well. Tomás is a miller, and his mill is his whole life."
+      },
+      {
+        "titulo": "Lucero",
+        "texto": "Hernán’s white horse. He slips, neighs and rears, but he never falls behind."
+      }
+    ]
+  },
+  "places": {
+    "titulo": "Places of TOLETUM",
+    "seo": "Places in the comic TOLETUM | Medieval Toledo",
+    "descripcion": "The places in Toledo that appear in the comic TOLETUM: the city wall, the market, the Jewish quarter, the Alcázar, the underground and the river Tajo.",
+    "alt": "Mateo the watchman looks over Toledo from the wall at dusk",
+    "imagen": "pagina-places.webp",
+    "bloques": [
+      {
+        "titulo": "Above: the wall and the Alcázar",
+        "texto": "The story begins on the city wall, where Mateo keeps watch. The Alcázar crowns the city: you can see everything from there, and it can be seen from everywhere."
+      },
+      {
+        "titulo": "In the middle: the market and the Jewish quarter",
+        "texto": "The market is the heart of Toletum and the place where the ball of fire falls. In the narrow streets of the Jewish quarter works Sara the baker."
+      },
+      {
+        "titulo": "Below: caves and cisterns",
+        "texto": "Beneath the houses lies another city, dark and full of stairs. It is the best place to hide, and the worst one to search."
+      },
+      {
+        "titulo": "Around: the river Tajo",
+        "texto": "The river wraps almost all the way around the city. The mills stand on its banks."
+      }
+    ]
+  },
+  "13th-century": {
+    "titulo": "Toledo in the 13th century",
+    "seo": "Toledo in the 13th century: the real city behind TOLETUM",
+    "descripcion": "What Toledo, Spain, was like in the 13th century: the cathedral begun in 1226, the School of Translators, the Jewish quarter and the city behind TOLETUM.",
+    "alt": "A town crier reads a proclamation in a square in Toledo",
+    "imagen": "pagina-13th-century.webp",
+    "bloques": [
+      {
+        "titulo": "A city under construction",
+        "texto": "In 1226, with Ferdinand III on the throne, work began on the Gothic cathedral. It went on for generations: people living in Toledo that century watched its walls rise, but never saw it finished."
+      },
+      {
+        "titulo": "A city of languages",
+        "texto": "The so-called School of Translators worked in Toledo during the 12th and 13th centuries. Under Alfonso X, its scholars turned scientific books written in Arabic into Castilian."
+      },
+      {
+        "titulo": "A city of quarters",
+        "texto": "The Jewish quarter had several synagogues. The one now called Santa María la Blanca dates from this period, and its forest of columns and horseshoe arches is still a surprise."
+      },
+      {
+        "titulo": "Sources",
+        "texto": "Library of Castilla-La Mancha, exhibition “Toledo en el siglo XIII: la ciudad que levantó una catedral” (2026); elDiario.es; ¡Hola! Viajes."
+      }
+    ]
+  },
+  "walls-and-bridges": {
+    "titulo": "Walls and bridges",
+    "seo": "Walls and bridges of medieval Toledo, Spain | TOLETUM",
+    "descripcion": "The walls, gates and bridges of medieval Toledo, Spain: Alcántara, San Martín, the Puerta del Sol and the Alcázar, and how they appear in TOLETUM.",
+    "alt": "A stone bridge crosses the river Tajo next to Toledo",
+    "imagen": "pagina-walls-and-bridges.webp",
+    "bloques": [
+      {
+        "titulo": "The river, the first wall",
+        "texto": "The Tajo wraps almost all the way around Toledo. To get in, you had to cross a guarded bridge or come from the north, where the city wall was waiting."
+      },
+      {
+        "titulo": "Two fortified bridges",
+        "texto": "The Alcántara bridge is Roman in origin and was rebuilt several times in the Middle Ages. San Martín, on the other side, is late medieval, and its towers are a reminder that it was also built for defence."
+      },
+      {
+        "titulo": "Gates and the Alcázar",
+        "texto": "The Puerta del Sol was raised by the Knights Hospitaller. At the very top stands the Alcázar, rebuilt in the days of Alfonso VI and Alfonso X."
+      },
+      {
+        "titulo": "Sources",
+        "texto": "Turespaña (spain.info); A. Malalana, “Puentes-fortaleza en el Tajo” (1990); M. Carrero, “Las murallas y las puertas de Toledo” (1981)."
+      }
+    ]
+  },
+  "mills": {
+    "titulo": "The mills of the Tajo",
+    "seo": "Watermills of the Tajo in medieval Toledo, Spain | TOLETUM",
+    "descripcion": "How the watermills of the river Tajo worked in the Middle Ages: the weir, the wheel and the flour. The real history behind the medieval comic TOLETUM.",
+    "alt": "A watermill beside its weir on the river Tajo, with Toledo behind",
+    "imagen": "pagina-mills.webp",
+    "bloques": [
+      {
+        "titulo": "The engine of the city",
+        "texto": "Without mills there was no flour, and without flour there was no bread. In the Middle Ages, the river turned the wheels that ground the grain, and also the fulling mills that beat the cloth."
+      },
+      {
+        "titulo": "The weir",
+        "texto": "A mill on a large river needs a weir: a low dam that raises the water and leads it to the wheel. Several can still be seen on the Tajo as it passes Toledo."
+      },
+      {
+        "titulo": "A risky trade",
+        "texto": "The water fed people and could also take everything away: a flood could break the weir and bring the mill to a halt."
+      },
+      {
+        "titulo": "Sources",
+        "texto": "Royal Academy of Fine Arts and Historical Sciences of Toledo, record “Azudes del río Tajo”; Spanish Association of Mechanical Engineering, 19th National Congress."
+      }
+    ]
+  },
+  "below-ground": {
+    "titulo": "Underground Toledo",
+    "seo": "Underground Toledo, Spain: cisterns, baths, Cave of Hercules",
+    "descripcion": "What lies beneath the streets of Toledo, Spain: cisterns, wells, medieval baths and the Cave of Hercules, with its legend. The hidden stage of TOLETUM.",
+    "alt": "Hernán goes down a staircase under Toledo with a torch",
+    "imagen": "pagina-underground.webp",
+    "bloques": [
+      {
+        "titulo": "One city on top of another",
+        "texto": "Toledo has grown on top of itself. Beneath its streets there are wells, cisterns, cellars and baths from different periods, many of them already excavated."
+      },
+      {
+        "titulo": "The Cave of Hercules",
+        "texto": "Legend says that Hercules built a palace there to practise magic. Archaeology tells another story: it is a large Roman water tank, at the end of the conduit that supplied the city."
+      },
+      {
+        "titulo": "Medieval baths",
+        "texto": "The Baños del Ángel and the Baños de Tenerías, by the river, are a reminder that in Andalusi Toledo water was also a reason to meet."
+      },
+      {
+        "titulo": "Sources",
+        "texto": "Consorcio de Toledo, record “Cuevas de Hércules”; Meer, “Toledo: un paseo subterráneo”; Público, “Una ruta por la España que se oculta bajo tierra”."
+      }
+    ]
+  },
+  "fact-and-fiction": {
+    "titulo": "Fact and fiction",
+    "seo": "Fact and fiction in the medieval comic TOLETUM | Tajo Pages",
+    "descripcion": "What is true and what is fantasy in TOLETUM: the city, the trades, the characters and the liberties taken by a medieval comic set in Toledo, Spain.",
+    "alt": "Hernán de Castilla rides through a street in Toledo",
+    "imagen": "pagina-fact-and-fiction.webp",
+    "bloques": [
+      {
+        "titulo": "The facts",
+        "texto": "The city, the river, the walls, the Alcázar, the Jewish quarter and the underground all exist. So did the trades: watchmen, bakers, friars and millers were part of any city of the time."
+      },
+      {
+        "titulo": "The fiction",
+        "texto": "Hernán, Rodrigo, Mateo, Sara and Tomás are fictional characters. And no chronicle tells of a ball of fire falling on the market of Toledo."
+      },
+      {
+        "titulo": "The liberties",
+        "texto": "The city in the comic is steeper, more golden and larger than the real one. It is not meant to be a map: it wants you to feel what getting lost in it would be like."
+      },
+      {
+        "titulo": "Find out more",
+        "texto": "In this same section you can read what Toledo was like in the 13th century, how its mills worked and what lies beneath its streets."
+      }
+    ]
+  },
+  "what-is-a-webcomic": {
+    "titulo": "What a webcomic is",
+    "seo": "What is a webcomic? Webcomics, comics and webtoons",
+    "descripcion": "What a webcomic is, how it differs from a printed comic and from a webtoon, and one to start with: TOLETUM, a Spanish medieval fantasy webcomic.",
+    "alt": "Hernán walks towards the fire while the townspeople flee",
+    "imagen": "pagina-what-is-a-webcomic.webp",
+    "bloques": [
+      {
+        "titulo": "The short answer",
+        "texto": "A webcomic is a comic made to be published and read on the internet. It is not a scanned comic book: it is designed for the screen from the start."
+      },
+      {
+        "titulo": "Webcomic, comic and webtoon",
+        "texto": "A printed comic arranges several panels on each page. A webtoon is read by scrolling down. A webcomic can take any shape: ours shows one panel at a time, full screen."
+      },
+      {
+        "titulo": "What is good about it",
+        "texto": "You can read it on a phone or a computer, with nothing to install, and it can exist in several languages at once."
+      },
+      {
+        "titulo": "Try one",
+        "texto": "TOLETUM is a Spanish webcomic of medieval fantasy. Its issue 1, “Celestial Invader”, can be read in full on this website, free and without signing up."
+      }
+    ]
+  },
+  "reading-guide": {
+    "titulo": "Reading guide",
+    "seo": "How to read our webcomics | Reading guide | Tajo Pages",
+    "descripcion": "A guide to reading any Tajo Pages webcomic: where to start, how to turn the page, full screen, the two languages and the order of the sagas.",
+    "alt": "Hernán de Castilla at the Tajo inn as the story begins",
+    "imagen": "pagina-reading-guide.webp",
+    "bloques": [
+      {
+        "titulo": "Where to start",
+        "texto": "Every webcomic opens on its cover. The “Enter” button takes you to the contents page, with the synopsis and all the chapters. Read them in order, starting with chapter I."
+      },
+      {
+        "titulo": "Turning the page",
+        "texto": "You see one panel at a time, with its text. On a phone, move forward with the arrows on the screen; on a computer, the arrow keys work as well."
+      },
+      {
+        "titulo": "Full screen and language",
+        "texto": "The full-screen button makes the reading area bigger. The flags switch between English and Spanish, which also makes it good language practice."
+      },
+      {
+        "titulo": "Sagas and issues",
+        "texto": "Our webcomics are grouped in sagas, and each one shows its number on the cover. If a saga has several issues, start with number 1."
+      },
+      {
+        "titulo": "No spoilers",
+        "texto": "Each chapter also has its own page, which tells you what it is about, who appears and where it happens, without giving away the ending."
+      }
+    ]
+  },
+  "toletum-saga-extras": {
+    "titulo": "Toletum saga extras",
+    "seo": "Extras of the Tajo Pages webcomics | TOLETUM saga",
+    "descripcion": "The extras of the Tajo Pages sagas: the TOLETUM saga, its characters, its places and the medieval Toledo behind it. The other sagas will follow soon.",
+    "alt": "Toledo at night, with torches burning on the city wall above the river Tajo",
+    "imagen": "cartel-toletum.webp",
+    "bloques": [
+      {
+        "titulo": "What is here",
+        "texto": "The TOLETUM comics are fantasy, but their city exists. These pages tell the history behind the panels."
+      }
+    ]
+  },
+  "extras-overview": {
+    "titulo": "Extras overview",
+    "seo": "The real history behind the TOLETUM saga | Medieval Toledo",
+    "descripcion": "Extras of the TOLETUM saga: the history behind the comics of Hernán de Castilla, set in the medieval city of Toledo, Spain, in the 13th century.",
+    "alt": "Captain Rodrigo points down a street in Toledo",
+    "imagen": "pagina-extras-overview.webp",
+    "bloques": [
+      {
+        "titulo": "What is here",
+        "texto": "The TOLETUM comics are fantasy, but their city exists. These pages tell the history behind the panels."
+      },
+      {
+        "titulo": "Where to start",
+        "texto": "With “The saga”, if you do not know it yet. Then come its characters and its places, and six pages about medieval Toledo: the 13th century, the walls and bridges, the mills, what lies below ground, and what is fact and what is fiction."
+      },
+      {
+        "titulo": "No spoilers",
+        "texto": "You can read them before or after the comic: none of them gives away how the story ends."
+      }
+    ]
+  },
+  "medieval-toledo": {
+    "titulo": "Medieval Toledo",
+    "seo": "Medieval Toledo, Spain: the city of the comic TOLETUM",
+    "descripcion": "Medieval Toledo, Spain, in five pages: the 13th century, the walls and bridges, the mills of the Tajo, the underground and what the comic TOLETUM makes up.",
+    "alt": "Hernán and Rodrigo study a map of Toledo and the river Tajo",
+    "imagen": "pagina-medieval-toledo.webp",
+    "bloques": [
+      {
+        "titulo": "A real city",
+        "texto": "Toledo stands on a rock that the river Tajo wraps almost all the way around. It is the setting of “Celestial Invader”, and several of the places in the comic can be visited today."
+      },
+      {
+        "titulo": "What you can read",
+        "texto": "What the city was like in the 13th century, what its walls and bridges were for, how the mills of the Tajo ground the grain and what lies beneath its streets."
+      },
+      {
+        "titulo": "History and fantasy",
+        "texto": "The history pages list their sources at the end. The last one explains what is real and what is made up in the comic."
+      }
+    ]
+  }
+}

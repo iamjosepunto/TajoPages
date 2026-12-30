@@ -4,16 +4,19 @@ import type {
   ComponentProps,
   CSSProperties,
   MouseEvent as EventoRaton,
-  PointerEvent as EventoPuntero
+  PointerEvent as EventoPuntero,
+  ReactNode
 } from 'react'
 import { useTranslation } from 'react-i18next'
 import LanguageSwitcher from './components/LanguageSwitcher'
 import type { SupportedLanguage } from './i18n'
 import i18next from './i18n'
-import { SLUGS, leerRuta, rutaDe, subsDe } from './rutas'
+import { SLUGS, abreNivel, claveDe, leerRuta, nivelAbierto, nivelDe, padreDe, ramaDe, rutaDe, subDe, subsDe } from './rutas'
 import type { Destino } from './rutas'
 import { enlaceA } from './enlace'
 import bocadillosJson from './bocadillos.json'
+import paginasEn from './paginas/paginas-en.json'
+import paginasEs from './paginas/paginas-es.json'
 
 // Todas las subrutas muestran la misma pantalla de obras hasta que tengan
 // contenido propio
@@ -33,13 +36,73 @@ const BLOQUES_INTRO = ['p1', 'p2', 'p3']
 // Comics publicados, indexados por el slug ingles de su subruta. vinetas es el
 // numero de vinetas ya publicadas: el lector no pide imagenes que aun no existen.
 // capitulos es la ultima vineta de cada capitulo: con ella se sabe en que carpeta
-// esta guardada cada imagen, capitulo-01, capitulo-02, y asi hasta capitulo-08
-const COMICS: Record<string, { carpeta: string; vinetas: number; capitulos: number[] }> = {
-  'celestial-invader': { carpeta: '/comics/toletum/invasor-celeste', vinetas: 120, capitulos: [24, 64, 84, 120] }
+// esta guardada cada imagen, capitulo-01, capitulo-02, y asi hasta capitulo-08. fecha es el ano y el mes en que se creo
+const COMICS: Record<string, { fecha: string; carpeta: string; vinetas: number; capitulos: number[] }> = {
+  'celestial-invader': { fecha: '2026-09', carpeta: '/comics/toletum/invasor-celeste', vinetas: 120, capitulos: [24, 64, 84, 120] }
 }
 
 // Secciones cuyas subrutas se listan en la columna izquierda
-const CON_SUBMENU = ['comics']
+const CON_SUBMENU = ['webcomics', 'extras', 'guides']
+
+// Paginas de texto: una imagen arriba y debajo sus bloques. Los textos viven en
+// src/paginas, uno por idioma, con el slug ingles de la subruta por clave
+type PaginaTexto = {
+  titulo: string
+  seo: string
+  descripcion: string
+  alt: string
+  imagen: string
+  bloques: { titulo: string; texto: string }[]
+}
+const PAGINAS: Record<SupportedLanguage, Record<string, PaginaTexto>> = { en: paginasEn, es: paginasEs }
+
+// Los comics se leen en la pagina de su portada
+const PAGINA_DE: Record<string, string> = { 'celestial-invader': 'cover' }
+const COMIC_DE: Record<string, string> = Object.fromEntries(Object.entries(PAGINA_DE).map(([comic, pagina]) => [pagina, comic]))
+
+// Paginas de los capitulos: su boton abre el comic por ese capitulo
+const CAPITULOS: Record<string, { comic: string; capitulo: number }> = {
+  'sky-of-fire': { comic: 'celestial-invader', capitulo: 1 },
+  chaos: { comic: 'celestial-invader', capitulo: 2 },
+  'the-fall': { comic: 'celestial-invader', capitulo: 3 },
+  'the-trap': { comic: 'celestial-invader', capitulo: 4 }
+}
+
+// A donde lleva cada pagina de texto cuando se acaba de leer. El primero es siempre el siguiente
+// apartado del menu, y el otro, uno de otra seccion que trata de lo mismo; las paginas que presentan
+// un apartado llevan a todas las suyas, en su orden. Son enlaces de verdad: unen unas paginas con
+// otras para el lector y para los buscadores
+const SIGUE: Record<string, string[]> = {
+  'sky-of-fire': ['chaos', 'characters-overview'],
+  'chaos': ['the-fall', 'below-ground'],
+  'the-fall': ['the-trap', 'walls-and-bridges'],
+  'the-trap': ['extras-overview', 'mills'],
+  'extras-overview': ['the-saga', 'characters-overview', 'places', 'medieval-toledo', '13th-century', 'walls-and-bridges', 'mills', 'below-ground', 'fact-and-fiction'],
+  'the-saga': ['characters-overview', 'sky-of-fire'],
+  'characters-overview': ['hernan-de-castilla', 'rodrigo', 'friar-anselmo', 'mateo', 'sara', 'tomas', 'lucero'],
+  'hernan-de-castilla': ['rodrigo', 'sky-of-fire'],
+  'rodrigo': ['friar-anselmo', 'sky-of-fire'],
+  'friar-anselmo': ['mateo', 'sky-of-fire'],
+  'mateo': ['sara', 'walls-and-bridges'],
+  'sara': ['tomas', 'chaos'],
+  'tomas': ['lucero', 'mills'],
+  'lucero': ['places', 'chaos'],
+  'places': ['medieval-toledo', 'walls-and-bridges'],
+  'medieval-toledo': ['13th-century', 'places'],
+  '13th-century': ['walls-and-bridges', 'sky-of-fire'],
+  'walls-and-bridges': ['mills', 'mateo'],
+  'mills': ['below-ground', 'tomas'],
+  'below-ground': ['fact-and-fiction', 'chaos'],
+  'fact-and-fiction': ['what-is-a-webcomic', 'sky-of-fire'],
+  'what-is-a-webcomic': ['reading-guide', 'the-saga'],
+  'reading-guide': ['cover', 'what-is-a-webcomic']
+}
+
+// En que seccion y en que puesto esta una subruta, por su slug ingles
+function destinoDe(slug: string) {
+  const indice = SLUGS.en.findIndex((_, i) => subsDe(i)?.en.some((otro) => claveDe(otro) === slug))
+  return { indice, sub: subsDe(indice)?.en.findIndex((otro) => claveDe(otro) === slug) ?? 0 }
+}
 
 // Donde se recuerda que el aviso del teclado ya se enseño
 const AVISO_TECLADO = 'tajopages.aviso-teclado'
@@ -52,7 +115,7 @@ const SEPARACION = 5
 const ANCHO_TABLETA = 172
 
 // Ancho del logo, del eslogan y de los botones en ordenador, en tableta en horizontal y en el movil tumbado: el de
-// CÓMICS WEB >> en una linea. Es el pc:w-[189px] de los tres
+// CÓMICS WEB en una linea. Es el pc:w-[189px] de los tres
 const ANCHO_MENU = 189
 
 const OG_LOCALES: Record<string, string> = {
@@ -100,43 +163,103 @@ function subInicial(ruta: Destino | null) {
 }
 
 // Los dos menus comparten aspecto: se saca aqui para no repetir las clases
-// No todos los navegadores saben partir palabras con guion (depende de que tengan el
-// diccionario del idioma): en el menu se les dice por donde, con un guion que solo se
-// ve si hace falta
-const CORTES: Record<string, string> = {
-  Introducción: 'Intro\u00adducción',
-  Introduction: 'Intro\u00adduction',
-  Webcomics: 'Web\u00adcomics',
-  Celestial: 'Celes\u00adtial'
+// En el movil caben siete letras por linea y ninguna palabra se parte: la de ocho lleva las
+// letras algo mas juntas, y las mas largas van ademas un poco mas pequenas, lo justo para
+// caber. Con mas de diez quedaria demasiado pequena: se busca otra palabra mas corta.
+// El guion de una fecha tampoco corta la linea
+const sinCortes = (texto: string) => texto.replace(/-/g, '-\u2060')
+function encaje(texto: string) {
+  const letras = Math.max(...texto.split(' ').map((palabra) => palabra.length))
+  if (letras < 8) return { className: 'min-w-0' }
+  return {
+    className:
+      'min-w-0 text-[length:var(--encaja)] tracking-[-0.085em] tableta:text-[1em] tableta:tracking-[-0.02em] pc:text-[1em] pc:tracking-[0.14em]',
+    style: { '--encaja': `${Math.min(1, 8 / letras).toFixed(3)}em` } as CSSProperties
+  }
 }
-const conCortes = (texto: string) => texto.replace(/\p{L}+/gu, (palabra) => CORTES[palabra] ?? palabra)
 
-// Palabras de ocho letras: en el movil caben en una linea con las letras algo mas juntas
-const JUNTAS = ['Contacto']
-const claseTexto = (texto: string) =>
-  JUNTAS.includes(texto)
-    ? 'whitespace-nowrap tracking-[-0.085em] tableta:tracking-[-0.02em] pc:tracking-[0.14em]'
-    : 'min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words'
-
-function claseBoton(activo: boolean) {
+// VOLVER va en azul, para distinguirlo de los que abren paginas
+function claseBoton(activo: boolean, volver = false) {
   return [
     'flex cursor-pointer items-center px-[3px] tableta:px-2 py-1.5 text-left font-mono text-[length:var(--letra,15px)] uppercase leading-tight tracking-[-0.02em]',
-    // Cada entrada conserva el alto de una fila de doce y el resto de la
-    // columna queda vacio
-    'flex-none basis-[calc(100%/12)]',
+    // Cada entrada conserva el alto de una fila de doce y el resto de la columna queda vacio.
+    // Si el menu no cabe entero, las que tienen sitio de sobra bajan hasta el alto de su texto
+    'grow-0 shrink basis-[calc(100%/12)]',
     'transition-colors pc:px-3 pc:py-2 pc:text-[1.05rem] pc:tracking-[0.14em]',
     // Con volumen: luz arriba y sombra abajo, como los de ap3c.app
     'rounded-[var(--esquina)] border-y border-y-claro border-l-[3px]',
     'boton-menu',
-    activo
-      ? 'border-l-accent bg-logo text-claro'
-      : 'border-l-transparent bg-boton text-rotulo hover:border-l-accent'
+    volver
+      ? 'border-l-transparent bg-enlace text-claro hover:border-l-accent'
+      : activo
+        ? 'border-l-accent bg-logo text-claro'
+        : 'border-l-transparent bg-boton text-rotulo hover:border-l-accent'
   ].join(' ')
 }
 
 function setMeta(selector: string, content: string) {
   const tag = document.head.querySelector<HTMLMetaElement>(selector)
   if (tag) tag.content = content
+}
+
+// Caja con texto que puede no caber entero: se desliza y, si hace falta, lleva abajo una
+// flecha para bajar; al llegar al final se da la vuelta y sube hasta el principio
+function CajaTexto({ clave, children }: { clave: string; children: ReactNode }) {
+  const { t } = useTranslation()
+  const caja = useRef<HTMLDivElement>(null)
+  const [quedaTexto, setQuedaTexto] = useState(false)
+  const [haBajado, setHaBajado] = useState(false)
+
+  useEffect(() => {
+    const c = caja.current
+    if (!c) return
+    const mirar = () => {
+      setQuedaTexto(c.scrollHeight - c.scrollTop - c.clientHeight > 12)
+      setHaBajado(c.scrollTop > 12)
+    }
+    const observador = new ResizeObserver(mirar)
+    observador.observe(c)
+    c.addEventListener('scroll', mirar, { passive: true })
+    mirar()
+    return () => {
+      observador.disconnect()
+      c.removeEventListener('scroll', mirar)
+    }
+  }, [clave])
+
+  return (
+    <div className="relative h-full w-full border border-crema bg-fondo" style={{ containerType: 'size' }}>
+      <div ref={caja} tabIndex={0} className={`h-full w-full overflow-y-auto outline-none ${SIN_BARRA}`}>
+        {children}
+      </div>
+      {/* El texto se funde con el fondo por debajo de la flecha, para que no se pisen */}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 bottom-0 bg-linear-to-t from-fondo from-55% to-transparent transition-opacity duration-300 ${quedaTexto ? 'opacity-100' : 'opacity-0'}`}
+        style={{ height: '26cqw' }}
+      />
+      {(quedaTexto || haBajado) && (
+        <button
+          type="button"
+          aria-label={t(quedaTexto ? 'paginas.bajar' : 'paginas.subir')}
+          onClick={() =>
+            caja.current?.scrollTo({
+              top: quedaTexto ? caja.current.scrollTop + caja.current.clientHeight * 0.75 : 0,
+              behavior: 'smooth'
+            })
+          }
+          className="absolute left-1/2 flex -translate-x-1/2 cursor-pointer items-center justify-center rounded-full bg-accent text-claro"
+          style={{ bottom: '3cqw', width: '11cqw', height: '11cqw' }}
+        >
+          <span className={`flex h-full w-full items-center justify-center transition-transform duration-300 ${quedaTexto ? '' : 'rotate-180'}`}>
+            <svg viewBox="0 0 24 24" className="h-3/5 w-3/5 motion-safe:animate-bounce" aria-hidden="true">
+              <path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </span>
+        </button>
+      )}
+    </div>
+  )
 }
 
 // Escena de INTRODUCCION: el logo arriba, a todo el ancho, y debajo los textos de
@@ -150,20 +273,17 @@ function EscenaIntroduccion({
   bloques: { titulo: string; texto: string }[]
 }) {
   return (
-    <div
-      role="group"
-      aria-label={titulo}
-      className="flex h-full w-full flex-col overflow-hidden border border-crema bg-fondo"
-      style={{ containerType: 'size' }}
-    >
-      <img src="/logo-tajopages.webp" alt="" width={800} height={800} className="aspect-square w-full shrink-0" />
-
-      {/* Los textos se reparten el alto que deja el logo */}
-      <div className="flex min-h-0 flex-1 flex-col justify-evenly" style={{ padding: '0 6.111cqw' }}>
+    <CajaTexto clave={titulo}>
+      <img src="/logo-tajopages.webp" alt="" width={800} height={800} className="aspect-square w-full" />
+      <div style={{ padding: '3cqw 6.111cqw 17cqw' }}>
+        {/* El nombre de su boton. El titulo principal para los buscadores es el siguiente, que dice que es la web */}
+        <p className="font-mono uppercase text-accent" style={{ fontSize: '8cqw', lineHeight: 1.15, letterSpacing: '0.04em' }}>
+          {titulo}
+        </p>
         {bloques.map((bloque, i) => {
           const Titulo = i === 0 ? 'h1' : 'h2'
           return (
-            <div key={bloque.titulo}>
+            <div key={bloque.titulo} style={{ marginTop: '5cqw' }}>
               <Titulo
                 className="font-mono uppercase leading-tight text-accent"
                 style={{ fontSize: '6.389cqw', letterSpacing: '0.278cqw' }}
@@ -177,7 +297,7 @@ function EscenaIntroduccion({
           )
         })}
       </div>
-    </div>
+    </CajaTexto>
   )
 }
 
@@ -841,12 +961,110 @@ function Onomatopeya({
   )
 }
 
-// Lector de un comic: la portada ocupa toda la caja con un boton para empezar a
-// leer, detras va el indice de capitulos, cada capitulo se abre con su caratula y
+// Los comics que vienen despues de uno, para ensenar sus portadas a su lado. brillos son las
+// luces que se mueven sobre el dibujo (576x1280): destellos del rio, llamas, arena, ojos que
+// parpadean, brillos de oro o luces de neon
+type Siguiente = { clave: string; imagen: string; efecto: 'agua' | 'fuego' | 'arena' | 'ojos' | 'oro' | 'neon'; brillos: number[][] }
+const SIGUIENTES: Record<string, Siguiente[]> = {
+  'celestial-invader': [
+    { clave: 'numero-2', imagen: 'proxima-2', efecto: 'agua', brillos: [[40, 640], [92, 612], [150, 640], [205, 596], [120, 690], [260, 566], [50, 712], [180, 664]] },
+    { clave: 'numero-3', imagen: 'proxima-3', efecto: 'fuego', brillos: [[170, 604], [270, 600], [338, 545], [398, 606], [462, 552]] },
+    { clave: 'numero-4', imagen: 'proxima-4', efecto: 'arena', brillos: [[60, 700], [200, 790], [20, 880], [260, 960], [90, 1040], [300, 1120], [150, 640], [380, 720]] }
+  ]
+}
+
+// Portada de un comic que aun no se puede leer: la misma estructura y dos sellos en
+// diagonal, EN CONSTRUCCION arriba e IMAGEN PROVISIONAL debajo
+function PortadaProvisional({ clave, imagen, efecto, brillos, idioma, bordes }: Siguiente & { idioma: string; bordes: string }) {
+  const { t } = useTranslation()
+  return (
+    <div className={`relative min-h-0 min-w-0 overflow-hidden border-crema ${bordes}`} style={{ containerType: 'size' }}>
+      <ImagenConSpinner
+        caja="h-full w-full"
+        src={'/' + imagen + `-${idioma}.webp`}
+        alt={t(`siguientes.${clave}`)}
+        width={576}
+        height={1280}
+        className="h-full w-full object-cover"
+      />
+      <svg viewBox="0 0 576 1280" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <radialGradient id={`llama-${clave}`}>
+            <stop offset="0" stopColor="#ffe9a0" stopOpacity="0.95" />
+            <stop offset="0.4" stopColor="#ff9a2b" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#ff5a1f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {brillos.map(([x, y], i) => {
+          const style = { animationDelay: `-${(i * 0.61).toFixed(2)}s` }
+          if (efecto === 'fuego') return <circle key={i} className="antorcha" cx={x} cy={y} r={62} fill={`url(#llama-${clave})`} style={style} />
+          if (efecto === 'agua') return <ellipse key={i} className="estrella" cx={x} cy={y} rx={22} ry={3} fill="#fff" style={style} />
+          if (efecto === 'ojos')
+            return (
+              <g key={i} className="parpadeo" style={{ ...style, transformOrigin: `${x}px ${y}px` }}>
+                {[-15, 15].map((lado) => (
+                  <g key={lado}>
+                    <circle cx={x + lado} cy={y} r={19} fill="#ffe14a" opacity={0.22} />
+                    <ellipse cx={x + lado} cy={y} rx={11} ry={8} fill="#ffe14a" />
+                    <ellipse cx={x + lado} cy={y} rx={2.6} ry={7} fill="#10201a" />
+                  </g>
+                ))}
+              </g>
+            )
+          if (efecto === 'oro')
+            return (
+              <path
+                key={i}
+                className="estrella"
+                d={`M${x} ${y - 30}Q${x + 3} ${y - 3} ${x + 30} ${y}Q${x + 3} ${y + 3} ${x} ${y + 30}Q${x - 3} ${y + 3} ${x - 30} ${y}Q${x - 3} ${y - 3} ${x} ${y - 30}z`}
+                fill="#fffbe0"
+                style={style}
+              />
+            )
+          if (efecto === 'neon')
+            return (
+              <g key={i} className="nave" style={{ animationDelay: `-${i * 1.7}s`, animationDuration: `${7 + (i % 3) * 2}s` }}>
+                <path d={`M-70 ${y}H0`} stroke={i % 2 ? '#ff6ad5' : '#7df4ff'} strokeWidth={4} strokeLinecap="round" opacity={0.55} />
+                <ellipse cx={4} cy={y} rx={13} ry={5} fill="#fff" />
+              </g>
+            )
+          return <path key={i} className="arena" d={`M${x} ${y}q60 -14 120 0t120 0`} fill="none" stroke="#fff" strokeWidth={4} strokeLinecap="round" style={style} />
+        })}
+      </svg>
+      {['construccion', 'provisional'].map((sello, i) => (
+        <span
+          key={sello}
+          className="pointer-events-none absolute left-1/2 whitespace-nowrap border-accent bg-claro/85 text-center font-mono font-bold uppercase text-accent"
+          style={{
+            top: `calc(50% + ${i * 28}cqw)`,
+            transform: 'translate(-50%, -50%) rotate(-38deg)',
+            fontSize: '9.5cqw',
+            lineHeight: 1.1,
+            letterSpacing: '0.02em',
+            padding: '2.2cqw 3cqw',
+            borderWidth: '1.2cqw',
+            borderRadius: '2cqw'
+          }}
+        >
+          {t(`siguientes.${sello}`)}
+        </span>
+      ))}
+    </div>
+  )
+}
+
+// Lector de un comic: su portada va arriba a la izquierda, junto a las de los tres que vienen,
+// con un boton para empezar a leer; detras va el indice de capitulos, cada capitulo se abre con su caratula y
 // cada vineta va de borde a borde sobre su texto. No es ciclico: desde la portada
 // no se retrocede y la ultima vineta no avanza mas. VOLVER lleva al indice, y
 // desde el indice a la portada
-function LectorComic({ comic }: { comic: string }) {
+function LectorComic({
+  comic,
+  capitulo
+}: {
+  comic: string
+  capitulo: number | null
+}) {
   const { t, i18n } = useTranslation()
   // La pantalla completa es del navegador: el estado solo se enciende si la
   // concede de verdad, asi nunca deja la pagina a medias
@@ -923,7 +1141,11 @@ function LectorComic({ comic }: { comic: string }) {
   const [conTeclado, setConTeclado] = useState(false)
   const datos = COMICS[comic]
   const idioma = i18n.resolvedLanguage === 'es' ? 'es' : 'en'
-  const [pagina, setPagina] = useState(0)
+  // Desde la pagina de un capitulo se entra por su caratula; si no, por la portada
+  const [pagina, setPagina] = useState(() => {
+    if (capitulo === null) return 0
+    return capitulo === 1 ? 2 : datos.capitulos[capitulo - 2] + capitulo + 1
+  })
   // La secuencia del lector: la portada, el indice, y luego cada capitulo con su
   // caratula por delante de sus vinetas. Todo lo demas se deduce de aqui
   const paginas: {
@@ -1506,6 +1728,22 @@ function LectorComic({ comic }: { comic: string }) {
                 onLoad={marcarCargada}
                 onError={marcarCargada}
               />
+              {/* Mes y ano en que se creo, debajo del numero, en pequeno y sin llamar la atencion */}
+              <time
+                dateTime={datos.fecha}
+                className="pointer-events-none absolute whitespace-nowrap text-claro/75"
+                style={{
+                  left: '1.7cqw',
+                  bottom: '1.2cqw',
+                  fontFamily: "'IBM Plex Sans Variable', sans-serif",
+                  fontWeight: 400,
+                  fontSize: '4.1cqw',
+                  lineHeight: 1,
+                  textShadow: '0 0 0.8cqw rgb(0 0 0 / 0.9)'
+                }}
+              >
+                {datos.fecha.split('-').reverse().join('-')}
+              </time>
               {/* Centrado en la franja inferior de la portada, entre el numero y el sello */}
               <button
                 type="button"
@@ -2075,6 +2313,304 @@ function PantallaContacto() {
   )
 }
 
+// Entradas que no se pulsan mientras su pagina esta a la vista: dentro se entra con el boton de
+// su dibujo, ENTRAR, en el cartel de la saga y en las portadas de sus comics
+const SIN_PULSAR = ['sagas/toletum-saga', 'sagas/toletum-saga/toletum-saga-webcomics', 'toletum-saga-extras']
+
+// La pagina de las sagas ensena sus carteles: en el menu, su boton es el unico y se llama SAGAS
+const MARCA: Record<string, string> = { sagas: 'sagas/toletum-saga' }
+// Lo mismo en EXTRAS: el boton de sus carteles se llama igual que la seccion
+const EXTRAS = 'toletum-saga-extras'
+
+// Primer nivel que se ve al abrir una seccion: en los webcomics, directamente las sagas
+const nivelRaiz = (indice: number) => (SLUGS.en[indice] === 'webcomics' ? 'sagas' : null)
+
+// Nivel del menu con el que se llega a una pagina
+function nivelAlLlegar(indice: number, sub: number | null) {
+  const slug = sub === null ? undefined : subsDe(indice)?.en[sub]
+  return slug && SIN_PULSAR.includes(slug) ? padreDe(slug) : nivelAbierto(indice, sub)
+}
+
+// Nivel al que se sube desde otro. El de los comics de una saga no se ensena: es el nombre de cada
+// uno, que va en la direccion, y se sigue hasta el menu de la saga, con las portadas a la vista
+function nivelAlSubir(desde: string) {
+  const arriba = padreDe(desde)
+  return arriba && PORTADAS[claveDe(arriba)] ? padreDe(arriba) : arriba
+}
+
+// Las sagas que vienen despues de la primera, con su cartel provisional
+const SAGAS_SIGUIENTES: Siguiente[] = [
+  { clave: 'creatures', imagen: 'saga-creatures', efecto: 'ojos', brillos: [[290, 1010], [70, 1000], [478, 900], [200, 1185], [400, 1200], [90, 860], [330, 900]] },
+  { clave: 'golden-horn', imagen: 'saga-golden-horn', efecto: 'oro', brillos: [[506, 690], [360, 670], [70, 806], [240, 975], [480, 850], [350, 1000], [130, 560], [440, 480]] },
+  { clave: 'mooons', imagen: 'saga-mooons', efecto: 'neon', brillos: [[0, 400], [0, 590], [0, 690], [0, 500], [0, 860]] }
+]
+// Los mismos dibujos en EXTRAS, con su rotulo
+const EXTRAS_SIGUIENTES: Siguiente[] = SAGAS_SIGUIENTES.map((saga) => ({
+  ...saga,
+  clave: `${saga.clave}-extras`,
+  imagen: saga.imagen.replace('saga-', 'extras-')
+}))
+
+// Antorchas del cartel de TOLETUM
+const ANTORCHAS = [[101, 918], [151, 893], [240, 868], [285, 855], [369, 868], [414, 888], [462, 922], [526, 950]]
+
+// Carteles de presentacion de las sagas, por el slug de su pagina: el dibujo, sus letras, el
+// comic por el que se empieza y donde estan las antorchas del dibujo (576x1280)
+// textos es el grupo de «sagas» con su nombre, su lema y su descripcion;
+// siguientes, los carteles que van a su lado
+const SAGAS: Record<
+  string,
+  { textos: string; fondo: string; letras: string; primero: string; antorchas: number[][]; siguientes: Siguiente[] }
+> = {
+  sagas: {
+    textos: 'toletum-saga',
+    fondo: 'cartel-toletum.webp',
+    letras: 'titulo-toletum.webp',
+    primero: 'toletum-saga-webcomics',
+    antorchas: ANTORCHAS,
+    siguientes: SAGAS_SIGUIENTES
+  },
+  'toletum-saga-extras': {
+    textos: 'toletum-saga-extras',
+    fondo: 'cartel-toletum.webp',
+    letras: 'titulo-toletum.webp',
+    primero: 'extras-overview',
+    antorchas: ANTORCHAS,
+    siguientes: EXTRAS_SIGUIENTES
+  }
+}
+
+// Estrellas que titilan sobre las dibujadas: x, y, radio y segundos de retraso
+const ESTRELLAS = [
+  [253, 322, 1.4, 2.9], [32, 423, 2.4, 3.7], [72, 239, 2.4, 2.1], [120, 280, 1.4, 3.8], [38, 278, 1.8, 0.8],
+  [329, 308, 2.4, 3.5], [357, 409, 2.4, 1.0], [265, 496, 1.8, 0.4], [319, 19, 1.8, 2.3], [331, 532, 1.4, 1.7],
+  [307, 453, 1.8, 0.6], [324, 277, 1.4, 0.3], [485, 299, 2.4, 2.1], [494, 363, 1.4, 4.0], [434, 219, 2.4, 2.5],
+  [376, 458, 2.4, 2.4], [215, 343, 1.4, 3.4], [246, 296, 2.4, 2.5], [309, 482, 1.4, 0.2], [96, 304, 2.4, 2.7],
+  [346, 30, 1.8, 1.2], [168, 432, 2.4, 2.7], [91, 312, 2.4, 0.8], [466, 311, 1.4, 1.0], [174, 351, 2.4, 0.0],
+  [57, 477, 1.4, 1.5], [383, 309, 2.4, 0.4], [224, 446, 1.4, 0.5], [75, 68, 2.4, 0.7], [165, 53, 2.4, 2.0]
+]
+
+// Los carteles de las cuatro sagas en partes iguales. En el de la primera, el dibujo a toda su parte, con las estrellas y las antorchas en
+// movimiento, sus letras y un boton que lleva a su primer comic
+function CartelSaga({
+  pagina,
+  idioma,
+  abrir
+}: {
+  pagina: string
+  idioma: SupportedLanguage
+  abrir: (slug: string, capitulo: number | null) => void
+}) {
+  const { t } = useTranslation()
+  const { textos, fondo, letras, primero, antorchas, siguientes } = SAGAS[pagina]
+  const { indice, sub } = destinoDe(primero)
+  const antes = t(`sagas.${textos}.antes`)
+  const mascara = `url(/${letras})`
+  return (
+    <div className="grid h-full w-full grid-cols-2 grid-rows-2 border border-crema bg-deep">
+    <div
+      className="relative min-h-0 min-w-0 overflow-hidden border-b border-r border-crema"
+      style={{ containerType: 'size' }}
+    >
+      <ImagenConSpinner
+        caja="h-full w-full"
+        src={'/' + fondo}
+        alt={t(`sagas.${textos}.alt`)}
+        width={576}
+        height={1280}
+        className="h-full w-full object-cover"
+      />
+      <svg
+        viewBox="0 0 576 1280"
+        preserveAspectRatio="xMidYMid slice"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
+        <defs>
+          <radialGradient id="antorcha">
+            <stop offset="0" stopColor="#ffe9a0" stopOpacity="0.9" />
+            <stop offset="0.35" stopColor="#ffb13b" stopOpacity="0.45" />
+            <stop offset="1" stopColor="#ff8a1f" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        {ESTRELLAS.map(([x, y, r, d]) => (
+          <circle key={`${x}-${y}`} className="estrella" cx={x} cy={y} r={r} fill="#fff" style={{ animationDelay: `-${d}s` }} />
+        ))}
+        {antorchas.map(([x, y], i) => (
+          <circle key={x} className="antorcha" cx={x} cy={y} r={38} fill="url(#antorcha)" style={{ animationDelay: `-${i * 0.37}s` }} />
+        ))}
+      </svg>
+      <div className="absolute inset-x-0 top-0 text-center text-claro" style={{ padding: '9cqw 5cqw 0' }}>
+        <h1>
+          <span className="block font-mono uppercase" style={{ fontSize: '10cqw', letterSpacing: antes.length > 5 ? '0.15em' : '0.5em', marginRight: antes.length > 5 ? '-0.15em' : '-0.5em', lineHeight: 1 }}>
+            {antes}
+          </span>
+          <span className="relative block" style={{ marginTop: '2.7cqw' }}>
+            <img src={'/' + letras} alt={t(`sagas.${textos}.nombre`)} width={1290} height={230} className="h-auto w-full drop-shadow-[0_2px_6px_rgb(0_0_0/0.8)]" />
+            <span
+              aria-hidden="true"
+              className="destello absolute inset-0"
+              style={{ maskImage: mascara, WebkitMaskImage: mascara, maskSize: '100% 100%', WebkitMaskSize: '100% 100%' }}
+            />
+          </span>
+        </h1>
+        {PAGINAS[idioma][pagina] && <p className="sr-only">{PAGINAS[idioma][pagina].bloques[0].texto}</p>}
+        <p className="font-mono uppercase" style={{ fontSize: '7.8cqw', letterSpacing: '0.02em', lineHeight: 1.25, marginTop: '4cqw' }}>
+          {t(`sagas.${textos}.lema`)}
+        </p>
+      </div>
+      <a
+        {...enlaceA(rutaDe(idioma, indice, sub), () => abrir(primero, null))}
+        className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap bg-accent font-mono uppercase text-claro shadow-lg transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-claro hover:text-deep"
+        style={{ padding: '4cqw 6cqw', fontSize: '9.5cqw', letterSpacing: '0.12em', lineHeight: 1, borderRadius: '1.6cqw' }}
+      >
+        {t('sagas.empezar')}
+      </a>
+    </div>
+      {siguientes.map((siguiente, i) => (
+        <PortadaProvisional key={siguiente.clave} {...siguiente} idioma={idioma} bordes={['border-b', 'border-r', ''][i]} />
+      ))}
+    </div>
+  )
+}
+
+// Pagina de las portadas de una saga, con el comic por el que se empieza
+const PORTADAS: Record<string, string> = { 'toletum-saga-webcomics': 'celestial-invader' }
+
+function PortadasSaga({
+  pagina,
+  idioma,
+  abrir
+}: {
+  pagina: string
+  idioma: SupportedLanguage
+  abrir: (slug: string, capitulo: number | null) => void
+}) {
+  const { t } = useTranslation()
+  const comic = PORTADAS[pagina]
+  const { indice, sub } = destinoDe(PAGINA_DE[comic])
+  const aPortada = enlaceA(rutaDe(idioma, indice, sub), () => abrir(PAGINA_DE[comic], null))
+  return (
+    <div className="relative flex h-full w-full flex-col border border-crema bg-fondo">
+      <h1 className="sr-only">{t(`subs.${pagina}`)}</h1>
+      {/* Las cuatro portadas de la saga en partes iguales: la primera se lee y las otras
+          tres, de los comics que vienen, solo se ven */}
+      <div className="grid h-full w-full grid-cols-2 grid-rows-2">
+        <div className="relative min-h-0 min-w-0 overflow-hidden border-b border-r border-crema" style={{ containerType: 'size' }}>
+          {/* El dibujo y su boton, ENTRAR, llevan a la portada entera */}
+          <a {...aPortada} tabIndex={-1} className="block h-full w-full">
+          <img
+            src={`${COMICS[comic].carpeta}/portada-${idioma}.webp`}
+            alt={t('comics.portada')}
+            width={576}
+            height={1280}
+            className="h-full w-full object-cover"
+          />
+          </a>
+          <a
+            {...aPortada}
+            className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 cursor-pointer whitespace-nowrap bg-accent font-mono uppercase text-claro shadow-lg transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-claro hover:text-deep"
+            style={{ padding: '4cqw 6cqw', fontSize: '9.5cqw', letterSpacing: '0.12em', lineHeight: 1, borderRadius: '1.6cqw' }}
+          >
+            {t('sagas.empezar')}
+          </a>
+        </div>
+        {(SIGUIENTES[comic] ?? []).map((siguiente, i) => (
+          <PortadaProvisional key={siguiente.clave} {...siguiente} idioma={idioma} bordes={['border-b', 'border-r', ''][i]} />
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Pagina de texto: imagen, bloques, boton del capitulo si lo tiene y dos enlaces para
+// seguir
+function PantallaTexto({
+  slug,
+  idioma,
+  abrir
+}: {
+  slug: string
+  idioma: SupportedLanguage
+  abrir: (slug: string, capitulo: number | null) => void
+}) {
+  const { t } = useTranslation()
+  const pagina = PAGINAS[idioma][slug]
+  const cap = CAPITULOS[slug]
+  const caminoA = (destino: string) => {
+    const { indice, sub } = destinoDe(destino)
+    return rutaDe(idioma, indice, sub)
+  }
+
+  // El nombre de una pagina como en el menu: el apartado del que cuelga y el de su boton
+  const nombreEnElMenu = (destino: string) => {
+    const { indice, sub } = destinoDe(destino)
+    const padre = padreDe(subsDe(indice)?.en[sub] ?? '')
+    const suyo = CAPITULOS[destino]
+      ? `${t('paginas.resumen', { capitulo: ROMANOS[CAPITULOS[destino].capitulo - 1] })}: ${t(`subs.${destino}`)}`
+      : t(`subs.${destino}`)
+    return `${padre ? t(`subs.${claveDe(padre)}`) : t(`secciones.v${indice}`)} \u203a ${suyo}`
+  }
+
+  return (
+    <CajaTexto clave={`${slug}-${idioma}`}>
+      <div className="w-full overflow-hidden" style={{ aspectRatio: '576 / 400' }}>
+        <ImagenConSpinner
+          caja="h-full w-full"
+          src={'/' + pagina.imagen}
+          alt={pagina.alt}
+          width={576}
+          height={400}
+          className="vaiven h-full w-full object-cover"
+        />
+      </div>
+      <article style={{ padding: '5cqw 6cqw 17cqw' }}>
+        <h1
+          className="font-mono uppercase text-accent"
+          style={{ fontSize: '8cqw', lineHeight: 1.15, letterSpacing: '0.04em' }}
+        >
+          {/* El mismo nombre que lleva su boton en el menu */}
+          {cap ? `${t('paginas.resumen', { capitulo: ROMANOS[cap.capitulo - 1] })}: ${t(`subs.${slug}`)}` : t(`subs.${slug}`)}
+        </h1>
+        {pagina.bloques.map((bloque) => (
+          <section key={bloque.titulo} style={{ marginTop: '5cqw' }}>
+            <h2 className="font-mono uppercase text-accent" style={{ fontSize: '6.389cqw', lineHeight: 1.2 }}>
+              {bloque.titulo}
+            </h2>
+            <p className="text-ink/92" style={{ fontSize: '5.972cqw', lineHeight: 1.38, marginTop: '1.5cqw' }}>
+              {bloque.texto}
+            </p>
+          </section>
+        ))}
+        {cap && (
+          <a
+            {...enlaceA(caminoA(PAGINA_DE[cap.comic]), () => abrir(PAGINA_DE[cap.comic], cap.capitulo))}
+            className="block bg-accent text-center font-mono uppercase text-claro transition-colors motion-safe:animate-pulse hover:animate-none hover:bg-claro hover:text-deep"
+            style={{ fontSize: '6cqw', lineHeight: 1.2, padding: '4cqw 3cqw', marginTop: '7cqw' }}
+          >
+            {t('paginas.leer')}
+          </a>
+        )}
+        <nav aria-label={t('paginas.sigue')} style={{ marginTop: '7cqw' }}>
+          <p className="font-mono uppercase text-crema" style={{ fontSize: '5cqw' }}>
+            {t('paginas.sigue')}
+          </p>
+          {SIGUE[slug].map((destino) => (
+            <a
+              key={destino}
+              {...enlaceA(caminoA(destino), () => abrir(destino, null))}
+              className="block border border-crema/60 text-crema transition-colors hover:border-accent hover:text-accent"
+              style={{ fontSize: '5.6cqw', lineHeight: 1.25, padding: '3cqw 4cqw', marginTop: '2.5cqw' }}
+            >
+              {nombreEnElMenu(destino)}
+            </a>
+          ))}
+        </nav>
+      </article>
+    </CajaTexto>
+  )
+}
+
 // ruta solo la pasa servidor.tsx al compilar; en el navegador sale de la direccion
 export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) {
   const { t, i18n } = useTranslation()
@@ -2088,6 +2624,17 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   const [enSubmenu, setEnSubmenu] = useState(
     ruta ? abreSubmenu(ruta.indice) : false
   )
+  // Nivel abierto del submenu: la entrada de la que cuelgan los botones que se ven, o null si
+  // es el primero. En el HTML que leen los buscadores sale siempre abierto el de dentro, para que
+  // cada pagina enlace con las que cuelgan de ella
+  const [grupo, setGrupo] = useState<string | null>(() => {
+    if (!ruta) return null
+    return ruta === RUTA_INICIAL ? nivelAlLlegar(ruta.indice, ruta.sub) : nivelAbierto(ruta.indice, ruta.sub)
+  })
+  // Capitulo por el que se abre el comic cuando se llega desde su pagina
+  const [capitulo, setCapitulo] = useState<number | null>(null)
+  // Cambia cada vez que se elige una pagina: asi el comic se abre siempre por donde toca
+  const [visita, setVisita] = useState(0)
   const [pantallaCompleta, setPantallaCompleta] = useState(false)
   const menu = useRef<HTMLElement>(null)
   const [borde, setBorde] = useState({ izq: 0, der: 0, ancho: 0, arriba: 0, caja: 0, ordenador: false })
@@ -2181,6 +2728,22 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     }
   }, [])
 
+  // Si el menu no cabe ni con los botones al alto de su texto, se aprieta: menos aire dentro de cada
+  // boton y entre las letras, sin cambiar su tamano (clase menu-apretado de index.css)
+  useEffect(() => {
+    const n = menu.current
+    if (!n) return
+    const ajustar = () => {
+      n.classList.remove('menu-apretado')
+      if (n.scrollHeight > n.clientHeight + 1) n.classList.add('menu-apretado')
+    }
+    const observador = new ResizeObserver(ajustar)
+    observador.observe(n)
+    ajustar()
+    void document.fonts.ready.then(ajustar)
+    return () => observador.disconnect()
+  }, [grupo, enSubmenu, seccion, i18n.resolvedLanguage])
+
   // Los bordes del grupo salen de la imagen, que no se mueve de su sitio
   useEffect(() => {
     const n = menu.current
@@ -2216,7 +2779,11 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     return () => document.removeEventListener('fullscreenchange', alCambiar)
   }, [])
 
-  const mostrar = (indice: number, sub: number | null = null) => {
+  const mostrar = (indice: number, sub: number | null = null, porCapitulo: number | null = null) => {
+    setCapitulo(porCapitulo)
+    setVisita((n) => n + 1)
+    // Al abrir el comic por un capitulo ya se esta dentro de el
+    setGrupo(porCapitulo === null ? nivelAlLlegar(indice, sub) : nivelAbierto(indice, sub))
     setSeccion(indice)
     setSubActiva(sub)
   }
@@ -2227,12 +2794,42 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     const sub = abreSubmenu(indice) ? 0 : null
     mostrar(indice, sub)
     setEnSubmenu(abreSubmenu(indice))
+    setGrupo(nivelRaiz(indice))
     window.history.pushState(null, '', rutaDe(language, indice, sub))
   }
 
-  const elegirSub = (sub: number) => {
+  // Una entrada del submenu: si tiene paginas dentro, abre su nivel
+  const elegirEntrada = (entrada: string) => {
+    const sub = subDe(seccion, entrada)
     mostrar(seccion, sub)
+    setGrupo(abreNivel(seccion, entrada) && !SIN_PULSAR.includes(entrada) ? entrada : padreDe(entrada))
     window.history.pushState(null, '', rutaDe(language, seccion, sub))
+  }
+
+  // Pagina que queda a la vista al subir desde un nivel: la suya. Si es un grupo sin pagina, la del
+  // nivel de arriba si sale en ese menu (las portadas, los carteles), y si no, la primera del menu
+  const subAlSubir = (desde: string) => {
+    const slugs = subsDe(seccion)?.en ?? []
+    const arriba = padreDe(desde)
+    if (slugs.includes(desde) || !arriba) return subDe(seccion, desde)
+    const enElMenu = arriba !== nivelAlSubir(desde) || MARCA[arriba]
+    return subDe(seccion, enElMenu ? arriba : nivelDe(seccion, arriba)[0])
+  }
+
+  // VOLVER desde un nivel de dentro: sube uno, con lo suyo a la vista
+  const subirNivel = (desde: string) => {
+    const sub = subAlSubir(desde)
+    mostrar(seccion, sub)
+    setGrupo(nivelAlSubir(desde))
+    window.history.pushState(null, '', rutaDe(language, seccion, sub))
+  }
+
+  // Enlaces de dentro de una pagina de texto: pueden llevar a otra seccion
+  const abrirPagina = (slug: string, porCapitulo: number | null) => {
+    const { indice, sub } = destinoDe(slug)
+    mostrar(indice, sub, porCapitulo)
+    setEnSubmenu(abreSubmenu(indice))
+    window.history.pushState(null, '', rutaDe(language, indice, sub))
   }
 
   // VOLVER cierra el submenu y baja al primer punto de la lista: la seccion con
@@ -2260,25 +2857,24 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
   const lang = (language === 'es' ? 'es' : 'en') as SupportedLanguage
   // INTRODUCCION tampoco tiene subrutas: es una escena dibujada. Las secciones con
   // submenu no tienen nada propio que ensenar
-  const conEscena = SLUGS.en[seccion] === 'introduction'
+  const conEscena = SLUGS.en[seccion] === 'home'
   const sinMedia = subActiva === null && tabla !== null && abreSubmenu(seccion)
 
-  const rutaSub = subActiva !== null && tabla ? tabla.en[subActiva] : null
+  const rutaSub = subActiva !== null && tabla ? claveDe(tabla.en[subActiva]) : null
+  // Entradas del menu en las que esta la pagina activa: ella y las que tiene por encima
+  const rama = subActiva !== null && tabla ? ramaDe(MARCA[tabla.en[subActiva]] ?? tabla.en[subActiva]) : []
   // Contacto tampoco tiene subrutas: es una sola pantalla
   const enContacto = SLUGS.en[seccion] === 'contact' && subActiva === null
+
+  const paginaTexto = rutaSub ? PAGINAS[lang][rutaSub] : undefined
 
   const nombreActual =
     subActiva === null || !tabla
       ? t(`secciones.v${seccion}`)
-      : t(`subs.${tabla.en[subActiva]}`)
+      : t(`subs.${claveDe(tabla.en[subActiva])}`)
 
   // Entradas del submenu de la seccion activa, con VOLVER delante
-  const menuSubs = tabla
-    ? [
-        { clave: 'subs.volver', sub: null as number | null },
-        ...tabla.en.map((slug, i) => ({ clave: `subs.${slug}`, sub: i as number | null }))
-      ]
-    : []
+  const menuSubs: (string | null)[] = tabla ? [null, ...nivelDe(seccion, grupo)] : []
 
   // El idioma y la seccion activa deben reflejarse en el documento y en la
   // direccion. Tambien cubre la entrada por la raiz, que no tiene camino valido
@@ -2289,12 +2885,14 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
     }
 
     // La portada lleva el titulo de la marca, el mismo que trae el HTML de
-    // partida: asi la pestana no cambia al arrancar
+    // partida: asi la pestana no cambia al arrancar. Un comic puede llevar el suyo en «titulos»
     const title =
-      seccion === 0 && subActiva === null ? t('meta.title') : `${nombreActual} | ${t('hero.title')}`
+      seccion === 0 && subActiva === null
+        ? t('meta.title')
+        : (paginaTexto?.seo ?? t(`titulos.${rutaSub}`, `${nombreActual} | ${t('hero.title')}`))
     // Cada pagina tiene la suya, con el slug ingles por clave, igual que en vite.config.ts
-    const description = t(`descripciones.${rutaSub ?? SLUGS.en[seccion]}`)
-    // La introduccion en espanol tiene por direccion oficial la raiz, igual que en vite.config.ts
+    const description = paginaTexto?.descripcion ?? t(`descripciones.${rutaSub ?? SLUGS.en[seccion]}`)
+    // La portada en espanol tiene por direccion oficial la raiz, igual que en vite.config.ts
     const url = `${DOMINIO}${language === 'es' && seccion === 0 && subActiva === null ? '/' : camino}`
 
     document.documentElement.lang = language
@@ -2307,7 +2905,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
 
     const canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canonical) canonical.href = url
-  }, [language, seccion, subActiva, nombreActual, rutaSub, t])
+  }, [language, seccion, subActiva, nombreActual, rutaSub, paginaTexto, t])
 
   // En movil el logo y los botones llegan hasta el marco de la imagen. El tope es para
   // el movil tumbado, donde el marco queda muy lejos y el logo se comeria el sitio del menu.
@@ -2337,26 +2935,56 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
         }
         className={[
           'absolute bottom-[44px] left-0 top-[66px] z-10 flex w-[70px] flex-col gap-1 pc:bottom-[60px] pc:top-[266px] pc:w-[189px] apaisado:bottom-auto apaisado:top-[calc(var(--logo)+37.8px)] apaisado:h-[calc((100dvh-var(--logo)-41.8px)/0.7)] apaisado:origin-top-right apaisado:scale-70',
+          // En un movil muy bajo, un menu largo se desliza con el dedo en vez de salirse
+          'overflow-x-hidden overflow-y-auto',
+          SIN_BARRA,
           pantallaCompleta ? 'hidden' : ''
         ].join(' ')}
       >
         {enSubmenu
-          ? menuSubs.map((entrada, i) => {
-              const activo = entrada.sub !== null && entrada.sub === subActiva
-              return (
-                <a
-                  key={entrada.clave}
-                  {...(entrada.sub === null
-                    ? enlaceA(rutaDe(language, 0), salirDelSubmenu)
-                    : enlaceA(rutaDe(language, seccion, entrada.sub), () => elegirSub(entrada.sub as number)))}
-                  aria-current={activo ? 'true' : undefined}
-                  className={claseBoton(activo)}
-                >
-                  <span className={i === 0 ? undefined : 'min-w-0 hyphens-auto tableta:hyphens-none pc:hyphens-none break-words'}>
-                    {entrada.sub === null ? `<< ${t(entrada.clave)}` : conCortes(esTableta || esEscritorio ? t(entrada.clave).replace('-', '-\u2060') : t(entrada.clave))}
+          ? menuSubs.flatMap((entrada) => {
+              const activo = entrada !== null && rama.includes(entrada)
+              const texto = t(entrada === null ? 'subs.volver' : entrada === EXTRAS ? 'secciones.v2' : `subs.${entrada === MARCA.sagas ? 'sagas' : claveDe(entrada)}`)
+              // La pagina de un capitulo es su resumen: se dice encima de su nombre
+              const cap = entrada === null ? undefined : CAPITULOS[claveDe(entrada)]
+              const enlace =
+                entrada !== null
+                  ? enlaceA(rutaDe(language, seccion, subDe(seccion, entrada)), () => elegirEntrada(entrada))
+                  : grupo !== null && grupo !== nivelRaiz(seccion)
+                    ? enlaceA(rutaDe(language, seccion, subAlSubir(grupo)), () => subirNivel(grupo))
+                    : enlaceA(rutaDe(language, 0), salirDelSubmenu)
+              const rotulo = (
+              <span {...encaje(texto)}>
+                {cap && (
+                  <span className="mb-1 block border-b border-current pb-1 hyphens-none wrap-normal tracking-[-0.085em] tableta:tracking-[-0.02em] pc:tracking-[0.14em]">
+                    {t('paginas.resumen', { capitulo: ROMANOS[cap.capitulo - 1] })}
                   </span>
-                </a>
+                )}
+                {entrada === null
+                  ? `<< ${texto}`
+                  : sinCortes(texto)}
+              </span>
               )
+              return [
+                entrada && SIN_PULSAR.includes(entrada) && activo ? (
+                  <span
+                    key={entrada}
+                    aria-current={activo ? 'true' : undefined}
+                    className={`${claseBoton(activo)} boton-quieto`}
+                  >
+                    {rotulo}
+                  </span>
+                ) : (
+                  <a
+                    key={entrada ?? 'volver'}
+                    {...enlace}
+                    aria-current={activo ? 'true' : undefined}
+                    className={claseBoton(activo, entrada === null)}
+                  >
+                    {rotulo}
+                  </a>
+                ),
+              ]
             })
           : SLUGS.en.map((_, i) => (
               <a
@@ -2365,9 +2993,7 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
                 aria-current={i === seccion ? 'true' : undefined}
                 className={claseBoton(i === seccion)}
               >
-                <span className={claseTexto(t(`secciones.v${i}`))}>
-                  {conCortes(t(`secciones.v${i}`)) + (abreSubmenu(i) ? ' >>' : '')}
-                </span>
+                <span {...encaje(t(`secciones.v${i}`))}>{t(`secciones.v${i}`)}</span>
               </a>
             ))}
       </nav>
@@ -2394,11 +3020,27 @@ export default function App({ ruta = RUTA_INICIAL }: { ruta?: Destino | null }) 
           <PantallaContacto />
         )}
 
-        {!conEscena && !sinMedia && rutaSub && COMICS[rutaSub] && (
-          <LectorComic key={rutaSub} comic={rutaSub} />
+        {!conEscena && !sinMedia && rutaSub && COMIC_DE[rutaSub] && (
+          <LectorComic key={`${rutaSub}-${visita}`} comic={COMIC_DE[rutaSub]} capitulo={capitulo} />
         )}
 
-        {!conEscena && !sinMedia && !enContacto && !(rutaSub && COMICS[rutaSub]) && (
+        {!conEscena && !sinMedia && rutaSub && PORTADAS[rutaSub] && (
+          <PortadasSaga pagina={rutaSub} idioma={lang} abrir={abrirPagina} />
+        )}
+
+        {!conEscena && !sinMedia && rutaSub && paginaTexto && !SAGAS[rutaSub] && (
+          <PantallaTexto key={rutaSub} slug={rutaSub} idioma={lang} abrir={abrirPagina} />
+        )}
+
+        {!conEscena && !sinMedia && rutaSub && SAGAS[rutaSub] && (
+          <CartelSaga
+            pagina={rutaSub}
+            idioma={lang}
+            abrir={abrirPagina}
+          />
+        )}
+
+        {!conEscena && !sinMedia && !enContacto && !paginaTexto && !(rutaSub && (COMIC_DE[rutaSub] || PORTADAS[rutaSub] || SAGAS[rutaSub])) && (
           <ImagenConSpinner
             caja="h-full w-full"
             src={portadaDe(lang)}

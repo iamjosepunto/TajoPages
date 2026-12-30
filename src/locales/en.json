@@ -1,11 +1,18 @@
 {
   "meta": {
-    "title": "Tajo Pages | Incredible adventures!"
+    "title": "Tajo Pages | Spanish adventure webcomics"
   },
   "descripciones": {
-    "introduction": "Tajo Pages is a Spanish webcomic brand born in Toledo in September 2026. Discover its sagas, starting with the first one: TOLETUM.",
-    "celestial-invader": "Read Celestial Invader online, issue 1 of TOLETUM: an adventure webcomic set in 13th-century Toledo, Spain, in English and Spanish.",
-    "contact": "Write to Tajo Pages: one single email address for collaboration proposals, press and any question about our webcomics."
+    "home": "Tajo Pages is a Spanish webcomic brand born in Toledo in September 2026. Discover its first saga: TOLETUM, a medieval fantasy comic.",
+    "toletum-saga-webcomics": "The webcomics of the TOLETUM saga, medieval fantasy set in 13th-century Toledo, Spain. Start for free with No. 1, Celestial Invader, in English and Spanish.",
+    "cover": "Read Celestial Invader online, issue 1 of TOLETUM: a medieval fantasy webcomic set in 13th-century Toledo, Spain, in English and Spanish.",
+    "contact": "Write to Tajo Pages: one single email address for collaboration proposals, press and any question about our webcomics.",
+    "sagas": "Enter the TOLETUM saga: medieval fantasy comics set in 13th-century Toledo, Spain, online and free. Start with issue 1, Celestial Invader."
+  },
+  "titulos": {
+    "toletum-saga-webcomics": "TOLETUM saga webcomics | Medieval fantasy | Tajo Pages",
+    "cover": "Celestial Invader | Medieval fantasy webcomic | Tajo Pages",
+    "sagas": "TOLETUM saga | Medieval fantasy comics | Tajo Pages"
   },
   "hero": {
     "title": "Tajo Pages",
@@ -20,13 +27,44 @@
     "rights": "All rights reserved"
   },
   "secciones": {
-    "v0": "Introduction",
+    "v0": "Home",
     "v1": "Webcomics",
-    "v2": "Contact"
+    "v2": "Extras",
+    "v3": "Guides",
+    "v4": "Contact"
   },
   "subs": {
     "volver": "Back",
-    "celestial-invader": "Celestial Invader (09-2026)"
+    "toletum-saga-webcomics": "Toletum saga webcomics",
+    "celestial-invader": "Celestial Invader",
+    "cover": "Cover",
+    "sky-of-fire": "Sky of Fire",
+    "chaos": "Chaos",
+    "the-fall": "The Fall",
+    "the-trap": "The Trap",
+    "extras-overview": "Extras overview",
+    "the-saga": "The saga",
+    "hernan-de-castilla": "Hernán de Castilla",
+    "rodrigo": "Rodrigo",
+    "friar-anselmo": "Friar Anselmo",
+    "mateo": "Mateo",
+    "sara": "Sara",
+    "tomas": "Tomás",
+    "lucero": "Lucero",
+    "characters": "Characters",
+    "characters-overview": "Characters overview",
+    "places": "Places",
+    "13th-century": "13th century",
+    "walls-and-bridges": "Walls and bridges",
+    "mills": "Mills",
+    "below-ground": "Below ground",
+    "fact-and-fiction": "Fact and fiction",
+    "what-is-a-webcomic": "What is a webcomic",
+    "reading-guide": "Reading guide",
+    "toletum-saga": "Toletum saga",
+    "medieval-toledo": "Medieval Toledo",
+    "toletum-saga-extras": "Toletum saga extras",
+    "sagas": "Sagas"
   },
   "contacto": {
     "titulo": "Contact",
@@ -51,7 +89,7 @@
       },
       "p2": {
         "titulo": "The sagas",
-        "texto": "Its stories are grouped into sagas. The first one is called TOLETUM."
+        "texto": "Its stories are grouped into sagas. The first one, TOLETUM, is a medieval fantasy comic."
       },
       "p3": {
         "titulo": "What is coming",
@@ -70,7 +108,7 @@
   "fichas": {
     "celestial-invader": {
       "titulo": "TOLETUM No. 1: Celestial Invader",
-      "sinopsis": "One night in the 13th century, a ball of fire falls from the sky onto the market of Toletum. Inside there is a huge egg, and what comes out of it is not of this world. Hernán de Castilla follows its trail through the tunnels and across the rooftops of the city."
+      "sinopsis": "A medieval fantasy webcomic set in Toledo, Spain. One night in the 13th century, a ball of fire falls from the sky onto the market of Toletum. Inside there is a huge egg, and what comes out of it is not of this world. Hernán de Castilla follows its trail through the tunnels and across the rooftops of the city."
     }
   },
   "capitulos": {
@@ -204,5 +242,40 @@
       "119": "“HERAN...! I WILL COME BACK AND HERAN PAY!”",
       "120": "Toletum is safe... for now. TO BE CONTINUED..."
     }
+  },
+  "paginas": {
+    "resumen": "Chapter {{capitulo}} summary",
+    "leer": "Read this chapter",
+    "sigue": "Keep reading",
+    "subir": "Scroll up",
+    "bajar": "Scroll down"
+  },
+  "sagas": {
+    "empezar": "Enter",
+    "toletum-saga-extras": {
+      "antes": "Saga extras",
+      "nombre": "Toletum",
+      "lema": "The real history",
+      "alt": "Toledo at night, with torches burning on the city wall above the river Tajo"
+    },
+    "toletum-saga": {
+      "antes": "Saga",
+      "nombre": "Toletum",
+      "lema": "Medieval fantasy comics",
+      "alt": "Toledo at night, with torches burning on the city wall above the river Tajo"
+    }
+  },
+  "siguientes": {
+    "provisional": "Provisional image",
+    "construccion": "Under construction",
+    "numero-2": "Cover of TOLETUM No. 2: Heran of the Earth",
+    "numero-3": "Cover of TOLETUM No. 3: The Battle of the Tajo",
+    "numero-4": "Cover of TOLETUM No. 4: White Desert",
+    "creatures": "Creatures! saga poster: a forest at night with glowing eyes",
+    "golden-horn": "The Golden Horn saga poster: a golden horn on a stone pedestal",
+    "mooons": "MOOONS saga poster: a city of the future at night by the water",
+    "creatures-extras": "Creatures! saga extras poster: a forest at night with glowing eyes",
+    "golden-horn-extras": "The Golden Horn saga extras poster: a golden horn on a stone pedestal",
+    "mooons-extras": "MOOONS saga extras poster: a city of the future at night by the water"
   }
 }

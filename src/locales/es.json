@@ -1,11 +1,18 @@
 {
   "meta": {
-    "title": "Tajo Pages | ¡Aventuras increíbles!"
+    "title": "Tajo Pages | Webcómics españoles de aventuras"
   },
   "descripciones": {
-    "introduction": "Tajo Pages es una marca española de cómics web nacida en Toledo en septiembre de 2026. Descubre sus sagas, empezando por la primera: TOLETUM.",
-    "celestial-invader": "Lee online Invasor celeste, el nº 1 de TOLETUM: un cómic web de aventuras ambientado en el Toledo del siglo XIII, en español y en inglés.",
-    "contact": "Escribe a Tajo Pages: una sola dirección de email para propuestas de colaboración, prensa y cualquier duda sobre nuestros cómics web."
+    "home": "Tajo Pages es una marca española de webcómics nacida en Toledo en septiembre de 2026. Descubre su primera saga: TOLETUM, un cómic de fantasía medieval.",
+    "toletum-saga-webcomics": "Los webcómics de la saga TOLETUM, de fantasía medieval en el Toledo del siglo XIII. Empieza gratis por el nº 1, Invasor celeste, en español y en inglés.",
+    "cover": "Lee online Invasor celeste, el nº 1 de TOLETUM: un cómic de fantasía medieval ambientado en el Toledo del siglo XIII, en español y en inglés.",
+    "contact": "Escribe a Tajo Pages: una sola dirección de email para propuestas de colaboración, prensa y cualquier duda sobre nuestros webcómics.",
+    "sagas": "Entra en la saga TOLETUM: cómics de fantasía medieval ambientados en el Toledo del siglo XIII, online y gratis. Empieza por el nº 1, Invasor celeste."
+  },
+  "titulos": {
+    "toletum-saga-webcomics": "Webcómics de la saga TOLETUM | Tajo Pages",
+    "cover": "Invasor celeste | Cómic de fantasía medieval | Tajo Pages",
+    "sagas": "Saga TOLETUM | Cómics de fantasía medieval | Tajo Pages"
   },
   "hero": {
     "title": "Tajo Pages",
@@ -20,13 +27,44 @@
     "rights": "Todos los derechos reservados"
   },
   "secciones": {
-    "v0": "Introducción",
-    "v1": "Cómics web",
-    "v2": "Contacto"
+    "v0": "Portada",
+    "v1": "Webcómics",
+    "v2": "Extras",
+    "v3": "Guías",
+    "v4": "Contacto"
   },
   "subs": {
     "volver": "Volver",
-    "celestial-invader": "Invasor celeste (09-2026)"
+    "toletum-saga-webcomics": "Webcómics saga Toletum",
+    "celestial-invader": "Invasor celeste",
+    "cover": "Portada",
+    "sky-of-fire": "Cielo de fuego",
+    "chaos": "Caos",
+    "the-fall": "La caída",
+    "the-trap": "La trampa",
+    "extras-overview": "Descripción general de los extras",
+    "the-saga": "La saga",
+    "hernan-de-castilla": "Hernán de Castilla",
+    "rodrigo": "Rodrigo",
+    "friar-anselmo": "Fray Anselmo",
+    "mateo": "Mateo",
+    "sara": "Sara",
+    "tomas": "Tomás",
+    "lucero": "Lucero",
+    "characters": "Personajes",
+    "characters-overview": "Descripción general personajes",
+    "places": "Lugares",
+    "13th-century": "Siglo XIII",
+    "walls-and-bridges": "Murallas y puentes",
+    "mills": "Molinos",
+    "below-ground": "Bajo tierra",
+    "fact-and-fiction": "Real e inventado",
+    "what-is-a-webcomic": "Qué es un webcómic",
+    "reading-guide": "Guía de lectura",
+    "toletum-saga": "Saga Toletum",
+    "medieval-toledo": "Toledo medieval",
+    "toletum-saga-extras": "Extras saga Toletum",
+    "sagas": "Sagas"
   },
   "contacto": {
     "titulo": "Contacto",
@@ -47,11 +85,11 @@
     "what-it-is": {
       "p1": {
         "titulo": "Qué es Tajo Pages",
-        "texto": "Tajo Pages es una marca española de cómics web que ha nacido el mes de septiembre del año 2026."
+        "texto": "Tajo Pages es una marca española de webcómics que ha nacido el mes de septiembre del año 2026."
       },
       "p2": {
         "titulo": "Las sagas",
-        "texto": "Sus historias se agrupan en sagas. La primera se llama TOLETUM."
+        "texto": "Sus historias se agrupan en sagas. La primera se llama TOLETUM y es de fantasía medieval."
       },
       "p3": {
         "titulo": "Lo que viene",
@@ -70,7 +108,7 @@
   "fichas": {
     "celestial-invader": {
       "titulo": "TOLETUM nº 1: Invasor celeste",
-      "sinopsis": "Una noche del siglo XIII, una bola de fuego cae del cielo sobre el mercado de Toletum. Dentro hay un huevo enorme, y lo que sale de él no es de este mundo. Hernán de Castilla sigue su rastro por los túneles y los tejados de la ciudad."
+      "sinopsis": "Cómic de fantasía medieval ambientado en Toledo. Una noche del siglo XIII, una bola de fuego cae del cielo sobre el mercado de Toletum. Dentro hay un huevo enorme, y lo que sale de él no es de este mundo. Hernán de Castilla sigue su rastro por los túneles y los tejados de la ciudad."
     }
   },
   "capitulos": {
@@ -204,5 +242,40 @@
       "119": "«¡HERAN...! ¡VOLVERÉ Y HERAN PAGAR!»",
       "120": "Toletum está a salvo... por ahora. CONTINUARÁ..."
     }
+  },
+  "paginas": {
+    "resumen": "Resumen capítulo {{capitulo}}",
+    "leer": "Leer este capítulo",
+    "sigue": "Sigue leyendo",
+    "subir": "Subir por el texto",
+    "bajar": "Bajar por el texto"
+  },
+  "sagas": {
+    "empezar": "Entrar",
+    "toletum-saga-extras": {
+      "antes": "Extras saga",
+      "nombre": "Toletum",
+      "lema": "La historia real",
+      "alt": "Toledo de noche, con las antorchas encendidas en la muralla sobre el río Tajo"
+    },
+    "toletum-saga": {
+      "antes": "Saga",
+      "nombre": "Toletum",
+      "lema": "Cómics de fantasía medieval",
+      "alt": "Toledo de noche, con las antorchas encendidas en la muralla sobre el río Tajo"
+    }
+  },
+  "siguientes": {
+    "provisional": "Imagen provisional",
+    "construccion": "En construcción",
+    "numero-2": "Portada del nº 2 de TOLETUM: Heran de la Tierra",
+    "numero-3": "Portada del nº 3 de TOLETUM: La batalla del Tajo",
+    "numero-4": "Portada del nº 4 de TOLETUM: Desierto blanco",
+    "creatures": "Cartel de la saga Creatures!: un bosque de noche con ojos que brillan",
+    "golden-horn": "Cartel de la saga El cuerno de oro: un cuerno dorado sobre un pedestal de piedra",
+    "mooons": "Cartel de la saga MOOONS: una ciudad del futuro de noche junto al agua",
+    "creatures-extras": "Cartel de los extras de la saga Creatures!: un bosque de noche con ojos que brillan",
+    "golden-horn-extras": "Cartel de los extras de la saga El cuerno de oro: un cuerno dorado sobre un pedestal de piedra",
+    "mooons-extras": "Cartel de los extras de la saga MOOONS: una ciudad del futuro de noche junto al agua"
   }
 }

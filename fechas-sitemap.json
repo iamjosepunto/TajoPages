@@ -1,26 +1,234 @@
 {
-  "https://tajo.page/en/introduction/": {
-    "huella": "0244f7153106bbf2",
-    "fecha": "2026-12-28"
+  "https://tajo.page/en/home/": {
+    "huella": "03bcad97967e8f00",
+    "fecha": "2026-12-30"
   },
-  "https://tajo.page/en/comics/celestial-invader/": {
-    "huella": "67195db744205c36",
-    "fecha": "2026-12-28"
+  "https://tajo.page/en/webcomics/sagas/": {
+    "huella": "5d1344fe395d4190",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/": {
+    "huella": "485b073918a7126a",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/cover/": {
+    "huella": "579c87cec11e6de6",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/sky-of-fire/": {
+    "huella": "f73bd5ead5c15188",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/chaos/": {
+    "huella": "dad16dbdfb3bf504",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/the-fall/": {
+    "huella": "29d5f98ccb565384",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/the-trap/": {
+    "huella": "9d9e00b6f8e90fb2",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/": {
+    "huella": "57855ceef36f665a",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/extras-overview/": {
+    "huella": "f925245e75e65e8c",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/the-saga/": {
+    "huella": "b2f3cdaeca3384e6",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/characters-overview/": {
+    "huella": "4bc6d0b5f40882ac",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/hernan-de-castilla/": {
+    "huella": "cf66dbbed518844a",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/rodrigo/": {
+    "huella": "0eb247498d06b7db",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/friar-anselmo/": {
+    "huella": "5df3c9a921ad7203",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/mateo/": {
+    "huella": "284ac101d127d0ff",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/sara/": {
+    "huella": "a03519623ff3d682",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/tomas/": {
+    "huella": "1c28e8cb9e13cee7",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/characters/lucero/": {
+    "huella": "4b06772dd34f0bca",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/places/": {
+    "huella": "c5f510e8e0be7df3",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/medieval-toledo/": {
+    "huella": "df8bc3ae5fd532b2",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/13th-century/": {
+    "huella": "e0f9082b9ea34983",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/walls-and-bridges/": {
+    "huella": "25015de9371615f4",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/mills/": {
+    "huella": "9223bacd546ffea2",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/below-ground/": {
+    "huella": "e9dafb9512a78ea2",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/extras/toletum-saga-extras/fact-and-fiction/": {
+    "huella": "fafb7a8cd8b22a50",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/guides/what-is-a-webcomic/": {
+    "huella": "bb3750faed6995ae",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/en/guides/reading-guide/": {
+    "huella": "4db94ba48df3b1a3",
+    "fecha": "2026-12-30"
   },
   "https://tajo.page/en/contact/": {
     "huella": "b3a829594390ae69",
     "fecha": "2026-12-25"
   },
   "https://tajo.page/": {
-    "huella": "fa58dad5109d8e16",
-    "fecha": "2026-12-28"
+    "huella": "5b9919db6d954d4b",
+    "fecha": "2026-12-30"
   },
-  "https://tajo.page/es/comics/invasor-celeste/": {
-    "huella": "750b68069526bf39",
-    "fecha": "2026-12-28"
+  "https://tajo.page/es/webcomics/sagas/": {
+    "huella": "765b42ec3c9b61ef",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/": {
+    "huella": "79479b686bb4b422",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/portada/": {
+    "huella": "07cef9fccf261e8c",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/cielo-de-fuego/": {
+    "huella": "a957fd87c2c408d0",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/caos/": {
+    "huella": "60bb909599305201",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/la-caida/": {
+    "huella": "60b79ab25484b701",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/la-trampa/": {
+    "huella": "2b1c3fb667d6c6e4",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/": {
+    "huella": "363ba1bbfc8b59ac",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/descripcion-general-de-los-extras/": {
+    "huella": "a671a8205607ecbb",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/la-saga/": {
+    "huella": "5d52c72b64db6082",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/descripcion-general-personajes/": {
+    "huella": "1149c7818bd85352",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/hernan-de-castilla/": {
+    "huella": "647b4099257729c1",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/rodrigo/": {
+    "huella": "a5d60378f477f292",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/fray-anselmo/": {
+    "huella": "6975e9611a960173",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/mateo/": {
+    "huella": "15c05965ce8ccd19",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/sara/": {
+    "huella": "76a9955649d5dcef",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/tomas/": {
+    "huella": "9f11bb6610188cb5",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/personajes/lucero/": {
+    "huella": "4f9ac68a4481653e",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/lugares/": {
+    "huella": "51ea230ac0827436",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/toledo-medieval/": {
+    "huella": "db89aca005ba846e",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/siglo-xiii/": {
+    "huella": "18ad7d1ac9a2426b",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/murallas-y-puentes/": {
+    "huella": "9538b27af42c7482",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/molinos/": {
+    "huella": "b8b9a1a9fec1773d",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/bajo-tierra/": {
+    "huella": "fa6b9498f67bd87c",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/extras/extras-saga-toletum/real-e-inventado/": {
+    "huella": "9e5e5e6af5c9da52",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/guias/que-es-un-webcomic/": {
+    "huella": "a237aa4d4d7b7f92",
+    "fecha": "2026-12-30"
+  },
+  "https://tajo.page/es/guias/guia-de-lectura/": {
+    "huella": "2d0d2eb65e3e2486",
+    "fecha": "2026-12-30"
   },
   "https://tajo.page/es/contacto/": {
-    "huella": "3b5da79802cd6336",
-    "fecha": "2026-12-25"
+    "huella": "87a36910db4b9a97",
+    "fecha": "2026-12-29"
   }
 }

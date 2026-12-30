@@ -1,12 +1,104 @@
 {
   "principal": {
-    "en": ["introduction", "comics", "contact"],
-    "es": ["introduccion", "comics", "contacto"]
+    "en": [
+      "home",
+      "webcomics",
+      "extras",
+      "guides",
+      "contact"
+    ],
+    "es": [
+      "portada",
+      "webcomics",
+      "extras",
+      "guias",
+      "contacto"
+    ]
+  },
+  "antiguas": {
+    "en": {
+      "introduction": "home",
+      "comics": "webcomics/sagas",
+      "comics/celestial-invader": "webcomics/sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/cover"
+    },
+    "es": {
+      "introduccion": "portada",
+      "comics": "webcomics/sagas",
+      "comics/invasor-celeste": "webcomics/sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/portada"
+    }
   },
   "subs": {
-    "comics": {
-      "en": ["celestial-invader"],
-      "es": ["invasor-celeste"]
+    "webcomics": {
+      "en": [
+        "sagas",
+        "sagas/toletum-saga/toletum-saga-webcomics",
+        "sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/cover",
+        "sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/sky-of-fire",
+        "sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/chaos",
+        "sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/the-fall",
+        "sagas/toletum-saga/toletum-saga-webcomics/celestial-invader/the-trap"
+      ],
+      "es": [
+        "sagas",
+        "sagas/saga-toletum/webcomics-saga-toletum",
+        "sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/portada",
+        "sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/cielo-de-fuego",
+        "sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/caos",
+        "sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/la-caida",
+        "sagas/saga-toletum/webcomics-saga-toletum/invasor-celeste/la-trampa"
+      ]
+    },
+    "extras": {
+      "en": [
+        "toletum-saga-extras",
+        "toletum-saga-extras/extras-overview",
+        "toletum-saga-extras/the-saga",
+        "toletum-saga-extras/characters/characters-overview",
+        "toletum-saga-extras/characters/hernan-de-castilla",
+        "toletum-saga-extras/characters/rodrigo",
+        "toletum-saga-extras/characters/friar-anselmo",
+        "toletum-saga-extras/characters/mateo",
+        "toletum-saga-extras/characters/sara",
+        "toletum-saga-extras/characters/tomas",
+        "toletum-saga-extras/characters/lucero",
+        "toletum-saga-extras/places",
+        "toletum-saga-extras/medieval-toledo",
+        "toletum-saga-extras/13th-century",
+        "toletum-saga-extras/walls-and-bridges",
+        "toletum-saga-extras/mills",
+        "toletum-saga-extras/below-ground",
+        "toletum-saga-extras/fact-and-fiction"
+      ],
+      "es": [
+        "extras-saga-toletum",
+        "extras-saga-toletum/descripcion-general-de-los-extras",
+        "extras-saga-toletum/la-saga",
+        "extras-saga-toletum/personajes/descripcion-general-personajes",
+        "extras-saga-toletum/personajes/hernan-de-castilla",
+        "extras-saga-toletum/personajes/rodrigo",
+        "extras-saga-toletum/personajes/fray-anselmo",
+        "extras-saga-toletum/personajes/mateo",
+        "extras-saga-toletum/personajes/sara",
+        "extras-saga-toletum/personajes/tomas",
+        "extras-saga-toletum/personajes/lucero",
+        "extras-saga-toletum/lugares",
+        "extras-saga-toletum/toledo-medieval",
+        "extras-saga-toletum/siglo-xiii",
+        "extras-saga-toletum/murallas-y-puentes",
+        "extras-saga-toletum/molinos",
+        "extras-saga-toletum/bajo-tierra",
+        "extras-saga-toletum/real-e-inventado"
+      ]
+    },
+    "guides": {
+      "en": [
+        "what-is-a-webcomic",
+        "reading-guide"
+      ],
+      "es": [
+        "que-es-un-webcomic",
+        "guia-de-lectura"
+      ]
     }
   }
 }

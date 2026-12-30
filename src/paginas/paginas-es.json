@@ -1,0 +1,586 @@
+{
+  "sky-of-fire": {
+    "titulo": "Capítulo I: Cielo de fuego",
+    "seo": "Cielo de fuego | Capítulo 1 del cómic medieval TOLETUM",
+    "descripcion": "Capítulo 1 de Invasor celeste, cómic medieval online: una bola de fuego cruza la noche de Toledo y cae sobre el mercado. 24 viñetas para leer gratis.",
+    "alt": "Una bola de fuego cruza el cielo sobre una calle medieval de Toledo",
+    "imagen": "pagina-sky-of-fire.webp",
+    "bloques": [
+      {
+        "titulo": "De qué va",
+        "texto": "Toletum duerme tras sus murallas. En su puesto, el viejo vigía Mateo ve correr una estrella que no es una estrella: es fuego que cae del cielo, directo al corazón de la ciudad."
+      },
+      {
+        "titulo": "Quién sale",
+        "texto": "Hernán de Castilla despierta de golpe en la posada del Tajo. Mientras todos huyen, él camina hacia el peligro. Allí le esperan el capitán Rodrigo, su guardia y fray Anselmo, que pide calma a un gentío asustado."
+      },
+      {
+        "titulo": "Dónde ocurre",
+        "texto": "En la muralla, en las calles del centro y en la plaza del mercado, que en una sola noche se convierte en un cráter."
+      },
+      {
+        "titulo": "Cómo leerlo",
+        "texto": "Son 24 viñetas a toda pantalla, con su texto debajo. Se leen en unos minutos, en español o en inglés."
+      }
+    ]
+  },
+  "chaos": {
+    "titulo": "Capítulo II: Caos",
+    "seo": "Caos | Capítulo 2 del cómic de fantasía medieval TOLETUM",
+    "descripcion": "Capítulo 2 de Invasor celeste: algo se mueve bajo las calles de Toledo y Hernán de Castilla baja a buscarlo. Cómic de fantasía medieval, 40 viñetas.",
+    "alt": "Los gatos del barrio huyen en tropel por una calle de Toledo",
+    "imagen": "pagina-chaos.webp",
+    "bloques": [
+      {
+        "titulo": "De qué va",
+        "texto": "Algo recorre las alcantarillas. Primero falta el pan; después, los gatos del barrio. El concejo prohíbe salir al anochecer, y Hernán no piensa quedarse en casa."
+      },
+      {
+        "titulo": "Quién sale",
+        "texto": "La panadera Sara oye ruidos bajo su horno. El capitán Rodrigo busca en cada rincón. Y Hernán, a lomos de su caballo Lucero, sigue un rastro que todavía humea."
+      },
+      {
+        "titulo": "Dónde ocurre",
+        "texto": "En la judería, en los tejados, en la cuesta del Alcázar y, sobre todo, bajo tierra: en las cuevas y los aljibes, que son un laberinto."
+      },
+      {
+        "titulo": "Cómo leerlo",
+        "texto": "Es el capítulo más largo: 40 viñetas. Conviene leer antes el primero, «Cielo de fuego»."
+      }
+    ]
+  },
+  "the-fall": {
+    "titulo": "Capítulo III: La caída",
+    "seo": "La caída | Capítulo 3 del cómic medieval TOLETUM",
+    "descripcion": "Capítulo 3 de Invasor celeste: Toletum arde y sus vecinos huyen por las puertas de la muralla. ¿Quién la defenderá? Cómic medieval online, 20 viñetas.",
+    "alt": "Los vecinos abandonan Toledo por una puerta de la muralla",
+    "imagen": "pagina-the-fall.webp",
+    "bloques": [
+      {
+        "titulo": "De qué va",
+        "texto": "La amenaza ha dejado de esconderse. Arden los tejados, la ciudad se vacía por sus puertas y los vecinos que se quedan pasan cubos de agua de mano en mano."
+      },
+      {
+        "titulo": "Quién sale",
+        "texto": "Hernán y el capitán Rodrigo organizan la defensa. En lo alto del Alcázar, la guardia prepara su arma más grande: una ballesta gigante."
+      },
+      {
+        "titulo": "Dónde ocurre",
+        "texto": "En las puertas de la muralla, en las calles llenas de humo y en el Alcázar, el punto más alto de la ciudad."
+      },
+      {
+        "titulo": "Cómo leerlo",
+        "texto": "Son 20 viñetas, las más intensas de la historia. Si aún no has leído «Caos», empieza por ahí."
+      }
+    ]
+  },
+  "the-trap": {
+    "titulo": "Capítulo IV: La trampa",
+    "seo": "La trampa | Final del cómic Invasor celeste, de TOLETUM",
+    "descripcion": "Capítulo 4 y final de Invasor celeste: Hernán de Castilla tiene un plan para salvar Toledo. Cómic de fantasía medieval online, 36 viñetas en español e inglés.",
+    "alt": "Hernán de Castilla, apoyado en la muralla, piensa cómo salvar Toledo",
+    "imagen": "pagina-the-trap.webp",
+    "bloques": [
+      {
+        "titulo": "De qué va",
+        "texto": "Hernán ha visto algo que nadie más ha visto. Si tiene razón, hay una manera de salvar Toletum. Si se equivoca, no quedará piedra sobre piedra."
+      },
+      {
+        "titulo": "Quién sale",
+        "texto": "Hernán y Rodrigo necesitan ayuda, y la buscan en Tomás, un viejo molinero que tendrá que decidir cuánto vale su molino."
+      },
+      {
+        "titulo": "Dónde ocurre",
+        "texto": "Por primera vez, la historia sale de las murallas y baja a la orilla del Tajo."
+      },
+      {
+        "titulo": "Cómo leerlo",
+        "texto": "Son 36 viñetas y cierran el nº 1 de TOLETUM. Léelo el último: aquí se resuelve todo... o casi todo."
+      }
+    ]
+  },
+  "the-saga": {
+    "titulo": "TOLETUM, la saga",
+    "seo": "Qué es TOLETUM, la saga de cómics ambientada en Toledo",
+    "descripcion": "TOLETUM es una saga de cómics de fantasía medieval: las aventuras del caballero Hernán de Castilla en el Toledo del siglo XIII. Lee gratis el nº 1.",
+    "alt": "Vista nocturna de Toledo sobre el río Tajo en el cómic TOLETUM",
+    "imagen": "pagina-the-saga.webp",
+    "bloques": [
+      {
+        "titulo": "Qué es TOLETUM",
+        "texto": "TOLETUM es la primera saga de Tajo Pages: cómics de fantasía medieval que cuentan las andanzas de un caballero, Hernán de Castilla, en una ciudad que existe de verdad."
+      },
+      {
+        "titulo": "Por qué se llama así",
+        "texto": "Toletum es el nombre que dieron los romanos a Toledo. En el cómic es la misma ciudad y a la vez otra: tiene sus murallas, su río y su Alcázar, pero en ella puede pasar cualquier cosa."
+      },
+      {
+        "titulo": "Por dónde empezar",
+        "texto": "Por el nº 1, «Invasor celeste»: 120 viñetas repartidas en cuatro capítulos. Una noche, algo cae del cielo sobre el mercado y la ciudad ya no vuelve a ser la misma."
+      },
+      {
+        "titulo": "Para quién es",
+        "texto": "Para quien disfruta con las historias de caballeros, las ciudades amuralladas y las aventuras que mezclan historia y fantasía."
+      }
+    ]
+  },
+  "hernan-de-castilla": {
+    "titulo": "Hernán de Castilla",
+    "seo": "Hernán de Castilla | El caballero del cómic TOLETUM",
+    "descripcion": "Quién es Hernán de Castilla, el caballero protagonista de TOLETUM: cómo es, qué lo mueve y quién lo acompaña en este cómic de fantasía medieval.",
+    "alt": "Hernán de Castilla estudia un plano de Toledo a la luz de las velas",
+    "imagen": "pagina-hernan-de-castilla.webp",
+    "bloques": [
+      {
+        "titulo": "El protagonista",
+        "texto": "Hernán de Castilla es un caballero. Viste armadura y una sobrevesta roja con un castillo dorado en el pecho, y lleva siempre la espada cerca, incluso cuando duerme."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "No es el que más grita. Observa, apunta en un plano lo que los demás pasan por alto y, cuando todos corren en una dirección, él suele ir en la contraria."
+      },
+      {
+        "titulo": "Quién lo acompaña",
+        "texto": "Su caballo blanco se llama Lucero. Su aliado más firme es Rodrigo, el capitán de la guardia."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Aparece por primera vez en el capítulo I de «Invasor celeste», despertando de golpe en la posada del Tajo."
+      }
+    ]
+  },
+  "rodrigo": {
+    "titulo": "Rodrigo",
+    "seo": "Rodrigo | El capitán de la guardia del cómic TOLETUM",
+    "descripcion": "Quién es Rodrigo, el capitán de la guardia de Toledo en TOLETUM: cómo es, qué hace y qué lo une a Hernán en este cómic de fantasía medieval.",
+    "alt": "Retrato del capitán Rodrigo, con casco, cota de malla y barba blanca",
+    "imagen": "pagina-rodrigo.webp",
+    "bloques": [
+      {
+        "titulo": "El capitán",
+        "texto": "Rodrigo manda la guardia de Toledo. Lleva casco, cota de malla y una sobrevesta azul con un castillo blanco en el pecho."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Es un veterano de barba blanca y ceño fruncido. Habla poco, y cuando hay peligro va el primero, delante de sus hombres."
+      },
+      {
+        "titulo": "Quién lo acompaña",
+        "texto": "Sus soldados lo siguen a caballo y con antorchas. Con Hernán de Castilla se entiende casi sin hablar: es su aliado más firme."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Aparece por primera vez en el capítulo I de «Invasor celeste», a caballo, al frente de la guardia."
+      }
+    ]
+  },
+  "friar-anselmo": {
+    "titulo": "Fray Anselmo",
+    "seo": "Fray Anselmo | El fraile del cómic TOLETUM",
+    "descripcion": "Quién es fray Anselmo, el fraile que pide calma en TOLETUM, un cómic de fantasía medieval ambientado en el Toledo del siglo XIII.",
+    "alt": "Fray Anselmo, con los brazos en alto, pide calma a los vecinos con antorchas",
+    "imagen": "pagina-friar-anselmo.webp",
+    "bloques": [
+      {
+        "titulo": "El fraile",
+        "texto": "Fray Anselmo viste un hábito marrón ceñido con un cordón. No lleva armas: su única herramienta es la voz."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Cuando todos gritan, él levanta los brazos y pide calma. No siempre lo consigue, pero nunca se aparta."
+      },
+      {
+        "titulo": "Su lugar",
+        "texto": "Está donde está la gente. En la plaza, entre hachas y antorchas, es capaz de ponerse él solo delante de todos."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Aparece en el capítulo I de «Invasor celeste», en una noche en la que nadie duerme en Toledo."
+      }
+    ]
+  },
+  "mateo": {
+    "titulo": "Mateo",
+    "seo": "Mateo | El vigía de la muralla del cómic TOLETUM",
+    "descripcion": "Quién es Mateo, el viejo vigía de la muralla de Toledo en TOLETUM, un cómic de fantasía medieval ambientado en el siglo XIII.",
+    "alt": "Mateo, el viejo vigía, vigila Toledo desde la muralla con un farol en la mano",
+    "imagen": "pagina-mateo.webp",
+    "bloques": [
+      {
+        "titulo": "El vigía",
+        "texto": "Mateo guarda la muralla de Toledo mientras la ciudad duerme. Lleva una capa parda, una gorra y un farol que no suelta en toda la noche."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Es viejo y paciente. Ha visto tantas noches iguales desde lo alto que nota enseguida cuando una es distinta."
+      },
+      {
+        "titulo": "Su lugar",
+        "texto": "Desde su puesto se ven todos los tejados de la ciudad. Es el primero en enterarse de lo que viene de fuera."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Es el primer personaje que sale en «Invasor celeste»: está en la segunda viñeta del capítulo I."
+      }
+    ]
+  },
+  "sara": {
+    "titulo": "Sara",
+    "seo": "Sara | La panadera de la judería del cómic TOLETUM",
+    "descripcion": "Quién es Sara, la panadera de la judería de Toledo en TOLETUM, un cómic de fantasía medieval ambientado en el siglo XIII.",
+    "alt": "Sara, la panadera, junto a su horno de leña en la judería de Toledo",
+    "imagen": "pagina-sara.webp",
+    "bloques": [
+      {
+        "titulo": "La panadera",
+        "texto": "Sara tiene su horno de leña en la judería de Toledo. Lleva un pañuelo azul y un delantal blanco de harina."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Madruga más que nadie: cuando la ciudad despierta, su pan ya está hecho. Tiene buen oído y conoce cada ruido de su casa."
+      },
+      {
+        "titulo": "Su lugar",
+        "texto": "Su patio está lleno de cestas, barriles y tinajas. En el suelo, muy cerca del horno, se abre la boca de un pozo."
+      },
+      {
+        "titulo": "Dónde conocerla",
+        "texto": "Aparece en el capítulo II de «Invasor celeste», al amanecer, con el horno encendido."
+      }
+    ]
+  },
+  "tomas": {
+    "titulo": "Tomás",
+    "seo": "Tomás | El molinero del Tajo del cómic TOLETUM",
+    "descripcion": "Quién es Tomás, el viejo molinero del Tajo en TOLETUM, un cómic de fantasía medieval ambientado en el Toledo del siglo XIII.",
+    "alt": "Tomás, el molinero, con la ropa blanca de harina, a la orilla del Tajo",
+    "imagen": "pagina-tomas.webp",
+    "bloques": [
+      {
+        "titulo": "El molinero",
+        "texto": "Tomás es el dueño de un molino a la orilla del Tajo. Es calvo, de barba blanca, y lleva la ropa cubierta de harina."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Es terco y dice lo que piensa, sea quien sea el que tenga delante. Pero también sabe escuchar."
+      },
+      {
+        "titulo": "Su lugar",
+        "texto": "Su presa retiene medio río y mueve la rueda del molino. Ese molino es toda su vida."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Aparece en el capítulo IV de «Invasor celeste», cuando Hernán y Rodrigo van a visitarlo."
+      }
+    ]
+  },
+  "lucero": {
+    "titulo": "Lucero",
+    "seo": "Lucero | El caballo de Hernán en el cómic TOLETUM",
+    "descripcion": "Quién es Lucero, el caballo blanco de Hernán de Castilla en TOLETUM, un cómic de fantasía medieval ambientado en el Toledo del siglo XIII.",
+    "alt": "Lucero, el caballo blanco, al galope con Hernán por una calle de Toledo",
+    "imagen": "pagina-lucero.webp",
+    "bloques": [
+      {
+        "titulo": "El caballo blanco",
+        "texto": "Lucero es el caballo de Hernán de Castilla. Es blanco de la cabeza a la cola, con las crines largas y las riendas de cuero."
+      },
+      {
+        "titulo": "Cómo es",
+        "texto": "Resbala, relincha y se encabrita, pero nunca se queda atrás."
+      },
+      {
+        "titulo": "Su lugar",
+        "texto": "Las calles de Toledo son estrechas, empinadas y de piedra. Lucero las sube al galope y saca chispas del suelo."
+      },
+      {
+        "titulo": "Dónde conocerlo",
+        "texto": "Se le ve correr en el capítulo II de «Invasor celeste», con Hernán en la silla y la espada en alto."
+      }
+    ]
+  },
+  "characters-overview": {
+    "titulo": "Personajes de TOLETUM",
+    "seo": "Personajes de TOLETUM | Cómic de fantasía medieval",
+    "descripcion": "Los personajes del cómic TOLETUM: Hernán de Castilla, el capitán Rodrigo, fray Anselmo, la panadera Sara, el vigía Mateo y el molinero Tomás.",
+    "alt": "El capitán Rodrigo, a caballo, al frente de la guardia de Toledo",
+    "imagen": "pagina-characters.webp",
+    "bloques": [
+      {
+        "titulo": "Hernán y Rodrigo",
+        "texto": "Hernán de Castilla es el caballero protagonista. Rodrigo es el capitán de la guardia: veterano, con casco y sobrevesta azul, y el primero en rodear el peligro con sus hombres."
+      },
+      {
+        "titulo": "Mateo y fray Anselmo",
+        "texto": "Mateo, el viejo vigía de la muralla, es quien ve llegar el fuego. Fray Anselmo intenta poner calma cuando el miedo se adueña de la plaza."
+      },
+      {
+        "titulo": "Sara y Tomás",
+        "texto": "Sara es panadera en la judería y tiene el horno justo encima de un pozo. Tomás es molinero, y su molino es toda su vida."
+      },
+      {
+        "titulo": "Lucero",
+        "texto": "El caballo blanco de Hernán. Resbala, relincha y se encabrita, pero nunca se queda atrás."
+      }
+    ]
+  },
+  "places": {
+    "titulo": "Lugares de TOLETUM",
+    "seo": "Lugares del cómic TOLETUM | Toledo medieval",
+    "descripcion": "Los lugares de Toledo que salen en el cómic TOLETUM: la muralla, el mercado, la judería, el Alcázar, los subterráneos y el río Tajo.",
+    "alt": "El vigía Mateo mira Toledo desde la muralla al anochecer",
+    "imagen": "pagina-places.webp",
+    "bloques": [
+      {
+        "titulo": "Arriba: la muralla y el Alcázar",
+        "texto": "La historia empieza en la muralla, donde Mateo hace guardia. El Alcázar corona la ciudad: desde allí se ve todo, y todo lo que pasa se ve desde abajo."
+      },
+      {
+        "titulo": "En medio: el mercado y la judería",
+        "texto": "El mercado es el corazón de Toletum y el lugar donde cae la bola de fuego. En la judería, entre calles estrechas, trabaja la panadera Sara."
+      },
+      {
+        "titulo": "Debajo: las cuevas y los aljibes",
+        "texto": "Bajo las casas hay otra ciudad, oscura y llena de escaleras. Es el mejor sitio para esconderse, y el peor para buscar."
+      },
+      {
+        "titulo": "Alrededor: el Tajo",
+        "texto": "El río abraza la ciudad casi por completo. En su orilla están los molinos."
+      }
+    ]
+  },
+  "13th-century": {
+    "titulo": "Toledo en el siglo XIII",
+    "seo": "Toledo en el siglo XIII: la ciudad real del cómic TOLETUM",
+    "descripcion": "Cómo era Toledo en el siglo XIII: el comienzo de la catedral en 1226, la Escuela de Traductores, la judería y la vida en la ciudad que inspira TOLETUM.",
+    "alt": "Un pregonero lee un bando en una plaza de Toledo",
+    "imagen": "pagina-13th-century.webp",
+    "bloques": [
+      {
+        "titulo": "Una ciudad en obras",
+        "texto": "En 1226, con Fernando III en el trono, empezó a levantarse la catedral gótica. Las obras duraron generaciones: quien vivió en el Toledo de aquel siglo vio crecer sus muros, pero nunca la vio terminada."
+      },
+      {
+        "titulo": "Una ciudad de lenguas",
+        "texto": "En Toledo trabajó, durante los siglos XII y XIII, la llamada Escuela de Traductores. Con Alfonso X, sus sabios pasaron al castellano libros de ciencia escritos en árabe."
+      },
+      {
+        "titulo": "Una ciudad de barrios",
+        "texto": "La judería tuvo varias sinagogas. La que hoy se llama Santa María la Blanca es de esta época, y todavía sorprende con su bosque de columnas y arcos de herradura."
+      },
+      {
+        "titulo": "Fuentes",
+        "texto": "Biblioteca de Castilla-La Mancha, exposición «Toledo en el siglo XIII: la ciudad que levantó una catedral» (2026); elDiario.es; ¡Hola! Viajes."
+      }
+    ]
+  },
+  "walls-and-bridges": {
+    "titulo": "Murallas y puentes",
+    "seo": "Murallas y puentes del Toledo medieval | TOLETUM",
+    "descripcion": "Las murallas, las puertas y los puentes del Toledo medieval: Alcántara, San Martín, la puerta del Sol y el Alcázar, y cómo salen en el cómic TOLETUM.",
+    "alt": "Un puente de piedra cruza el Tajo junto a Toledo",
+    "imagen": "pagina-walls-and-bridges.webp",
+    "bloques": [
+      {
+        "titulo": "El río, primera muralla",
+        "texto": "El Tajo rodea Toledo casi por completo. Para entrar había que cruzar un puente vigilado o llegar por el norte, donde esperaba la muralla."
+      },
+      {
+        "titulo": "Dos puentes fortificados",
+        "texto": "El de Alcántara es de origen romano y se reformó varias veces en la Edad Media. El de San Martín, al otro lado, es del final de la Edad Media, y sus torres recuerdan que también servía para defenderse."
+      },
+      {
+        "titulo": "Puertas y Alcázar",
+        "texto": "La puerta del Sol la levantaron los caballeros hospitalarios. En lo más alto está el Alcázar, que se rehízo en tiempos de Alfonso VI y de Alfonso X."
+      },
+      {
+        "titulo": "Fuentes",
+        "texto": "Turespaña (spain.info); A. Malalana, «Puentes-fortaleza en el Tajo» (1990); M. Carrero, «Las murallas y las puertas de Toledo» (1981)."
+      }
+    ]
+  },
+  "mills": {
+    "titulo": "Los molinos del Tajo",
+    "seo": "Los molinos del Tajo en el Toledo medieval | TOLETUM",
+    "descripcion": "Cómo funcionaban los molinos de agua del Tajo en la Edad Media: la presa, la rueda y la harina. La historia real que hay detrás del cómic TOLETUM.",
+    "alt": "Un molino de agua junto a su presa en el río Tajo, con Toledo al fondo",
+    "imagen": "pagina-mills.webp",
+    "bloques": [
+      {
+        "titulo": "El motor de la ciudad",
+        "texto": "Sin molinos no había harina, y sin harina no había pan. En la Edad Media, la fuerza del río movía las ruedas que molían el grano, y también los batanes, que golpeaban los paños."
+      },
+      {
+        "titulo": "La presa",
+        "texto": "Un molino en un río grande necesita un azud: una presa baja que levanta el agua y la lleva hacia la rueda. En el Tajo, a su paso por Toledo, todavía se ven varios."
+      },
+      {
+        "titulo": "Un oficio con riesgo",
+        "texto": "El agua daba de comer y también lo quitaba todo: una riada podía romper la presa y dejar parado el molino."
+      },
+      {
+        "titulo": "Fuentes",
+        "texto": "Real Academia de Bellas Artes y Ciencias Históricas de Toledo, ficha «Azudes del río Tajo»; Asociación Española de Ingeniería Mecánica, XIX Congreso Nacional."
+      }
+    ]
+  },
+  "below-ground": {
+    "titulo": "El Toledo subterráneo",
+    "seo": "Toledo subterráneo: aljibes, baños y Cuevas de Hércules",
+    "descripcion": "Qué hay bajo las calles de Toledo: aljibes, pozos, baños medievales y las Cuevas de Hércules, con su leyenda. El escenario oculto del cómic TOLETUM.",
+    "alt": "Hernán baja con una antorcha por una escalera bajo Toledo",
+    "imagen": "pagina-underground.webp",
+    "bloques": [
+      {
+        "titulo": "Una ciudad sobre otra",
+        "texto": "Toledo ha crecido encima de sí misma. Bajo sus calles hay pozos, aljibes, sótanos y baños de distintas épocas, muchos de ellos ya excavados."
+      },
+      {
+        "titulo": "Las Cuevas de Hércules",
+        "texto": "La leyenda dice que Hércules levantó allí un palacio para practicar la magia. La arqueología cuenta otra cosa: es un gran depósito de agua romano, del final de la conducción que abastecía la ciudad."
+      },
+      {
+        "titulo": "Baños medievales",
+        "texto": "Los Baños del Ángel y los de Tenerías, junto al río, recuerdan que en la Toledo andalusí el agua también servía para reunirse."
+      },
+      {
+        "titulo": "Fuentes",
+        "texto": "Consorcio de Toledo, ficha «Cuevas de Hércules»; Meer, «Toledo: un paseo subterráneo»; Público, «Una ruta por la España que se oculta bajo tierra»."
+      }
+    ]
+  },
+  "fact-and-fiction": {
+    "titulo": "Lo real y lo inventado",
+    "seo": "Lo real y lo inventado en el cómic TOLETUM | Tajo Pages",
+    "descripcion": "Qué hay de verdad y qué de fantasía en TOLETUM: la ciudad, los oficios, los personajes y las licencias de un cómic medieval ambientado en Toledo.",
+    "alt": "Hernán de Castilla cabalga por una calle de Toledo",
+    "imagen": "pagina-fact-and-fiction.webp",
+    "bloques": [
+      {
+        "titulo": "Lo real",
+        "texto": "Existen la ciudad, el río, las murallas, el Alcázar, la judería y los subterráneos. También los oficios: vigías, panaderas, frailes y molineros formaban parte de cualquier ciudad de la época."
+      },
+      {
+        "titulo": "Lo inventado",
+        "texto": "Hernán, Rodrigo, Mateo, Sara y Tomás son personajes de ficción. Y ninguna crónica habla de una bola de fuego que cayera sobre el mercado de Toledo."
+      },
+      {
+        "titulo": "Las licencias",
+        "texto": "La ciudad del cómic es más vertical, más dorada y más grande que la verdadera. No pretende ser un plano: quiere que sientas cómo sería perderse en ella."
+      },
+      {
+        "titulo": "Para saber más",
+        "texto": "En este mismo apartado puedes leer cómo era Toledo en el siglo XIII, cómo funcionaban sus molinos y qué hay bajo sus calles."
+      }
+    ]
+  },
+  "what-is-a-webcomic": {
+    "titulo": "Qué es un webcómic",
+    "seo": "Qué es un webcómic y en qué se diferencia de un cómic",
+    "descripcion": "Qué es un webcómic, en qué se diferencia de un cómic en papel y de un webtoon, y dónde leer uno en español: TOLETUM, de fantasía medieval.",
+    "alt": "Hernán avanza hacia el fuego mientras los vecinos huyen",
+    "imagen": "pagina-what-is-a-webcomic.webp",
+    "bloques": [
+      {
+        "titulo": "La respuesta corta",
+        "texto": "Un webcómic es un cómic hecho para publicarse y leerse en internet. No es un tebeo escaneado: se piensa desde el principio para la pantalla."
+      },
+      {
+        "titulo": "Webcómic, cómic y webtoon",
+        "texto": "El cómic en papel ordena varias viñetas en cada página. El webtoon se lee deslizando hacia abajo. Un webcómic puede tener cualquier formato: el nuestro enseña una viñeta cada vez, a pantalla completa."
+      },
+      {
+        "titulo": "Qué tiene de bueno",
+        "texto": "Se lee en el móvil o en el ordenador, sin instalar nada, y puede estar en varios idiomas a la vez."
+      },
+      {
+        "titulo": "Prueba con uno",
+        "texto": "TOLETUM es un webcómic español de fantasía medieval. Su nº 1, «Invasor celeste», se lee entero en esta web, gratis y sin registrarse."
+      }
+    ]
+  },
+  "reading-guide": {
+    "titulo": "Guía de lectura",
+    "seo": "Cómo leer nuestros webcómics | Guía de lectura | Tajo Pages",
+    "descripcion": "Guía para leer cualquier webcómic de Tajo Pages: por dónde empezar, cómo pasar página, la pantalla completa, los dos idiomas y el orden de las sagas.",
+    "alt": "Hernán de Castilla en la posada del Tajo, al empezar la historia",
+    "imagen": "pagina-reading-guide.webp",
+    "bloques": [
+      {
+        "titulo": "Por dónde empezar",
+        "texto": "Cada webcómic se abre por su portada. El botón «Entrar» lleva al índice, donde están la sinopsis y todos los capítulos. Se lee en orden: empieza por el capítulo I."
+      },
+      {
+        "titulo": "Pasar página",
+        "texto": "Se ve una viñeta cada vez, con su texto. En el móvil se avanza con las flechas de la pantalla; en el ordenador, también con las del teclado."
+      },
+      {
+        "titulo": "Pantalla completa e idioma",
+        "texto": "El botón de pantalla completa agranda la lectura. Con las banderas se cambia entre español e inglés: también sirve para practicar idiomas."
+      },
+      {
+        "titulo": "Sagas y números",
+        "texto": "Nuestros webcómics se agrupan en sagas, y cada uno lleva su número en la portada. Si una saga tiene varios, empieza por el nº 1."
+      },
+      {
+        "titulo": "Sin destripes",
+        "texto": "Cada capítulo tiene además su propia página, que cuenta de qué va, quién sale y dónde ocurre, sin desvelar el final."
+      }
+    ]
+  },
+  "toletum-saga-extras": {
+    "titulo": "Extras saga Toletum",
+    "seo": "Extras de los webcómics de Tajo Pages | Saga TOLETUM",
+    "descripcion": "Los extras de las sagas de Tajo Pages: la saga TOLETUM, sus personajes, sus lugares y el Toledo medieval que hay detrás. Pronto, los de las demás sagas.",
+    "alt": "Toledo de noche, con las antorchas encendidas en la muralla sobre el río Tajo",
+    "imagen": "cartel-toletum.webp",
+    "bloques": [
+      {
+        "titulo": "Qué hay aquí",
+        "texto": "Los cómics de TOLETUM son fantasía, pero su ciudad existe. En estas páginas contamos la historia que hay detrás de las viñetas."
+      }
+    ]
+  },
+  "extras-overview": {
+    "titulo": "Descripción general de los extras",
+    "seo": "La historia real de la saga TOLETUM | Toledo medieval",
+    "descripcion": "Extras de la saga TOLETUM: la historia que hay detrás de los cómics de Hernán de Castilla, ambientados en el Toledo medieval del siglo XIII.",
+    "alt": "El capitán Rodrigo señala una calle de Toledo",
+    "imagen": "pagina-extras-overview.webp",
+    "bloques": [
+      {
+        "titulo": "Qué hay aquí",
+        "texto": "Los cómics de TOLETUM son fantasía, pero su ciudad existe. En estas páginas contamos la historia que hay detrás de las viñetas."
+      },
+      {
+        "titulo": "Por dónde empezar",
+        "texto": "Por «La saga», si aún no la conoces. Después vienen sus personajes y sus lugares, y seis páginas sobre el Toledo medieval: el siglo XIII, las murallas y los puentes, los molinos, lo que hay bajo tierra, y qué es real y qué inventado."
+      },
+      {
+        "titulo": "Sin destripes",
+        "texto": "Puedes leerlas antes o después del cómic: ninguna cuenta cómo acaba la historia."
+      }
+    ]
+  },
+  "medieval-toledo": {
+    "titulo": "Toledo medieval",
+    "seo": "Toledo medieval: la ciudad del cómic TOLETUM",
+    "descripcion": "Toledo medieval explicado en cinco páginas: el siglo XIII, las murallas y los puentes, los molinos del Tajo, el subsuelo y lo que inventa el cómic TOLETUM.",
+    "alt": "Hernán y Rodrigo estudian un plano de Toledo y del río Tajo",
+    "imagen": "pagina-medieval-toledo.webp",
+    "bloques": [
+      {
+        "titulo": "Una ciudad de verdad",
+        "texto": "Toledo se levanta sobre una peña que el Tajo rodea casi por completo. Es el escenario de «Invasor celeste», y varios de los lugares que salen en el cómic se pueden visitar hoy."
+      },
+      {
+        "titulo": "Qué puedes leer",
+        "texto": "Cómo era la ciudad en el siglo XIII, para qué servían sus murallas y sus puentes, cómo molían el grano los molinos del Tajo y qué hay bajo sus calles."
+      },
+      {
+        "titulo": "Historia y fantasía",
+        "texto": "Las páginas de historia citan sus fuentes al final. La última aclara qué es real y qué es inventado en el cómic."
+      }
+    ]
+  }
+}

@@ -24,6 +24,53 @@ export function subsDe(indice: number): TablaIdiomas | null {
   return padre && SUBS[padre] ? SUBS[padre] : null
 }
 
+// Nombre propio de una subruta, sin lo que lleva delante: es su clave en los textos
+export function claveDe(slug: string) {
+  return slug.split('/').pop() as string
+}
+
+// La direccion de cada pagina sigue el camino de los botones que llevan a ella, asi que el
+// menu sale de la propia direccion: webcomics-saga-toletum/invasor-celeste/caos
+// cuelga de webcomics-saga-toletum/invasor-celeste. De que entrada cuelga otra; null si esta en el primer nivel de su seccion
+export function padreDe(entrada: string): string | null {
+  const corte = entrada.lastIndexOf('/')
+  return corte > 0 ? entrada.slice(0, corte) : null
+}
+
+// Una entrada y todas las que tiene por encima
+export function ramaDe(entrada: string): string[] {
+  const padre = padreDe(entrada)
+  return padre === null ? [entrada] : [entrada, ...ramaDe(padre)]
+}
+
+// Si una entrada del menu abre otro nivel: un comic con sus capitulos o un grupo de paginas
+export function abreNivel(indice: number, entrada: string) {
+  return (subsDe(indice)?.en ?? []).some((slug) => ramaDe(slug).slice(1).includes(entrada))
+}
+
+// Pagina que ensena una entrada: la suya o, si es un grupo sin pagina, la primera de dentro
+export function subDe(indice: number, entrada: string) {
+  const slugs = subsDe(indice)?.en ?? []
+  const propia = slugs.indexOf(entrada)
+  return propia !== -1 ? propia : slugs.findIndex((slug) => ramaDe(slug).includes(entrada))
+}
+
+// Entradas de un nivel del menu, cada una una vez y en su orden. grupo es la entrada
+// abierta; null, el primer nivel de la seccion
+export function nivelDe(indice: number, grupo: string | null) {
+  const entradas = (subsDe(indice)?.en ?? []).flatMap((slug) =>
+    ramaDe(slug).filter((entrada) => padreDe(entrada) === grupo)
+  )
+  return [...new Set(entradas)]
+}
+
+// Nivel del menu que sale abierto al entrar directamente en una pagina
+export function nivelAbierto(indice: number, sub: number | null) {
+  const slug = sub === null ? undefined : subsDe(indice)?.en[sub]
+  if (!slug) return null
+  return abreNivel(indice, slug) ? slug : padreDe(slug)
+}
+
 // Cuantas subrutas tiene una seccion. Cero significa que no abre submenu
 export function cuantasSubs(indice: number) {
   return subsDe(indice)?.en.length ?? 0
@@ -57,18 +104,26 @@ export function rutaDe(idioma: string, indice: number, sub: number | null = null
 // Interpreta el camino actual; null si no corresponde a nada conocido
 export function leerRuta(camino: string): Destino | null {
   const partes = camino.split('/').filter(Boolean)
-  if (partes.length < 2 || partes.length > 3) return null
+  if (partes.length < 2) return null
 
-  const [idioma, slug, slugSub] = partes
+  const idioma = partes[0]
   if (!esIdiomaValido(idioma)) return null
 
+  // Una direccion que cambio de nombre sigue valiendo: abre la misma pagina
+  const antiguas: Record<string, string> = slugs.antiguas[idioma]
+  const pedida = partes.slice(1).join('/')
+  const [slug, ...resto] = (antiguas[pedida] ?? pedida).split('/')
   const indice = SLUGS[idioma].indexOf(slug)
   if (indice === -1) return null
-  if (partes.length === 2) return { idioma, indice, sub: null }
+  if (!resto.length) return { idioma, indice, sub: null }
 
-  // El tercer tramo solo existe si la seccion tiene subrutas declaradas
+  // Lo que sigue solo existe si la seccion tiene subrutas declaradas. Las paginas de dentro
+  // de un comic llevan delante la suya: webcomics-saga-toletum/invasor-celeste/cielo-de-fuego
   const tabla = subsDe(indice)
   if (!tabla) return null
-  const sub = tabla[idioma].indexOf(slugSub)
+  const propio = resto.join('/')
+  // La direccion de un grupo (toledo-medieval) abre su primera pagina
+  const exacta = tabla[idioma].indexOf(propio)
+  const sub = exacta !== -1 ? exacta : tabla[idioma].findIndex((otro) => otro.startsWith(`${propio}/`))
   return sub === -1 ? null : { idioma, indice, sub }
 }

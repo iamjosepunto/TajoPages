@@ -74,7 +74,7 @@ function datosDe(idioma: Idioma, indice: number, sub: number | null) {
     const i = SLUGS.en.findIndex((_, n) => subsDe(n)?.en.some((otro) => claveDe(otro) === slug))
     return oficialDe(idioma, i, subsDe(i)!.en.findIndex((otro) => claveDe(otro) === slug))
   }
-  const saga = { '@type': 'ComicSeries', '@id': `${DOMINIO}/#toletum`, name: 'TOLETUM', url: dondeEsta('sagas'), publisher: editor }
+  const saga = { '@type': 'ComicSeries', '@id': `${DOMINIO}/#toletum`, name: 'TOLETUM', url: dondeEsta('toletum-saga-webcomics'), publisher: editor }
   const numero = {
     '@type': 'ComicIssue',
     '@id': `${DOMINIO}/#toletum-1`,
@@ -90,12 +90,14 @@ function datosDe(idioma: Idioma, indice: number, sub: number | null) {
   if (clave === null) {
     grafo.push(indice === 0 ? editor : { '@type': 'ContactPage', name: dic.secciones[`v${indice}`], url, publisher: editor })
   } else if (clave === 'sagas') {
-    grafo.push({ ...saga, description: dic.descripciones[clave], image: `${DOMINIO}/cartel-toletum.webp`, inLanguage: ['es', 'en'], isAccessibleForFree: true })
+    // La pagina de todas las sagas; por ahora solo la de TOLETUM tiene comics que leer
+    grafo.push({ '@type': 'CollectionPage', name: dic.subs[clave], description: dic.descripciones[clave], url, inLanguage: idioma, hasPart: saga, publisher: editor })
   } else if (clave === 'cover') {
     // La portada del comic, donde se lee
     grafo.push({ ...numero, description: dic.descripciones[clave], image: `${DOMINIO}/comics/toletum/invasor-celeste/portada-${idioma}.webp` })
   } else if (clave === 'toletum-saga-webcomics') {
-    grafo.push({ '@type': 'CollectionPage', name: dic.subs[clave], description: dic.descripciones[clave], url, inLanguage: idioma, about: saga, hasPart: numero, publisher: editor })
+    const serie = { ...saga, description: dic.descripciones[clave], image: `${DOMINIO}/cartel-toletum.webp`, inLanguage: ['es', 'en'], isAccessibleForFree: true }
+    grafo.push({ '@type': 'CollectionPage', name: dic.subs[clave], description: dic.descripciones[clave], url, inLanguage: idioma, about: serie, hasPart: numero, publisher: editor })
   } else if (pagina) {
     const comun = { name: pagina.titulo, description: pagina.descripcion, url, image: `${DOMINIO}/${pagina.imagen}`, inLanguage: idioma }
     if (CAPITULOS.includes(clave))
